@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="Fixtures/certified-ties.jsonl;Fixtures/wide-division.csv" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/DRNumber/DRNumber.csproj" />
+    <PackageReference Include="Rationals" Version="[2.3.0]" />
+  </ItemGroup>
+</Project>

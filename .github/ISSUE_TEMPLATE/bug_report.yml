@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a reproducible behavior, portability or packaging problem
+title: '[Bug] '
+body:
+  - type: input
+    id: version
+    attributes:
+      label: DRNumber.NET version or product commit
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: SDK, runtime, operating system and architecture
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Small reproducible case and expected result
+      description: Include the width, rounding policy, input words or seed where relevant. Report sensitive issues privately as described in SECURITY.md.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Observed result
+      description: Include exact fractions, raw words or exception details when available.
+    validations:
+      required: true

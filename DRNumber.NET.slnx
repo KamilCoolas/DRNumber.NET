@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DRNumber/DRNumber.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DRNumber.Tests/DRNumber.Tests.csproj" />
+    <Project Path="tests/DRNumber.CompatibilityTests/DRNumber.CompatibilityTests.csproj" />
+  </Folder>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/DRNumber.Benchmarks/DRNumber.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/Quickstart/Quickstart.csproj" />
+  </Folder>
+</Solution>

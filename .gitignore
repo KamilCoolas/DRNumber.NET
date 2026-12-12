@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.artifacts/
+BenchmarkDotNet.Artifacts/
+
+.vs/
+.idea/
+*.user
+*.suo
+*.nupkg
+*.snupkg
+TestResults/
+__pycache__/
+*.log
+.DS_Store

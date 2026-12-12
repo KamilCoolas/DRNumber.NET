@@ -1,0 +1,89 @@
+name: Product validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      heavy:
+        description: Run the full numerical and reliability audit on every runner
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  product:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, rid: linux-x64, arch: X64}
+          - {runner: ubuntu-24.04-arm, rid: linux-arm64, arch: ARM64}
+          - {runner: windows-2025, rid: win-x64, arch: X64}
+          - {runner: windows-11-arm, rid: win-arm64, arch: ARM64}
+          - {runner: macos-15, rid: osx-arm64, arch: ARM64}
+          - {runner: macos-15-intel, rid: osx-x64, arch: X64}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      DOTNET_NOLOGO: '1'
+      DOTNET_CLI_UI_LANGUAGE: en-US
+      EXPECTED_ARCH: ${{ matrix.arch }}
+      NATIVE_RID: ${{ matrix.rid }}
+      AUDIT_MODE: ${{ inputs.heavy && 'audit' || 'smoke' }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: global.json
+      - name: Record and verify the host and SDK
+        shell: pwsh
+        run: |
+          $dotnetInfo = dotnet --info
+          $dotnetInfo
+          $sdkRid = [regex]::Escape($env:NATIVE_RID)
+          if (($dotnetInfo -join "`n") -notmatch "(?m)^\s*RID:\s*${sdkRid}\s*$") {
+            throw "Unexpected .NET SDK RID, expected $env:NATIVE_RID"
+          }
+          if ($env:RUNNER_ARCH -ne $env:EXPECTED_ARCH) {
+            throw "Unexpected runner architecture: $env:RUNNER_ARCH"
+          }
+          if ((dotnet --version) -ne (Get-Content global.json | ConvertFrom-Json).sdk.version) {
+            throw 'Unexpected SDK version'
+          }
+      - name: Build, test, consume a local package and run Native AOT
+        shell: pwsh
+        run: |
+          if ($IsWindows) {
+            python scripts/check.py $env:AUDIT_MODE --aot-rid $env:NATIVE_RID
+          } else {
+            python3 scripts/check.py $env:AUDIT_MODE --aot-rid $env:NATIVE_RID
+          }
+          exit $LASTEXITCODE
+
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: global.json
+      - name: Verify authored C# formatting
+        run: bash scripts/check-format.sh
+      - name: Check deterministic package
+        run: bash scripts/reproduce-package.sh
+      - name: Validate documentation and benchmark tables
+        run: |
+          python3 scripts/check-links.py
+          python3 scripts/check-panel.py
+          dotnet pack src/DRNumber -c Release -o .artifacts/feed
+          python3 scripts/check-readme.py .artifacts/feed
+          python3 scripts/inspect-package.py .artifacts/feed 0.9.0-beta.1

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/DRNumber/DRNumber.csproj" Condition="'$(DRNumberPackageVersion)' == ''" />
+    <PackageReference Include="DRNumber.NET" Version="[$(DRNumberPackageVersion)]" Condition="'$(DRNumberPackageVersion)' != ''" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>0.9.0-beta.1</Version>
+    <PackageId>DRNumber.NET</PackageId>
+    <PackageProjectUrl>https://github.com/KamilCoolas/DRNumber.NET</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/KamilCoolas/DRNumber.NET.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Title>DRNumber.NET</Title>
+    <Authors>KamilCoolas</Authors>
+    <Copyright>Copyright (c) 2026 KamilCoolas</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Fixed-width binary and scaled rational numbers, exact accumulation, statistics, and predicates.</Description>
+    <PackageReleaseNotes>Initial public beta with exact reductions, paired statistics and Generic Math.</PackageReleaseNotes>
+    <PackageTags>numerics;rational;floating-point;exact-arithmetic</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <DebugType>portable</DebugType>
+    <EmbedAllSources>true</EmbedAllSources>
+    <PathMap>$(MSBuildProjectDirectory)=/_/src/DRNumber</PathMap>
+    <IsAotCompatible>true</IsAotCompatible>
+    <DeterministicTimestamp>2026-12-12T00:00:00Z</DeterministicTimestamp>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DRNumber.Tests" />
+    <None Include="../../LICENSE;../../README.md;../../CHANGELOG.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

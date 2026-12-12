@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="public-contract.txt" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/DRNumber/DRNumber.csproj" />
+  </ItemGroup>
+</Project>

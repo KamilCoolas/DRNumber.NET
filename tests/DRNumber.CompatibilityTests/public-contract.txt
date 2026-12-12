@@ -1,0 +1,585 @@
+DRNumber
+DRNumber.BatchStatistics`1 implements System.IEquatable`1[DRNumber.BatchStatistics`1[T]]
+DRNumber.BatchStatistics`1 instance Boolean Equals(DRNumber.BatchStatistics`1[T]) (other:DRNumber.BatchStatistics`1[T]:False:)
+DRNumber.BatchStatistics`1 instance Boolean Equals(System.Object) (obj:System.Object:False:)
+DRNumber.BatchStatistics`1 instance Int32 GetHashCode() ()
+DRNumber.BatchStatistics`1 instance Int64 get_Count() ()
+DRNumber.BatchStatistics`1 instance System.Nullable`1[System.ValueTuple`2[T,T]] get_FitLine() ()
+DRNumber.BatchStatistics`1 instance System.Nullable`1[T] get_SampleCovariance() ()
+DRNumber.BatchStatistics`1 instance System.Nullable`1[T] get_SampleVarianceX() ()
+DRNumber.BatchStatistics`1 instance System.Nullable`1[T] get_SampleVarianceY() ()
+DRNumber.BatchStatistics`1 instance System.String ToString() ()
+DRNumber.BatchStatistics`1 instance T get_MeanX() ()
+DRNumber.BatchStatistics`1 instance T get_MeanY() ()
+DRNumber.BatchStatistics`1 instance T get_PopulationCovariance() ()
+DRNumber.BatchStatistics`1 instance T get_PopulationVarianceX() ()
+DRNumber.BatchStatistics`1 instance T get_PopulationVarianceY() ()
+DRNumber.BatchStatistics`1 instance Void .ctor(Int64, T, T, T, T, T, System.Nullable`1[T], System.Nullable`1[T], System.Nullable`1[T], System.Nullable`1[System.ValueTuple`2[T,T]]) (Count:System.Int64:False:, MeanX:T:False:, MeanY:T:False:, PopulationVarianceX:T:False:, PopulationVarianceY:T:False:, PopulationCovariance:T:False:, SampleVarianceX:System.Nullable`1[T]:False:, SampleVarianceY:System.Nullable`1[T]:False:, SampleCovariance:System.Nullable`1[T]:False:, FitLine:System.Nullable`1[System.ValueTuple`2[T,T]]:False:)
+DRNumber.BatchStatistics`1 instance Void Deconstruct(Int64 ByRef, T ByRef, T ByRef, T ByRef, T ByRef, T ByRef, System.Nullable`1[T] ByRef, System.Nullable`1[T] ByRef, System.Nullable`1[T] ByRef, System.Nullable`1[System.ValueTuple`2[T,T]] ByRef) (Count:System.Int64&:True:, MeanX:T&:True:, MeanY:T&:True:, PopulationVarianceX:T&:True:, PopulationVarianceY:T&:True:, PopulationCovariance:T&:True:, SampleVarianceX:System.Nullable`1[T]&:True:, SampleVarianceY:System.Nullable`1[T]&:True:, SampleCovariance:System.Nullable`1[T]&:True:, FitLine:System.Nullable`1[System.ValueTuple`2[T,T]]&:True:)
+DRNumber.BatchStatistics`1 instance Void set_Count(Int64) (value:System.Int64:False:)
+DRNumber.BatchStatistics`1 instance Void set_FitLine(System.Nullable`1[System.ValueTuple`2[T,T]]) (value:System.Nullable`1[System.ValueTuple`2[T,T]]:False:)
+DRNumber.BatchStatistics`1 instance Void set_MeanX(T) (value:T:False:)
+DRNumber.BatchStatistics`1 instance Void set_MeanY(T) (value:T:False:)
+DRNumber.BatchStatistics`1 instance Void set_PopulationCovariance(T) (value:T:False:)
+DRNumber.BatchStatistics`1 instance Void set_PopulationVarianceX(T) (value:T:False:)
+DRNumber.BatchStatistics`1 instance Void set_PopulationVarianceY(T) (value:T:False:)
+DRNumber.BatchStatistics`1 instance Void set_SampleCovariance(System.Nullable`1[T]) (value:System.Nullable`1[T]:False:)
+DRNumber.BatchStatistics`1 instance Void set_SampleVarianceX(System.Nullable`1[T]) (value:System.Nullable`1[T]:False:)
+DRNumber.BatchStatistics`1 instance Void set_SampleVarianceY(System.Nullable`1[T]) (value:System.Nullable`1[T]:False:)
+DRNumber.BatchStatistics`1 property Int64 Count
+DRNumber.BatchStatistics`1 property System.Nullable`1[System.ValueTuple`2[T,T]] FitLine
+DRNumber.BatchStatistics`1 property System.Nullable`1[T] SampleCovariance
+DRNumber.BatchStatistics`1 property System.Nullable`1[T] SampleVarianceX
+DRNumber.BatchStatistics`1 property System.Nullable`1[T] SampleVarianceY
+DRNumber.BatchStatistics`1 property T MeanX
+DRNumber.BatchStatistics`1 property T MeanY
+DRNumber.BatchStatistics`1 property T PopulationCovariance
+DRNumber.BatchStatistics`1 property T PopulationVarianceX
+DRNumber.BatchStatistics`1 property T PopulationVarianceY
+DRNumber.BatchStatistics`1 static Boolean op_Equality(DRNumber.BatchStatistics`1[T], DRNumber.BatchStatistics`1[T]) (left:DRNumber.BatchStatistics`1[T]:False:, right:DRNumber.BatchStatistics`1[T]:False:)
+DRNumber.BatchStatistics`1 static Boolean op_Inequality(DRNumber.BatchStatistics`1[T], DRNumber.BatchStatistics`1[T]) (left:DRNumber.BatchStatistics`1[T]:False:, right:DRNumber.BatchStatistics`1[T]:False:)
+DRNumber.DRNumber128 field System.Int32 ByteSize = 16
+DRNumber.DRNumber128 implements System.IComparable
+DRNumber.DRNumber128 implements System.IComparable`1[DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.IEquatable`1[DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.IFormattable
+DRNumber.DRNumber128 implements System.IParsable`1[DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.ISpanFormattable
+DRNumber.DRNumber128 implements System.ISpanParsable`1[DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.IUtf8SpanFormattable
+DRNumber.DRNumber128 implements System.IUtf8SpanParsable`1[DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.IAdditionOperators`3[DRNumber.DRNumber128,DRNumber.DRNumber128,DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.IAdditiveIdentity`2[DRNumber.DRNumber128,DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.IComparisonOperators`3[DRNumber.DRNumber128,DRNumber.DRNumber128,System.Boolean]
+DRNumber.DRNumber128 implements System.Numerics.IDecrementOperators`1[DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.IDivisionOperators`3[DRNumber.DRNumber128,DRNumber.DRNumber128,DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.IEqualityOperators`3[DRNumber.DRNumber128,DRNumber.DRNumber128,System.Boolean]
+DRNumber.DRNumber128 implements System.Numerics.IIncrementOperators`1[DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.IMinMaxValue`1[DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.IModulusOperators`3[DRNumber.DRNumber128,DRNumber.DRNumber128,DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.IMultiplicativeIdentity`2[DRNumber.DRNumber128,DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.IMultiplyOperators`3[DRNumber.DRNumber128,DRNumber.DRNumber128,DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.INumberBase`1[DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.INumber`1[DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.ISignedNumber`1[DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.ISubtractionOperators`3[DRNumber.DRNumber128,DRNumber.DRNumber128,DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.IUnaryNegationOperators`2[DRNumber.DRNumber128,DRNumber.DRNumber128]
+DRNumber.DRNumber128 implements System.Numerics.IUnaryPlusOperators`2[DRNumber.DRNumber128,DRNumber.DRNumber128]
+DRNumber.DRNumber128 instance Boolean Equals(DRNumber.DRNumber128) (other:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 instance Boolean Equals(System.Object) (obj:System.Object:False:)
+DRNumber.DRNumber128 instance Boolean TryFormat(System.Span`1[System.Byte], Int32 ByRef, System.ReadOnlySpan`1[System.Char], System.IFormatProvider) (utf8Destination:System.Span`1[System.Byte]:False:, bytesWritten:System.Int32&:True:, format:System.ReadOnlySpan`1[System.Char]:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber128 instance Boolean TryFormat(System.Span`1[System.Char], Int32 ByRef, System.ReadOnlySpan`1[System.Char], System.IFormatProvider) (destination:System.Span`1[System.Char]:False:, charsWritten:System.Int32&:True:, format:System.ReadOnlySpan`1[System.Char]:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber128 instance Boolean TryGetFraction(System.Int128 ByRef, System.UInt128 ByRef) (numerator:System.Int128&:True:, denominator:System.UInt128&:True:)
+DRNumber.DRNumber128 instance Boolean TryToDecimalExact(System.Decimal ByRef) (result:System.Decimal&:True:)
+DRNumber.DRNumber128 instance Boolean TryToInt64Exact(Int64 ByRef) (result:System.Int64&:True:)
+DRNumber.DRNumber128 instance Boolean TryToUInt64Exact(UInt64 ByRef) (result:System.UInt64&:True:)
+DRNumber.DRNumber128 instance Boolean TryWriteBytes(System.Span`1[System.Byte]) (destination:System.Span`1[System.Byte]:False:)
+DRNumber.DRNumber128 instance Boolean get_IsInteger() ()
+DRNumber.DRNumber128 instance Boolean get_IsNegative() ()
+DRNumber.DRNumber128 instance Boolean get_IsPositive() ()
+DRNumber.DRNumber128 instance Boolean get_IsRational() ()
+DRNumber.DRNumber128 instance Boolean get_IsZero() ()
+DRNumber.DRNumber128 instance Byte[] ToBytes() ()
+DRNumber.DRNumber128 instance DRNumber.DRNumber128 Ceiling() ()
+DRNumber.DRNumber128 instance DRNumber.DRNumber128 Floor() ()
+DRNumber.DRNumber128 instance DRNumber.DRNumber128 Reciprocal() ()
+DRNumber.DRNumber128 instance DRNumber.DRNumber128 Round(System.MidpointRounding) (mode:System.MidpointRounding:False:ToEven)
+DRNumber.DRNumber128 instance DRNumber.DRNumber128 Sqrt() ()
+DRNumber.DRNumber128 instance DRNumber.DRNumber128 Truncate() ()
+DRNumber.DRNumber128 instance Double ToDouble() ()
+DRNumber.DRNumber128 instance Int32 CompareTo(DRNumber.DRNumber128) (other:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 instance Int32 GetHashCode() ()
+DRNumber.DRNumber128 instance Int32 get_Signum() ()
+DRNumber.DRNumber128 instance Int64 ToInt64() ()
+DRNumber.DRNumber128 instance Single ToSingle() ()
+DRNumber.DRNumber128 instance System.Decimal ToDecimal() ()
+DRNumber.DRNumber128 instance System.Half ToHalf() ()
+DRNumber.DRNumber128 instance System.Numerics.BigInteger ToBigInteger() ()
+DRNumber.DRNumber128 instance System.String ToString() ()
+DRNumber.DRNumber128 instance System.String ToString(System.String) (format:System.String:False:)
+DRNumber.DRNumber128 instance System.String ToString(System.String, System.IFormatProvider) (format:System.String:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber128 instance System.UInt128 get_Bits() ()
+DRNumber.DRNumber128 instance System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] AsFraction() ()
+DRNumber.DRNumber128 instance UInt64 ToUInt64() ()
+DRNumber.DRNumber128 property Boolean IsInteger
+DRNumber.DRNumber128 property Boolean IsNegative
+DRNumber.DRNumber128 property Boolean IsPositive
+DRNumber.DRNumber128 property Boolean IsRational
+DRNumber.DRNumber128 property Boolean IsZero
+DRNumber.DRNumber128 property DRNumber.DRNumber128 AdditiveIdentity
+DRNumber.DRNumber128 property DRNumber.DRNumber128 MaxValue
+DRNumber.DRNumber128 property DRNumber.DRNumber128 MinValue
+DRNumber.DRNumber128 property DRNumber.DRNumber128 MultiplicativeIdentity
+DRNumber.DRNumber128 property DRNumber.DRNumber128 NegativeOne
+DRNumber.DRNumber128 property DRNumber.DRNumber128 One
+DRNumber.DRNumber128 property DRNumber.DRNumber128 Zero
+DRNumber.DRNumber128 property Int32 Radix
+DRNumber.DRNumber128 property Int32 Signum
+DRNumber.DRNumber128 property System.UInt128 Bits
+DRNumber.DRNumber128 static Boolean IsCanonical(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean IsComplexNumber(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean IsEvenInteger(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean IsFinite(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean IsImaginaryNumber(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean IsInfinity(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean IsNaN(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean IsNegativeInfinity(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean IsNormal(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean IsOddInteger(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean IsPositiveInfinity(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean IsRealNumber(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean IsSubnormal(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean TryAddExact(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128 ByRef) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryDivideExact(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128 ByRef) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryDotProductExact(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.DRNumber128 ByRef) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryFromDecimalExact(System.Decimal, DRNumber.DRNumber128 ByRef) (value:System.Decimal:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryFromDoubleExact(Double, DRNumber.DRNumber128 ByRef) (value:System.Double:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryFromFractionExact(Int64, Int64, DRNumber.DRNumber128 ByRef) (n:System.Int64:False:, d:System.Int64:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryFromFractionExact(System.Numerics.BigInteger, System.Numerics.BigInteger, DRNumber.DRNumber128 ByRef) (n:System.Numerics.BigInteger:False:, d:System.Numerics.BigInteger:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryMultiplyExact(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128 ByRef) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryParse(System.ReadOnlySpan`1[System.Byte], DRNumber.DRNumber128 ByRef) (utf8Text:System.ReadOnlySpan`1[System.Byte]:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryParse(System.ReadOnlySpan`1[System.Byte], System.Globalization.NumberStyles, System.IFormatProvider, DRNumber.DRNumber128 ByRef) (utf8Text:System.ReadOnlySpan`1[System.Byte]:False:, style:System.Globalization.NumberStyles:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryParse(System.ReadOnlySpan`1[System.Byte], System.IFormatProvider, DRNumber.DRNumber128 ByRef) (utf8Text:System.ReadOnlySpan`1[System.Byte]:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryParse(System.ReadOnlySpan`1[System.Char], DRNumber.DRNumber128 ByRef) (s:System.ReadOnlySpan`1[System.Char]:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryParse(System.ReadOnlySpan`1[System.Char], System.Globalization.NumberStyles, System.IFormatProvider, DRNumber.DRNumber128 ByRef) (s:System.ReadOnlySpan`1[System.Char]:False:, style:System.Globalization.NumberStyles:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryParse(System.ReadOnlySpan`1[System.Char], System.IFormatProvider, DRNumber.DRNumber128 ByRef) (s:System.ReadOnlySpan`1[System.Char]:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryParse(System.String, DRNumber.DRNumber128 ByRef) (s:System.String:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryParse(System.String, System.Globalization.NumberStyles, System.IFormatProvider, DRNumber.DRNumber128 ByRef) (s:System.String:False:, style:System.Globalization.NumberStyles:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryParse(System.String, System.IFormatProvider, DRNumber.DRNumber128 ByRef) (s:System.String:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryParseExact(System.ReadOnlySpan`1[System.Byte], DRNumber.DRNumber128 ByRef) (utf8Text:System.ReadOnlySpan`1[System.Byte]:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryParseExact(System.ReadOnlySpan`1[System.Byte], System.IFormatProvider, DRNumber.DRNumber128 ByRef) (utf8Text:System.ReadOnlySpan`1[System.Byte]:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryParseExact(System.ReadOnlySpan`1[System.Char], DRNumber.DRNumber128 ByRef) (s:System.ReadOnlySpan`1[System.Char]:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryParseExact(System.ReadOnlySpan`1[System.Char], System.IFormatProvider, DRNumber.DRNumber128 ByRef) (s:System.ReadOnlySpan`1[System.Char]:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TryReadBytes(System.ReadOnlySpan`1[System.Byte], DRNumber.DRNumber128 ByRef) (source:System.ReadOnlySpan`1[System.Byte]:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TrySubtractExact(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128 ByRef) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean TrySumExact(System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.DRNumber128 ByRef) (values:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, result:DRNumber.DRNumber128&:True:)
+DRNumber.DRNumber128 static Boolean op_Equality(DRNumber.DRNumber128, DRNumber.DRNumber128) (left:DRNumber.DRNumber128:False:, right:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean op_GreaterThan(DRNumber.DRNumber128, DRNumber.DRNumber128) (left:DRNumber.DRNumber128:False:, right:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean op_GreaterThanOrEqual(DRNumber.DRNumber128, DRNumber.DRNumber128) (left:DRNumber.DRNumber128:False:, right:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean op_Inequality(DRNumber.DRNumber128, DRNumber.DRNumber128) (left:DRNumber.DRNumber128:False:, right:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean op_LessThan(DRNumber.DRNumber128, DRNumber.DRNumber128) (left:DRNumber.DRNumber128:False:, right:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Boolean op_LessThanOrEqual(DRNumber.DRNumber128, DRNumber.DRNumber128) (left:DRNumber.DRNumber128:False:, right:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Byte op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Char op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Abs(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Add(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.Rounding) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:, rounding:DRNumber.Rounding:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 AddExact(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Clamp(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:, min:DRNumber.DRNumber128:False:, max:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 CopySign(DRNumber.DRNumber128, DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:, sign:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 CreateChecked[TOther](TOther) (value:TOther:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 CreateSaturating[TOther](TOther) (value:TOther:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 CreateTruncating[TOther](TOther) (value:TOther:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Divide(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.Rounding) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:, rounding:DRNumber.Rounding:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 DivideExact(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 DotProduct(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 FromBigInteger(System.Numerics.BigInteger) (value:System.Numerics.BigInteger:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 FromBits(System.UInt128) (bits:System.UInt128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 FromBytes(System.ReadOnlySpan`1[System.Byte]) (bytes:System.ReadOnlySpan`1[System.Byte]:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 FromDRNumber64(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 FromDecimal(System.Decimal) (value:System.Decimal:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 FromDouble(Double) (x:System.Double:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 FromFraction(Int64, Int64) (n:System.Int64:False:, d:System.Int64:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 FromFraction(Int64, Int64, DRNumber.Rounding) (n:System.Int64:False:, d:System.Int64:False:, rounding:DRNumber.Rounding:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 FromFraction(System.Numerics.BigInteger, System.Numerics.BigInteger) (n:System.Numerics.BigInteger:False:, d:System.Numerics.BigInteger:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 FromFraction(System.Numerics.BigInteger, System.Numerics.BigInteger, DRNumber.Rounding) (n:System.Numerics.BigInteger:False:, d:System.Numerics.BigInteger:False:, rounding:DRNumber.Rounding:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 FromHalf(System.Half) (value:System.Half:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 FromInt64(Int64) (value:System.Int64:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 FromSingle(Single) (value:System.Single:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 FromUInt64(UInt64) (value:System.UInt64:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Max(DRNumber.DRNumber128, DRNumber.DRNumber128) (left:DRNumber.DRNumber128:False:, right:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 MaxMagnitude(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 MaxMagnitudeNumber(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 MaxNumber(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Min(DRNumber.DRNumber128, DRNumber.DRNumber128) (left:DRNumber.DRNumber128:False:, right:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 MinMagnitude(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 MinMagnitudeNumber(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 MinNumber(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Multiply(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.Rounding) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:, rounding:DRNumber.Rounding:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 MultiplyExact(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Parse(System.ReadOnlySpan`1[System.Byte], System.Globalization.NumberStyles, System.IFormatProvider) (utf8Text:System.ReadOnlySpan`1[System.Byte]:False:, style:System.Globalization.NumberStyles:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Parse(System.ReadOnlySpan`1[System.Byte], System.IFormatProvider) (utf8Text:System.ReadOnlySpan`1[System.Byte]:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Parse(System.ReadOnlySpan`1[System.Char], System.Globalization.NumberStyles, System.IFormatProvider) (s:System.ReadOnlySpan`1[System.Char]:False:, style:System.Globalization.NumberStyles:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Parse(System.ReadOnlySpan`1[System.Char], System.IFormatProvider) (s:System.ReadOnlySpan`1[System.Char]:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Parse(System.String, System.Globalization.NumberStyles, System.IFormatProvider) (s:System.String:False:, style:System.Globalization.NumberStyles:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Parse(System.String, System.IFormatProvider) (s:System.String:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Pow(DRNumber.DRNumber128, Int32) (value:DRNumber.DRNumber128:False:, exponent:System.Int32:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Remainder(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.Rounding) (left:DRNumber.DRNumber128:False:, right:DRNumber.DRNumber128:False:, rounding:DRNumber.Rounding:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Subtract(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.Rounding) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:, rounding:DRNumber.Rounding:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 SubtractExact(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Sum(System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 get_AdditiveIdentity() ()
+DRNumber.DRNumber128 static DRNumber.DRNumber128 get_MaxValue() ()
+DRNumber.DRNumber128 static DRNumber.DRNumber128 get_MinValue() ()
+DRNumber.DRNumber128 static DRNumber.DRNumber128 get_MultiplicativeIdentity() ()
+DRNumber.DRNumber128 static DRNumber.DRNumber128 get_NegativeOne() ()
+DRNumber.DRNumber128 static DRNumber.DRNumber128 get_One() ()
+DRNumber.DRNumber128 static DRNumber.DRNumber128 get_Zero() ()
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Addition(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Decrement(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Division(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(Byte) (value:System.Byte:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(Char) (value:System.Char:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(Double) (value:System.Double:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(Int16) (value:System.Int16:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(Int32) (value:System.Int32:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(Int64) (value:System.Int64:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(IntPtr) (value:System.IntPtr:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(SByte) (value:System.SByte:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(Single) (value:System.Single:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(System.Decimal) (value:System.Decimal:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(System.Half) (value:System.Half:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(System.Int128) (value:System.Int128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(System.Numerics.BigInteger) (value:System.Numerics.BigInteger:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(System.UInt128) (value:System.UInt128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(UInt16) (value:System.UInt16:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(UInt32) (value:System.UInt32:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(UInt64) (value:System.UInt64:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Explicit(UIntPtr) (value:System.UIntPtr:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Implicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Increment(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Modulus(DRNumber.DRNumber128, DRNumber.DRNumber128) (left:DRNumber.DRNumber128:False:, right:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Multiply(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Subtraction(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_UnaryNegation(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 op_UnaryPlus(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Double op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Int16 op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Int32 get_Radix() ()
+DRNumber.DRNumber128 static Int32 op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Int64 op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static IntPtr op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static SByte op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static Single op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static System.Decimal op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static System.Half op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static System.Int128 op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static System.Numerics.BigInteger op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static System.UInt128 op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static UInt16 op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static UInt32 op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static UInt64 op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static UIntPtr op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128JsonConverter instance DRNumber.DRNumber128 Read(System.Text.Json.Utf8JsonReader ByRef, System.Type, System.Text.Json.JsonSerializerOptions) (reader:System.Text.Json.Utf8JsonReader&:False:, typeToConvert:System.Type:False:, options:System.Text.Json.JsonSerializerOptions:False:)
+DRNumber.DRNumber128JsonConverter instance DRNumber.DRNumber128 ReadAsPropertyName(System.Text.Json.Utf8JsonReader ByRef, System.Type, System.Text.Json.JsonSerializerOptions) (reader:System.Text.Json.Utf8JsonReader&:False:, typeToConvert:System.Type:False:, options:System.Text.Json.JsonSerializerOptions:False:)
+DRNumber.DRNumber128JsonConverter instance Void .ctor() ()
+DRNumber.DRNumber128JsonConverter instance Void Write(System.Text.Json.Utf8JsonWriter, DRNumber.DRNumber128, System.Text.Json.JsonSerializerOptions) (writer:System.Text.Json.Utf8JsonWriter:False:, value:DRNumber.DRNumber128:False:, options:System.Text.Json.JsonSerializerOptions:False:)
+DRNumber.DRNumber128JsonConverter instance Void WriteAsPropertyName(System.Text.Json.Utf8JsonWriter, DRNumber.DRNumber128, System.Text.Json.JsonSerializerOptions) (writer:System.Text.Json.Utf8JsonWriter:False:, value:DRNumber.DRNumber128:False:, options:System.Text.Json.JsonSerializerOptions:False:)
+DRNumber.DRNumber64 field System.Int32 ByteSize = 8
+DRNumber.DRNumber64 implements System.IComparable
+DRNumber.DRNumber64 implements System.IComparable`1[DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.IEquatable`1[DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.IFormattable
+DRNumber.DRNumber64 implements System.IParsable`1[DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.ISpanFormattable
+DRNumber.DRNumber64 implements System.ISpanParsable`1[DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.IUtf8SpanFormattable
+DRNumber.DRNumber64 implements System.IUtf8SpanParsable`1[DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.IAdditionOperators`3[DRNumber.DRNumber64,DRNumber.DRNumber64,DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.IAdditiveIdentity`2[DRNumber.DRNumber64,DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.IComparisonOperators`3[DRNumber.DRNumber64,DRNumber.DRNumber64,System.Boolean]
+DRNumber.DRNumber64 implements System.Numerics.IDecrementOperators`1[DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.IDivisionOperators`3[DRNumber.DRNumber64,DRNumber.DRNumber64,DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.IEqualityOperators`3[DRNumber.DRNumber64,DRNumber.DRNumber64,System.Boolean]
+DRNumber.DRNumber64 implements System.Numerics.IIncrementOperators`1[DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.IMinMaxValue`1[DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.IModulusOperators`3[DRNumber.DRNumber64,DRNumber.DRNumber64,DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.IMultiplicativeIdentity`2[DRNumber.DRNumber64,DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.IMultiplyOperators`3[DRNumber.DRNumber64,DRNumber.DRNumber64,DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.INumberBase`1[DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.INumber`1[DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.ISignedNumber`1[DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.ISubtractionOperators`3[DRNumber.DRNumber64,DRNumber.DRNumber64,DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.IUnaryNegationOperators`2[DRNumber.DRNumber64,DRNumber.DRNumber64]
+DRNumber.DRNumber64 implements System.Numerics.IUnaryPlusOperators`2[DRNumber.DRNumber64,DRNumber.DRNumber64]
+DRNumber.DRNumber64 instance Boolean Equals(DRNumber.DRNumber64) (other:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 instance Boolean Equals(System.Object) (obj:System.Object:False:)
+DRNumber.DRNumber64 instance Boolean TryFormat(System.Span`1[System.Byte], Int32 ByRef, System.ReadOnlySpan`1[System.Char], System.IFormatProvider) (utf8Destination:System.Span`1[System.Byte]:False:, bytesWritten:System.Int32&:True:, format:System.ReadOnlySpan`1[System.Char]:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber64 instance Boolean TryFormat(System.Span`1[System.Char], Int32 ByRef, System.ReadOnlySpan`1[System.Char], System.IFormatProvider) (destination:System.Span`1[System.Char]:False:, charsWritten:System.Int32&:True:, format:System.ReadOnlySpan`1[System.Char]:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber64 instance Boolean TryGetFraction(System.Int128 ByRef, System.UInt128 ByRef) (numerator:System.Int128&:True:, denominator:System.UInt128&:True:)
+DRNumber.DRNumber64 instance Boolean TryToDecimalExact(System.Decimal ByRef) (result:System.Decimal&:True:)
+DRNumber.DRNumber64 instance Boolean TryToInt64Exact(Int64 ByRef) (result:System.Int64&:True:)
+DRNumber.DRNumber64 instance Boolean TryToUInt64Exact(UInt64 ByRef) (result:System.UInt64&:True:)
+DRNumber.DRNumber64 instance Boolean TryWriteBytes(System.Span`1[System.Byte]) (destination:System.Span`1[System.Byte]:False:)
+DRNumber.DRNumber64 instance Boolean get_IsInteger() ()
+DRNumber.DRNumber64 instance Boolean get_IsNegative() ()
+DRNumber.DRNumber64 instance Boolean get_IsPositive() ()
+DRNumber.DRNumber64 instance Boolean get_IsRational() ()
+DRNumber.DRNumber64 instance Boolean get_IsZero() ()
+DRNumber.DRNumber64 instance Byte[] ToBytes() ()
+DRNumber.DRNumber64 instance DRNumber.DRNumber64 Ceiling() ()
+DRNumber.DRNumber64 instance DRNumber.DRNumber64 Floor() ()
+DRNumber.DRNumber64 instance DRNumber.DRNumber64 Reciprocal() ()
+DRNumber.DRNumber64 instance DRNumber.DRNumber64 Round(System.MidpointRounding) (mode:System.MidpointRounding:False:ToEven)
+DRNumber.DRNumber64 instance DRNumber.DRNumber64 Sqrt() ()
+DRNumber.DRNumber64 instance DRNumber.DRNumber64 Truncate() ()
+DRNumber.DRNumber64 instance Double ToDouble() ()
+DRNumber.DRNumber64 instance Int32 CompareTo(DRNumber.DRNumber64) (other:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 instance Int32 GetHashCode() ()
+DRNumber.DRNumber64 instance Int32 get_Signum() ()
+DRNumber.DRNumber64 instance Int64 ToInt64() ()
+DRNumber.DRNumber64 instance Single ToSingle() ()
+DRNumber.DRNumber64 instance System.Decimal ToDecimal() ()
+DRNumber.DRNumber64 instance System.Half ToHalf() ()
+DRNumber.DRNumber64 instance System.Numerics.BigInteger ToBigInteger() ()
+DRNumber.DRNumber64 instance System.String ToString() ()
+DRNumber.DRNumber64 instance System.String ToString(System.String) (format:System.String:False:)
+DRNumber.DRNumber64 instance System.String ToString(System.String, System.IFormatProvider) (format:System.String:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber64 instance System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] AsFraction() ()
+DRNumber.DRNumber64 instance UInt64 ToUInt64() ()
+DRNumber.DRNumber64 instance UInt64 get_Bits() ()
+DRNumber.DRNumber64 property Boolean IsInteger
+DRNumber.DRNumber64 property Boolean IsNegative
+DRNumber.DRNumber64 property Boolean IsPositive
+DRNumber.DRNumber64 property Boolean IsRational
+DRNumber.DRNumber64 property Boolean IsZero
+DRNumber.DRNumber64 property DRNumber.DRNumber64 AdditiveIdentity
+DRNumber.DRNumber64 property DRNumber.DRNumber64 MaxValue
+DRNumber.DRNumber64 property DRNumber.DRNumber64 MinValue
+DRNumber.DRNumber64 property DRNumber.DRNumber64 MultiplicativeIdentity
+DRNumber.DRNumber64 property DRNumber.DRNumber64 NegativeOne
+DRNumber.DRNumber64 property DRNumber.DRNumber64 One
+DRNumber.DRNumber64 property DRNumber.DRNumber64 Zero
+DRNumber.DRNumber64 property Int32 Radix
+DRNumber.DRNumber64 property Int32 Signum
+DRNumber.DRNumber64 property UInt64 Bits
+DRNumber.DRNumber64 static Boolean IsCanonical(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean IsComplexNumber(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean IsEvenInteger(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean IsFinite(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean IsImaginaryNumber(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean IsInfinity(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean IsNaN(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean IsNegativeInfinity(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean IsNormal(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean IsOddInteger(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean IsPositiveInfinity(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean IsRealNumber(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean IsSubnormal(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean TryAddExact(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64 ByRef) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryDivideExact(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64 ByRef) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryDotProductExact(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.DRNumber64 ByRef) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryFromDRNumber128Exact(DRNumber.DRNumber128, DRNumber.DRNumber64 ByRef) (value:DRNumber.DRNumber128:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryFromDecimalExact(System.Decimal, DRNumber.DRNumber64 ByRef) (value:System.Decimal:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryFromDoubleExact(Double, DRNumber.DRNumber64 ByRef) (value:System.Double:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryFromFractionExact(Int64, Int64, DRNumber.DRNumber64 ByRef) (n:System.Int64:False:, d:System.Int64:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryFromFractionExact(System.Numerics.BigInteger, System.Numerics.BigInteger, DRNumber.DRNumber64 ByRef) (n:System.Numerics.BigInteger:False:, d:System.Numerics.BigInteger:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryMultiplyExact(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64 ByRef) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryParse(System.ReadOnlySpan`1[System.Byte], DRNumber.DRNumber64 ByRef) (utf8Text:System.ReadOnlySpan`1[System.Byte]:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryParse(System.ReadOnlySpan`1[System.Byte], System.Globalization.NumberStyles, System.IFormatProvider, DRNumber.DRNumber64 ByRef) (utf8Text:System.ReadOnlySpan`1[System.Byte]:False:, style:System.Globalization.NumberStyles:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryParse(System.ReadOnlySpan`1[System.Byte], System.IFormatProvider, DRNumber.DRNumber64 ByRef) (utf8Text:System.ReadOnlySpan`1[System.Byte]:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryParse(System.ReadOnlySpan`1[System.Char], DRNumber.DRNumber64 ByRef) (s:System.ReadOnlySpan`1[System.Char]:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryParse(System.ReadOnlySpan`1[System.Char], System.Globalization.NumberStyles, System.IFormatProvider, DRNumber.DRNumber64 ByRef) (s:System.ReadOnlySpan`1[System.Char]:False:, style:System.Globalization.NumberStyles:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryParse(System.ReadOnlySpan`1[System.Char], System.IFormatProvider, DRNumber.DRNumber64 ByRef) (s:System.ReadOnlySpan`1[System.Char]:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryParse(System.String, DRNumber.DRNumber64 ByRef) (s:System.String:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryParse(System.String, System.Globalization.NumberStyles, System.IFormatProvider, DRNumber.DRNumber64 ByRef) (s:System.String:False:, style:System.Globalization.NumberStyles:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryParse(System.String, System.IFormatProvider, DRNumber.DRNumber64 ByRef) (s:System.String:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryParseExact(System.ReadOnlySpan`1[System.Byte], DRNumber.DRNumber64 ByRef) (utf8Text:System.ReadOnlySpan`1[System.Byte]:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryParseExact(System.ReadOnlySpan`1[System.Byte], System.IFormatProvider, DRNumber.DRNumber64 ByRef) (utf8Text:System.ReadOnlySpan`1[System.Byte]:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryParseExact(System.ReadOnlySpan`1[System.Char], DRNumber.DRNumber64 ByRef) (s:System.ReadOnlySpan`1[System.Char]:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryParseExact(System.ReadOnlySpan`1[System.Char], System.IFormatProvider, DRNumber.DRNumber64 ByRef) (s:System.ReadOnlySpan`1[System.Char]:False:, provider:System.IFormatProvider:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TryReadBytes(System.ReadOnlySpan`1[System.Byte], DRNumber.DRNumber64 ByRef) (source:System.ReadOnlySpan`1[System.Byte]:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TrySubtractExact(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64 ByRef) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean TrySumExact(System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.DRNumber64 ByRef) (values:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, result:DRNumber.DRNumber64&:True:)
+DRNumber.DRNumber64 static Boolean op_Equality(DRNumber.DRNumber64, DRNumber.DRNumber64) (left:DRNumber.DRNumber64:False:, right:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean op_GreaterThan(DRNumber.DRNumber64, DRNumber.DRNumber64) (left:DRNumber.DRNumber64:False:, right:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean op_GreaterThanOrEqual(DRNumber.DRNumber64, DRNumber.DRNumber64) (left:DRNumber.DRNumber64:False:, right:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean op_Inequality(DRNumber.DRNumber64, DRNumber.DRNumber64) (left:DRNumber.DRNumber64:False:, right:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean op_LessThan(DRNumber.DRNumber64, DRNumber.DRNumber64) (left:DRNumber.DRNumber64:False:, right:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Boolean op_LessThanOrEqual(DRNumber.DRNumber64, DRNumber.DRNumber64) (left:DRNumber.DRNumber64:False:, right:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Byte op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Char op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Abs(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Add(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.Rounding) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:, rounding:DRNumber.Rounding:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 AddExact(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Clamp(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:, min:DRNumber.DRNumber64:False:, max:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 CopySign(DRNumber.DRNumber64, DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:, sign:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 CreateChecked[TOther](TOther) (value:TOther:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 CreateSaturating[TOther](TOther) (value:TOther:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 CreateTruncating[TOther](TOther) (value:TOther:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Divide(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.Rounding) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:, rounding:DRNumber.Rounding:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 DivideExact(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 DotProduct(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 FromBigInteger(System.Numerics.BigInteger) (value:System.Numerics.BigInteger:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 FromBits(UInt64) (bits:System.UInt64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 FromBytes(System.ReadOnlySpan`1[System.Byte]) (bytes:System.ReadOnlySpan`1[System.Byte]:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 FromDRNumber128(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 FromDecimal(System.Decimal) (value:System.Decimal:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 FromDouble(Double) (x:System.Double:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 FromFraction(Int64, Int64) (n:System.Int64:False:, d:System.Int64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 FromFraction(Int64, Int64, DRNumber.Rounding) (n:System.Int64:False:, d:System.Int64:False:, rounding:DRNumber.Rounding:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 FromFraction(System.Numerics.BigInteger, System.Numerics.BigInteger) (n:System.Numerics.BigInteger:False:, d:System.Numerics.BigInteger:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 FromFraction(System.Numerics.BigInteger, System.Numerics.BigInteger, DRNumber.Rounding) (n:System.Numerics.BigInteger:False:, d:System.Numerics.BigInteger:False:, rounding:DRNumber.Rounding:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 FromHalf(System.Half) (value:System.Half:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 FromInt64(Int64) (value:System.Int64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 FromSingle(Single) (value:System.Single:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 FromUInt64(UInt64) (value:System.UInt64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Max(DRNumber.DRNumber64, DRNumber.DRNumber64) (left:DRNumber.DRNumber64:False:, right:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 MaxMagnitude(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 MaxMagnitudeNumber(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 MaxNumber(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Min(DRNumber.DRNumber64, DRNumber.DRNumber64) (left:DRNumber.DRNumber64:False:, right:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 MinMagnitude(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 MinMagnitudeNumber(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 MinNumber(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Multiply(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.Rounding) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:, rounding:DRNumber.Rounding:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 MultiplyExact(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Parse(System.ReadOnlySpan`1[System.Byte], System.Globalization.NumberStyles, System.IFormatProvider) (utf8Text:System.ReadOnlySpan`1[System.Byte]:False:, style:System.Globalization.NumberStyles:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Parse(System.ReadOnlySpan`1[System.Byte], System.IFormatProvider) (utf8Text:System.ReadOnlySpan`1[System.Byte]:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Parse(System.ReadOnlySpan`1[System.Char], System.Globalization.NumberStyles, System.IFormatProvider) (s:System.ReadOnlySpan`1[System.Char]:False:, style:System.Globalization.NumberStyles:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Parse(System.ReadOnlySpan`1[System.Char], System.IFormatProvider) (s:System.ReadOnlySpan`1[System.Char]:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Parse(System.String, System.Globalization.NumberStyles, System.IFormatProvider) (s:System.String:False:, style:System.Globalization.NumberStyles:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Parse(System.String, System.IFormatProvider) (s:System.String:False:, provider:System.IFormatProvider:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Pow(DRNumber.DRNumber64, Int32) (value:DRNumber.DRNumber64:False:, exponent:System.Int32:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Remainder(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.Rounding) (left:DRNumber.DRNumber64:False:, right:DRNumber.DRNumber64:False:, rounding:DRNumber.Rounding:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Subtract(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.Rounding) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:, rounding:DRNumber.Rounding:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 SubtractExact(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Sum(System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 get_AdditiveIdentity() ()
+DRNumber.DRNumber64 static DRNumber.DRNumber64 get_MaxValue() ()
+DRNumber.DRNumber64 static DRNumber.DRNumber64 get_MinValue() ()
+DRNumber.DRNumber64 static DRNumber.DRNumber64 get_MultiplicativeIdentity() ()
+DRNumber.DRNumber64 static DRNumber.DRNumber64 get_NegativeOne() ()
+DRNumber.DRNumber64 static DRNumber.DRNumber64 get_One() ()
+DRNumber.DRNumber64 static DRNumber.DRNumber64 get_Zero() ()
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Addition(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Decrement(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Division(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(Byte) (value:System.Byte:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(Char) (value:System.Char:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(Double) (value:System.Double:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(Int16) (value:System.Int16:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(Int32) (value:System.Int32:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(Int64) (value:System.Int64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(IntPtr) (value:System.IntPtr:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(SByte) (value:System.SByte:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(Single) (value:System.Single:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(System.Decimal) (value:System.Decimal:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(System.Half) (value:System.Half:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(System.Int128) (value:System.Int128:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(System.Numerics.BigInteger) (value:System.Numerics.BigInteger:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(System.UInt128) (value:System.UInt128:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(UInt16) (value:System.UInt16:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(UInt32) (value:System.UInt32:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(UInt64) (value:System.UInt64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Explicit(UIntPtr) (value:System.UIntPtr:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Increment(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Modulus(DRNumber.DRNumber64, DRNumber.DRNumber64) (left:DRNumber.DRNumber64:False:, right:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Multiply(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Subtraction(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_UnaryNegation(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 op_UnaryPlus(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Double op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Int16 op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Int32 get_Radix() ()
+DRNumber.DRNumber64 static Int32 op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Int64 op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static IntPtr op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static SByte op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static Single op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static System.Decimal op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static System.Half op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static System.Int128 op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static System.Numerics.BigInteger op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static System.UInt128 op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static UInt16 op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static UInt32 op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static UInt64 op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static UIntPtr op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64JsonConverter instance DRNumber.DRNumber64 Read(System.Text.Json.Utf8JsonReader ByRef, System.Type, System.Text.Json.JsonSerializerOptions) (reader:System.Text.Json.Utf8JsonReader&:False:, typeToConvert:System.Type:False:, options:System.Text.Json.JsonSerializerOptions:False:)
+DRNumber.DRNumber64JsonConverter instance DRNumber.DRNumber64 ReadAsPropertyName(System.Text.Json.Utf8JsonReader ByRef, System.Type, System.Text.Json.JsonSerializerOptions) (reader:System.Text.Json.Utf8JsonReader&:False:, typeToConvert:System.Type:False:, options:System.Text.Json.JsonSerializerOptions:False:)
+DRNumber.DRNumber64JsonConverter instance Void .ctor() ()
+DRNumber.DRNumber64JsonConverter instance Void Write(System.Text.Json.Utf8JsonWriter, DRNumber.DRNumber64, System.Text.Json.JsonSerializerOptions) (writer:System.Text.Json.Utf8JsonWriter:False:, value:DRNumber.DRNumber64:False:, options:System.Text.Json.JsonSerializerOptions:False:)
+DRNumber.DRNumber64JsonConverter instance Void WriteAsPropertyName(System.Text.Json.Utf8JsonWriter, DRNumber.DRNumber64, System.Text.Json.JsonSerializerOptions) (writer:System.Text.Json.Utf8JsonWriter:False:, value:DRNumber.DRNumber64:False:, options:System.Text.Json.JsonSerializerOptions:False:)
+DRNumber.ExactAccumulator instance Boolean TryToDRNumber128Exact(DRNumber.DRNumber128 ByRef) (result:DRNumber.DRNumber128&:True:)
+DRNumber.ExactAccumulator instance Boolean TryToDRNumber64Exact(DRNumber.DRNumber64 ByRef) (result:DRNumber.DRNumber64&:True:)
+DRNumber.ExactAccumulator instance Boolean get_IsWide() ()
+DRNumber.ExactAccumulator instance Boolean get_IsZero() ()
+DRNumber.ExactAccumulator instance DRNumber.DRNumber128 ToDRNumber128() ()
+DRNumber.ExactAccumulator instance DRNumber.DRNumber128 ToDRNumber128(DRNumber.Rounding) (rounding:DRNumber.Rounding:False:)
+DRNumber.ExactAccumulator instance DRNumber.DRNumber64 ToDRNumber64() ()
+DRNumber.ExactAccumulator instance DRNumber.DRNumber64 ToDRNumber64(DRNumber.Rounding) (rounding:DRNumber.Rounding:False:)
+DRNumber.ExactAccumulator instance System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] ToFraction() ()
+DRNumber.ExactAccumulator instance Void .ctor() ()
+DRNumber.ExactAccumulator instance Void Add(DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:)
+DRNumber.ExactAccumulator instance Void Add(DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:)
+DRNumber.ExactAccumulator instance Void AddFraction(System.Numerics.BigInteger, System.Numerics.BigInteger) (n:System.Numerics.BigInteger:False:, d:System.Numerics.BigInteger:False:)
+DRNumber.ExactAccumulator instance Void AddProduct(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
+DRNumber.ExactAccumulator instance Void AddProduct(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
+DRNumber.ExactAccumulator instance Void AddProducts(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128]) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:)
+DRNumber.ExactAccumulator instance Void AddProducts(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64]) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:)
+DRNumber.ExactAccumulator instance Void AddRange(System.ReadOnlySpan`1[DRNumber.DRNumber128]) (values:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:)
+DRNumber.ExactAccumulator instance Void AddRange(System.ReadOnlySpan`1[DRNumber.DRNumber64]) (values:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:)
+DRNumber.ExactAccumulator instance Void Clear() ()
+DRNumber.ExactAccumulator instance Void Merge(DRNumber.ExactAccumulator) (other:DRNumber.ExactAccumulator:False:)
+DRNumber.ExactAccumulator instance Void Subtract(DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:)
+DRNumber.ExactAccumulator instance Void Subtract(DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:)
+DRNumber.ExactAccumulator property Boolean IsWide
+DRNumber.ExactAccumulator property Boolean IsZero
+DRNumber.ExactMoments instance DRNumber.ExactMomentsSnapshot Snapshot() ()
+DRNumber.ExactMoments instance Int64 get_Count() ()
+DRNumber.ExactMoments instance Void .ctor() ()
+DRNumber.ExactMoments instance Void AddRange(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128]) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:)
+DRNumber.ExactMoments instance Void AddRange(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64]) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:)
+DRNumber.ExactMoments instance Void Clear() ()
+DRNumber.ExactMoments instance Void Merge(DRNumber.ExactMoments) (source:DRNumber.ExactMoments:False:)
+DRNumber.ExactMoments property Int64 Count
+DRNumber.ExactMomentsSnapshot instance DRNumber.BatchStatistics`1[DRNumber.DRNumber128] ToStatistics128(DRNumber.Rounding) (rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.ExactMomentsSnapshot instance DRNumber.BatchStatistics`1[DRNumber.DRNumber64] ToStatistics64(DRNumber.Rounding) (rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.ExactMomentsSnapshot instance Int64 get_Count() ()
+DRNumber.ExactMomentsSnapshot instance System.Nullable`1[System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger]] get_FirstX() ()
+DRNumber.ExactMomentsSnapshot instance System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] get_SumX() ()
+DRNumber.ExactMomentsSnapshot instance System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] get_SumXX() ()
+DRNumber.ExactMomentsSnapshot instance System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] get_SumXY() ()
+DRNumber.ExactMomentsSnapshot instance System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] get_SumY() ()
+DRNumber.ExactMomentsSnapshot instance System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] get_SumYY() ()
+DRNumber.ExactMomentsSnapshot property Int64 Count
+DRNumber.ExactMomentsSnapshot property System.Nullable`1[System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger]] FirstX
+DRNumber.ExactMomentsSnapshot property System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] SumX
+DRNumber.ExactMomentsSnapshot property System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] SumXX
+DRNumber.ExactMomentsSnapshot property System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] SumXY
+DRNumber.ExactMomentsSnapshot property System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] SumY
+DRNumber.ExactMomentsSnapshot property System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] SumYY
+DRNumber.InexactResultException implements System.Runtime.Serialization.ISerializable
+DRNumber.InexactResultException instance Void .ctor() ()
+DRNumber.Predicates static Boolean SegmentsIntersect(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128) (p1x:DRNumber.DRNumber128:False:, p1y:DRNumber.DRNumber128:False:, p2x:DRNumber.DRNumber128:False:, p2y:DRNumber.DRNumber128:False:, q1x:DRNumber.DRNumber128:False:, q1y:DRNumber.DRNumber128:False:, q2x:DRNumber.DRNumber128:False:, q2y:DRNumber.DRNumber128:False:)
+DRNumber.Predicates static Boolean SegmentsIntersect(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64) (p1x:DRNumber.DRNumber64:False:, p1y:DRNumber.DRNumber64:False:, p2x:DRNumber.DRNumber64:False:, p2y:DRNumber.DRNumber64:False:, q1x:DRNumber.DRNumber64:False:, q1y:DRNumber.DRNumber64:False:, q2x:DRNumber.DRNumber64:False:, q2y:DRNumber.DRNumber64:False:)
+DRNumber.Predicates static Int32 InCircle(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128) (ax:DRNumber.DRNumber128:False:, ay:DRNumber.DRNumber128:False:, bx:DRNumber.DRNumber128:False:, by:DRNumber.DRNumber128:False:, cx:DRNumber.DRNumber128:False:, cy:DRNumber.DRNumber128:False:, dx:DRNumber.DRNumber128:False:, dy:DRNumber.DRNumber128:False:)
+DRNumber.Predicates static Int32 InCircle(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64) (ax:DRNumber.DRNumber64:False:, ay:DRNumber.DRNumber64:False:, bx:DRNumber.DRNumber64:False:, by:DRNumber.DRNumber64:False:, cx:DRNumber.DRNumber64:False:, cy:DRNumber.DRNumber64:False:, dx:DRNumber.DRNumber64:False:, dy:DRNumber.DRNumber64:False:)
+DRNumber.Predicates static Int32 Orient2D(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128) (ax:DRNumber.DRNumber128:False:, ay:DRNumber.DRNumber128:False:, bx:DRNumber.DRNumber128:False:, by:DRNumber.DRNumber128:False:, cx:DRNumber.DRNumber128:False:, cy:DRNumber.DRNumber128:False:)
+DRNumber.Predicates static Int32 Orient2D(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.DRNumber64) (ax:DRNumber.DRNumber64:False:, ay:DRNumber.DRNumber64:False:, bx:DRNumber.DRNumber64:False:, by:DRNumber.DRNumber64:False:, cx:DRNumber.DRNumber64:False:, cy:DRNumber.DRNumber64:False:)
+DRNumber.Rounding field DRNumber.Rounding BestFraction = 0
+DRNumber.Rounding field DRNumber.Rounding Binary = 1
+DRNumber.Rounding field System.Int32 value__
+DRNumber.Rounding implements System.IComparable
+DRNumber.Rounding implements System.IConvertible
+DRNumber.Rounding implements System.IFormattable
+DRNumber.Rounding implements System.ISpanFormattable
+DRNumber.Statistics128 static DRNumber.BatchStatistics`1[DRNumber.DRNumber128] Summarize(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics128 static DRNumber.DRNumber128 Mean(System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics128 static DRNumber.DRNumber128 PopulationCovariance(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics128 static DRNumber.DRNumber128 PopulationVariance(System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics128 static DRNumber.DRNumber128 SampleCovariance(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics128 static DRNumber.DRNumber128 SampleVariance(System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics128 static System.ValueTuple`2[DRNumber.DRNumber128,DRNumber.DRNumber128] FitLine(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics64 static DRNumber.BatchStatistics`1[DRNumber.DRNumber64] Summarize(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics64 static DRNumber.DRNumber64 Mean(System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics64 static DRNumber.DRNumber64 PopulationCovariance(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics64 static DRNumber.DRNumber64 PopulationVariance(System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics64 static DRNumber.DRNumber64 SampleCovariance(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics64 static DRNumber.DRNumber64 SampleVariance(System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics64 static System.ValueTuple`2[DRNumber.DRNumber64,DRNumber.DRNumber64] FitLine(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+type DRNumber.BatchStatistics`1 : System.ValueType
+type DRNumber.DRNumber128 : System.ValueType
+type DRNumber.DRNumber128JsonConverter : System.Text.Json.Serialization.JsonConverter`1[DRNumber.DRNumber128]
+type DRNumber.DRNumber64 : System.ValueType
+type DRNumber.DRNumber64JsonConverter : System.Text.Json.Serialization.JsonConverter`1[DRNumber.DRNumber64]
+type DRNumber.ExactAccumulator : System.Object
+type DRNumber.ExactMoments : System.Object
+type DRNumber.ExactMomentsSnapshot : System.Object
+type DRNumber.InexactResultException : System.ArithmeticException
+type DRNumber.Predicates : System.Object
+type DRNumber.Rounding : System.Enum
+type DRNumber.Statistics128 : System.Object
+type DRNumber.Statistics64 : System.Object
+WIRE D2EB7D990A9E1F31DB8591FEA8DC86CCEE565466469432FBA48DBAF225B1533E
