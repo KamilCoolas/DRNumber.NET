@@ -1,0 +1,17 @@
+task,phase,metric,method,median_ns,metric_value
+changing-sum,complete,normalized_error,double,356.077,113801387902315363950523402448479031755025653/19386589385362119709938096761430433698504775264716714724556800
+changing-sum,complete,normalized_error,binary128,688.100,389058328955491457980998295381129253266355253/22351215803366823784070575276011835977921860173685311465127909416679167020236800
+changing-sum,complete,normalized_error,GMP,1671.413,0
+changing-sum,complete,operand_payload_bytes,double,356.077,128
+changing-sum,prepared,normalized_error,double,88.960,113801387902315363950523402448479031755025653/19386589385362119709938096761430433698504775264716714724556800
+changing-sum,prepared,normalized_error,binary128,147.958,389058328955491457980998295381129253266355253/22351215803366823784070575276011835977921860173685311465127909416679167020236800
+changing-sum,prepared,normalized_error,GMP,688.800,0
+changing-sum,prepared,operand_payload_bytes,double,88.960,128
+shared-sum,complete,normalized_error,double,1253.545,1/141300438308749312
+shared-sum,complete,normalized_error,binary128,2549.260,49/6516332557461208673805772893171220480
+shared-sum,complete,normalized_error,Rationals,3434.043,0
+shared-sum,complete,operand_payload_bytes,double,1253.545,512
+shared-sum,prepared,normalized_error,double,295.524,1/141300438308749312
+shared-sum,prepared,normalized_error,binary128,576.015,49/6516332557461208673805772893171220480
+shared-sum,prepared,normalized_error,Rationals,1739.900,0
+shared-sum,prepared,operand_payload_bytes,double,295.524,512

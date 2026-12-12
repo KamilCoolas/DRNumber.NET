@@ -28,6 +28,26 @@ if (args.Contains("--competitive-audit") || args.Contains("--competitive-memory"
     return;
 }
 
+if (args.Contains("--application-audit") || args.Contains("--application-memory"))
+{
+    bool memory = args.Contains("--application-memory");
+    Console.WriteLine(memory
+        ? "task,method,retained_native_operand_bytes,prepared_native_allocation_bytes,prepared_native_peak_extra_bytes,complete_native_allocation_bytes,complete_native_peak_extra_bytes"
+        : "task,method,active_operands,exact_operands,rounded_operands,unsupported_operands,reference,observed,exact_result,tolerance_1e_12,matches_encoder_for_source,absolute_error,relative_error,normalized_error,input_error,stored_to_result_error,operand_payload_bytes,status");
+    foreach (string scenario in ApplicationPanel.Workloads)
+    {
+        var panel = new ApplicationPanel { Scenario = scenario };
+        panel.Setup();
+        try
+        {
+            if (memory) panel.NativeMemory();
+            else panel.Audit();
+        }
+        finally { panel.CleanUp(); }
+    }
+    return;
+}
+
 if (args.Contains("--identity"))
 {
     var library = typeof(DRNumber64).Assembly;

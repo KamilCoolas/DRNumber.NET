@@ -84,6 +84,7 @@ jobs:
         run: |
           python3 scripts/check-links.py
           python3 scripts/check-panel.py
+          python3 scripts/check-applications.py
           dotnet pack src/DRNumber -c Release -o .artifacts/feed
           python3 scripts/check-readme.py .artifacts/feed
           python3 scripts/inspect-package.py .artifacts/feed 0.9.0-beta.1
