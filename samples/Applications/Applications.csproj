@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/DRNumber/DRNumber.csproj" />
+    <PackageReference Include="Rationals" Version="[2.3.0]" />
+    <PackageReference Include="PeterO.Numbers" Version="[1.8.2]" />
+    <None Update="Statistics/PiDigits.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
