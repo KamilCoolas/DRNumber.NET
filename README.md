@@ -1,5 +1,8 @@
 # DRNumber.NET
 
+[![Product validation](https://github.com/KamilCoolas/DRNumber.NET/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KamilCoolas/DRNumber.NET/actions/workflows/ci.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/KamilCoolas/DRNumber.NET/blob/main/LICENSE)
+
 Fixed-width binary–rational numbers for .NET. Store fractions exactly when representable, use a wide binary exponent range, and control rounding within immutable 8-byte and 16-byte values.
 
 ```csharp
@@ -20,7 +23,13 @@ All three operands of the sum fit exactly. Adding the first two with an ordinary
 
 ## Installation
 
-The package ID is **DRNumber.NET**, the namespace is **DRNumber**, and the target framework is **net10.0**. From the repository root, use the .NET SDK pinned in `global.json` to build a local feed and install the beta in a new console project. The following commands use Bash.
+The package ID is **DRNumber.NET**, the namespace is **DRNumber**, and the target framework is **net10.0**. Once the beta is listed on [NuGet.org](https://www.nuget.org/), run this command in your .NET 10 project directory.
+
+```bash
+dotnet add package DRNumber.NET --version 0.9.0-beta.1 --source https://api.nuget.org/v3/index.json
+```
+
+To try the same version from source, run these Bash commands from the repository root with the SDK pinned in `global.json`.
 
 ```bash
 dotnet pack src/DRNumber -c Release -o .artifacts/feed
