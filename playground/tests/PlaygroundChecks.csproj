@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/DRNumber/DRNumber.csproj" />
+    <Compile Include="../DRNumber.Playground/Engine.cs;../DRNumber.Playground/SourceText.cs;../DRNumber.Playground/Guided.cs" />
+    <Compile Include="../../samples/Applications/Fraction.cs" />
+    <Compile Include="../../tests/DRNumber.Tests/Oracle.cs" />
+  </ItemGroup>
+</Project>

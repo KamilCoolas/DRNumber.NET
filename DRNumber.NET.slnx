@@ -3,6 +3,7 @@
     <Project Path="src/DRNumber/DRNumber.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="playground/tests/PlaygroundChecks.csproj" />
     <Project Path="tests/DRNumber.Tests/DRNumber.Tests.csproj" />
     <Project Path="tests/DRNumber.CompatibilityTests/DRNumber.CompatibilityTests.csproj" />
   </Folder>
@@ -11,5 +12,6 @@
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/Quickstart/Quickstart.csproj" />
+    <Project Path="samples/Applications/Applications.csproj" />
   </Folder>
 </Solution>

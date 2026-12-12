@@ -5,7 +5,8 @@ import re
 from urllib.parse import unquote, urlsplit
 
 root = Path(__file__).resolve().parents[1]
-pages = [*root.glob('*.md'), *(root / 'docs').rglob('*.md'), *(root / '.github').rglob('*.md')]
+pages = [*root.glob('*.md'), *(root / 'docs').rglob('*.md'), *(root / '.github').rglob('*.md'),
+         *(root / 'samples/Applications').rglob('*.md'), root / 'playground/README.md']
 count = 0
 for page in pages:
     for target in re.findall(r'\]\(([^ )]+)\)', page.read_text()):

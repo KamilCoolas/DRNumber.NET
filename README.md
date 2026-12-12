@@ -23,7 +23,7 @@ All three operands of the sum fit exactly. Adding the first two with an ordinary
 
 ## Installation
 
-The package ID is **DRNumber.NET**, the namespace is **DRNumber**, and the target framework is **net10.0**. Once the beta is listed on [NuGet.org](https://www.nuget.org/), run this command in your .NET 10 project directory.
+The package ID is **DRNumber.NET**, the namespace is **DRNumber**, and the target framework is **net10.0**. Run this command to install the public beta from [NuGet.org](https://www.nuget.org/packages/DRNumber.NET/0.9.0-beta.1) in your .NET 10 project directory.
 
 ```bash
 dotnet add package DRNumber.NET --version 0.9.0-beta.1 --source https://api.nuget.org/v3/index.json
@@ -38,6 +38,17 @@ dotnet add .artifacts/demo package DRNumber.NET --version 0.9.0-beta.1 --source 
 ```
 
 Paste the opening example into `.artifacts/demo/Program.cs` and run `dotnet run --project .artifacts/demo --no-restore`. To run the included sample directly from source, use `dotnet run --project samples/Quickstart -c Release`.
+
+## Applications and Playground
+
+Run the six executable application examples covering engineering, invoices,
+statistics, geometry, collection processing and scientific scaling. The
+expanded benchmark panel measures Rationals and PeterO.Numbers ERational
+directly alongside the existing controls.
+
+[Applications and type selection](https://github.com/KamilCoolas/DRNumber.NET/blob/main/samples/Applications/README.md) ·
+[Expanded benchmark evidence](https://github.com/KamilCoolas/DRNumber.NET/blob/main/docs/benchmarks/applications/README.md) ·
+[Build and run the local WebAssembly Playground](https://github.com/KamilCoolas/DRNumber.NET/blob/main/playground/README.md)
 
 ## Features
 

@@ -14,6 +14,10 @@ Install the .NET 10 SDK pinned in `global.json` and Python 3.11 or later. Run th
 | Reproduce package bytes in independent directories | `bash scripts/reproduce-package.sh` |
 | Replay competitive panel on Linux x64 | `bash scripts/competitive.sh` |
 | Verify benchmark tables and evidence | `python3 scripts/check-panel.py` |
+| Run practical examples | `dotnet run --project samples/Applications -c Release` |
+| Replay the expanded panel on Linux x64 | `bash scripts/competitive.sh --applications` |
+| Verify application panel evidence | `python3 scripts/check-applications.py` |
+| Build and test the Playground | [Playground commands](playground/README.md) |
 
 For an arithmetic regression, add the smallest reproducing operands to the corresponding executable check in `tests/DRNumber.Tests`. Use exact fractions, raw words and the independent oracle where applicable. Exercise both widths and both policies. Verify exact-or-fail success and failure separately. Preserve the seed for randomized failures. Run the full audit and the relevant `scripts/check-*-mutants.py` script after editing a numerical path.
 

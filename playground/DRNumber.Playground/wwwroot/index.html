@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore fixed-width binary and rational arithmetic with DRNumber.NET.">
+  <title>DRNumber.NET · Numerical Playground</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a href="#overview" class="brand"><span class="mark" aria-hidden="true">⅟</span> DRNumber<span>.NET</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a><a href="#playground">Playground</a><a href="#benchmarks">Benchmarks</a>
+        <a href="#applications">Applications</a><a href="#documentation">Documentation</a>
+      </nav>
+      <div class="top-actions">
+        <a class="github" href="https://github.com/KamilCoolas/DRNumber.NET">GitHub ↗</a>
+        <button id="theme" type="button" aria-label="Switch to light theme" title="Switch color theme">☼</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section id="overview" class="page">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">FIXED-WIDTH NUMERICS FOR .NET 10</p>
+          <h1>Keep the fraction.</h1>
+          <p class="lede">Store exact ratios when they fit. Work across wide binary scales. Choose an immutable 8-byte or 16-byte number for your data.</p>
+          <div class="actions"><a class="button primary" href="#playground">Open the playground <span aria-hidden="true">→</span></a>
+            <a class="button" href="#benchmarks">Explore the evidence</a></div>
+        </div>
+        <div class="hero-example" aria-label="Exact accumulation example">
+          <div class="hero-example-head"><span>Exact accumulation</span><code>DRNumber128</code></div>
+          <p class="expression">2<sup>900</sup> + ⅓ − 2<sup>900</sup></p>
+          <dl><div><dt>Sequential operators</dt><dd>0</dd></div><div><dt>Exact-intermediate sum</dt><dd class="accent">⅓</dd></div></dl>
+          <a href="#playground/reduction">Try this calculation →</a>
+        </div>
+      </div>
+      <div class="cards">
+        <article><span class="card-symbol" aria-hidden="true">64</span><h2>DRNumber64</h2><p>Eight bytes per value. Store representable small ratios directly in dense arrays.</p></article>
+        <article><span class="card-symbol" aria-hidden="true">128</span><h2>DRNumber128</h2><p>Sixteen bytes per value, with wider rational fields and a larger binary exponent range.</p></article>
+        <article><span class="card-symbol" aria-hidden="true">Σ</span><h2>Exact intermediates</h2><p>Accumulate stored operands as exact fractions and round once at the final encoding.</p></article>
+      </div>
+      <section class="prose-section">
+        <h2>Two representations in one word</h2>
+        <p>Each value uses a binary significand or a scaled integer ratio. Both are finite. The rational fields have a narrower exponent range than the binary fields. Exact working state can grow beyond the stored word size, especially with unrelated denominators.</p>
+        <a href="https://www.nuget.org/packages/DRNumber.NET/0.9.0-beta.1">DRNumber.NET on NuGet ↗</a>
+      </section>
+    </section>
+    <section id="playground" class="page" hidden>
+      <p class="eyebrow">LIVE CALCULATIONS</p><h1>Numerical playground</h1>
+      <p class="lede">Inspect the exact values, physical words and rounding choices produced by DRNumber.NET.</p>
+      <nav id="module-nav" class="tabbar" aria-label="Playground tools"></nav>
+      <div id="play-tool"></div>
+    </section>
+    <section id="benchmarks" class="page" hidden>
+      <p class="eyebrow">REPRODUCIBLE EVIDENCE</p><h1>Benchmark dashboard</h1>
+      <p class="lede">Compare the repository’s recorded measurements by workload, contract and phase.</p>
+      <div class="panel" id="benchmark-panel"></div>
+    </section>
+    <section id="applications" class="page" hidden>
+      <p class="eyebrow">EXECUTABLE C# EXAMPLES</p><h1>Applications</h1>
+      <p class="lede">Change the inputs and compare each result with its exact mathematical reference.</p>
+      <nav id="guide-nav" class="tabbar" aria-label="Application examples"></nav>
+      <div id="guide-tool"></div>
+    </section>
+    <section id="documentation" class="page" hidden>
+      <p class="eyebrow">PROJECT REFERENCE</p><h1>Documentation</h1>
+      <div class="cards doc-cards">
+        <article><h2>Format and API</h2><p>Binary and rational layouts, canonical encodings, range and tie ordering.</p><a href="https://github.com/KamilCoolas/DRNumber.NET/blob/main/docs/FORMAT.md">Format specification ↗</a></article>
+        <article><h2>Exact work</h2><p>Summation, dot products, snapshots and paired statistics.</p><a href="https://github.com/KamilCoolas/DRNumber.NET/blob/main/docs/EXACT-BATCH.md">Exact batch APIs ↗</a></article>
+        <article><h2>Limits and validation</h2><p>Working memory, reproducibility, independent references and compatibility.</p><a href="https://github.com/KamilCoolas/DRNumber.NET/blob/main/docs/VALIDATION.md">Numerical validation ↗</a></article>
+      </div>
+    </section>
+    <noscript><p>Enable JavaScript to run the local WebAssembly engine or view the interactive dashboard.</p></noscript>
+  </main>
+  <footer class="shell foot"><span>DRNumber.NET · MIT License</span><span id="engine-status" role="status">Browser-local .NET WebAssembly</span></footer>
+</body>
+</html>
