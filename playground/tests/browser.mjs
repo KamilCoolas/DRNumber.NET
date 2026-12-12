@@ -1,30 +1,15 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
-import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
-import { extname, join, resolve, sep } from 'node:path';
+import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { serve } from './static-site.mjs';
 
-const assets = resolve(process.argv[2] ?? '.artifacts/playground-publish/wwwroot');
-const repositoryPath = '/DRNumber.NET/';
-const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
-    '.wasm': 'application/wasm', '.csv': 'text/csv' };
-const server = createServer(async (request, response) => {
-    try {
-        const path = new URL(request.url, 'http://localhost').pathname;
-        if (!path.startsWith(repositoryPath)) throw new Error('Expected the repository subpath.');
-        const relative = decodeURIComponent(path.slice(repositoryPath.length)) || 'index.html';
-        const file = resolve(assets, relative);
-        if (!file.startsWith(assets + sep)) throw new Error('Invalid asset.');
-        const body = await readFile(file);
-        response.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream',
-            'Cache-Control': 'no-cache' });
-        response.end(body);
-    } catch { response.writeHead(404).end(); }
-});
-await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-const url = 'http://127.0.0.1:' + server.address().port + repositoryPath;
+const site = await serve(process.argv[2] ?? '.artifacts/playground-publish/wwwroot');
+const url = site.url;
+const packageProject = await readFile(new URL('../../src/DRNumber/DRNumber.csproj', import.meta.url), 'utf8');
+const candidate = packageProject.match(/<Version>([^<]+)<\/Version>/)[1];
 const profile = await mkdtemp(join(tmpdir(), 'drnumber-chrome-'));
 const chrome = spawn(process.env.CHROME_BIN || 'google-chrome', [
     '--headless', '--disable-gpu', '--disable-dev-shm-usage', '--no-first-run', '--disable-background-networking',
@@ -121,7 +106,7 @@ try {
     console.log(`Cold first calculation: ${Math.round(performance.now() - start)} ms, including browser polling.`);
     assert.equal(number['Stored fraction'], '1/3');
     assert.equal(number['Operand size'], '16 bytes');
-    assert.match(await evaluate(`document.querySelector('#engine-status').textContent`), /DRNumber.NET 0\.9\.0-beta\.1/);
+    assert.match(await evaluate(`document.querySelector('#engine-status').textContent`), new RegExp('DRNumber.NET ' + candidate.replaceAll('.', '\\.')));
     const decimal = await run({ first: '0.1', operation: 'decimal', width: '64' });
     const binary = await run({ first: '0.1', operation: 'binary64', width: '128' });
     assert.equal(decimal['Exact source'], '1/10');
@@ -196,7 +181,7 @@ try {
 } finally {
     socket?.close();
     chrome.kill();
-    await new Promise(resolve => server.close(resolve));
+    await site.close();
     await Promise.race([new Promise(resolve => chrome.once('exit', resolve)), sleep(1000)]);
     await rm(profile, { recursive: true, force: true, maxRetries: 3 });
 }

@@ -1,4 +1,5 @@
 import { renderBenchmarks } from './benchmarks.js';
+import { createWorkerClient } from './worker-client.mjs';
 
 const $ = selector => document.querySelector(selector);
 const node = (tag, text, className) => {
@@ -47,60 +48,10 @@ const guides = {
         code: 'var sum = DRNumber128.Sum([DRNumber128.FromFraction(1, 1009),\n    DRNumber128.FromFraction(2, 1009), DRNumber128.FromFraction(-1, 1009)]);' }
 };
 
-let worker;
-let job;
-let startup;
-function resetWorker() {
-    worker?.terminate();
-    worker = undefined;
-    startup = undefined;
-}
-function startWorker() {
-    if (startup) return startup;
-    startup = new Promise((resolve, reject) => {
-        worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
-        const deadline = setTimeout(() => {
-            resetWorker();
-            reject(new Error('The numerical engine exceeded its 20-second startup deadline.'));
-        }, 20000);
-        worker.onerror = event => {
-            clearTimeout(deadline);
-            const error = new Error(event.message || 'The .NET WebAssembly engine could not start.');
-            if (job) job.reject(error);
-            else reject(error);
-            resetWorker();
-        };
-        worker.onmessage = ({ data }) => {
-            if (data.version) {
-                clearTimeout(deadline);
-                $('#engine-status').textContent = 'DRNumber.NET ' + data.version + ' · Browser-local .NET WebAssembly';
-                resolve();
-            } else if (job) {
-                job.resolve(data.result);
-            }
-        };
-    });
-    return startup;
-}
-let busy = false;
-async function calculate(data) {
-    if (busy) throw new Error('A calculation is already running.');
-    busy = true;
-    try {
-        await startWorker();
-        return await new Promise((resolve, reject) => {
-            const deadline = setTimeout(() => {
-                resetWorker();
-                job.reject(new Error('The calculation exceeded 2 seconds. The worker was stopped.'));
-            }, 2000);
-            job = {
-                resolve: result => { clearTimeout(deadline); resolve(result); },
-                reject: error => { clearTimeout(deadline); reject(error); }
-            };
-            worker.postMessage(data);
-        });
-    } finally { job = undefined; busy = false; }
-}
+const engine = createWorkerClient(
+    () => new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }),
+    version => { $('#engine-status').textContent = 'DRNumber.NET ' + version + ' · Browser-local .NET WebAssembly'; }
+);
 
 function optionField(text, options, value) {
     const label = node('label', text);
@@ -187,7 +138,13 @@ function tool(container, id, guide) {
     if (presets.childElementCount) form.append(presets);
     const submit = node('button', 'Calculate', 'primary');
     submit.type = 'submit';
-    form.append(submit);
+    const cancel = node('button', 'Cancel');
+    cancel.type = 'button';
+    cancel.hidden = true;
+    cancel.addEventListener('click', () => engine.cancel());
+    const controlsFooter = node('div', undefined, 'actions');
+    controlsFooter.append(submit, cancel);
+    form.append(controlsFooter);
     const result = node('section', undefined, 'panel result-area');
     const heading = node('h2', 'Result');
     const status = node('p', 'Calculate to inspect the result.', 'hint');
@@ -266,11 +223,13 @@ function tool(container, id, guide) {
 
     form.addEventListener('submit', async event => {
         event.preventDefault();
+        if (submit.disabled) return;
         submit.disabled = true;
+        cancel.hidden = false;
         status.className = 'hint';
         status.textContent = 'Calculating…';
         try {
-            const values = await calculate({ module: guide ? 'guided' : id, width: Number(width.value),
+            const values = await engine.calculate({ module: guide ? 'guided' : id, width: Number(width.value),
                 binary: policy.value === 'binary', operation: guide ? id : operation.value,
                 first: operation.value === 'scaled' ? first.value + '@' + scale.value : first.value,
                 second: second?.value ?? '' });
@@ -281,7 +240,11 @@ function tool(container, id, guide) {
             output.replaceChildren();
             status.textContent = error.message;
             status.className = 'error';
-        } finally { submit.disabled = false; }
+        } finally {
+            submit.disabled = false;
+            if (document.activeElement === cancel) submit.focus();
+            cancel.hidden = true;
+        }
     });
 }
 
@@ -328,5 +291,8 @@ function route() {
         renderBenchmarks($('#benchmark-panel'));
     }
 }
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => {
+    if (location.hash !== '#main') engine.cancel();
+    route();
+});
 route();

@@ -8,6 +8,12 @@ using DRNumber;
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
+if (args is ["--retained-operands", var method, var shape, var count])
+{
+    RetainedOperands.Run(method, shape, int.Parse(count, CultureInfo.InvariantCulture));
+    return;
+}
+
 if (args.Contains("--competitive-audit") || args.Contains("--competitive-memory"))
 {
     bool memory = args.Contains("--competitive-memory");

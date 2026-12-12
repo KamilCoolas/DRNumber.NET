@@ -23,18 +23,18 @@ All three operands of the sum fit exactly. Adding the first two with an ordinary
 
 ## Installation
 
-The package ID is **DRNumber.NET**, the namespace is **DRNumber**, and the target framework is **net10.0**. Run this command to install the public beta from [NuGet.org](https://www.nuget.org/packages/DRNumber.NET/0.9.0-beta.1) in your .NET 10 project directory.
+The package ID is **DRNumber.NET**, the namespace is **DRNumber**, and the target framework is **net10.0**. Run this command to install the published beta from [NuGet.org](https://www.nuget.org/packages/DRNumber.NET/0.9.0-beta.1) in your .NET 10 project directory.
 
 ```bash
 dotnet add package DRNumber.NET --version 0.9.0-beta.1 --source https://api.nuget.org/v3/index.json
 ```
 
-To try the same version from source, run these Bash commands from the repository root with the SDK pinned in `global.json`.
+To try the `0.9.0-beta.2` release candidate locally, run these Bash commands from the repository root with the SDK pinned in `global.json`.
 
 ```bash
 dotnet pack src/DRNumber -c Release -o .artifacts/feed
 dotnet new console -f net10.0 -o .artifacts/demo
-dotnet add .artifacts/demo package DRNumber.NET --version 0.9.0-beta.1 --source "$PWD/.artifacts/feed"
+dotnet add .artifacts/demo package DRNumber.NET --version 0.9.0-beta.2 --source "$PWD/.artifacts/feed"
 ```
 
 Paste the opening example into `.artifacts/demo/Program.cs` and run `dotnet run --project .artifacts/demo --no-restore`. To run the included sample directly from source, use `dotnet run --project samples/Quickstart -c Release`.

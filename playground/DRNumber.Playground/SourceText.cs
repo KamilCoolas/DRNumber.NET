@@ -27,14 +27,16 @@ internal static partial class SourceText
 
         if (kind == "binary64")
         {
-            if (!DoubleGrammar(text, out double value))
+            ValidateDecimal(text);
+            if (!double.TryParse(text, NumberStyles.Float, Culture, out double value) || !double.IsFinite(value))
                 throw new FormatException("Enter a finite binary64 decimal or scientific literal.");
             return Fraction.FromDouble(value);
         }
 
         if (kind == "decimal")
         {
-            if (!DecimalGrammar().IsMatch(text) || !decimal.TryParse(text, NumberStyles.Float, Culture, out decimal value))
+            ValidateDecimal(text);
+            if (!decimal.TryParse(text, NumberStyles.Float, Culture, out decimal value))
                 throw new FormatException("Enter a finite System.Decimal literal.");
             return Fraction.FromDecimal(value);
         }
@@ -51,20 +53,21 @@ internal static partial class SourceText
             Fraction.Scaled(valueExact.N, valueExact.D, Exponent(scaleFields[1], MaxBinaryExponent));
     }
 
-    private static bool DoubleGrammar(string text, out double value)
+    private static (Match Match, int Exponent) ValidateDecimal(string text)
     {
-        value = 0;
-        return DecimalGrammar().IsMatch(text) && double.TryParse(text, NumberStyles.Float, Culture, out value)
-            && double.IsFinite(value);
+        var match = DecimalGrammar().Match(text);
+        if (!match.Success) throw new FormatException("Enter an integer, fraction, decimal, scientific value or scaled fraction.");
+        int length = match.Groups["whole"].Length + match.Groups["part"].Length;
+        if (length == 0 || length > MaxDigits)
+            throw new FormatException("Use a significand with one to 80 digits.");
+        int exponent = match.Groups["exp"].Success ? Exponent(match.Groups["exp"].Value, MaxDecimalExponent) : 0;
+        return (match, exponent);
     }
 
     private static Fraction ParseDecimal(string text)
     {
-        var match = DecimalGrammar().Match(text);
-        if (!match.Success) throw new FormatException("Enter an integer, fraction, decimal, scientific value or scaled fraction.");
-        string digits = match.Groups["whole"].Value + match.Groups["part"].Value;
-        int exp = match.Groups["exp"].Success ? Exponent(match.Groups["exp"].Value, MaxDecimalExponent) : 0;
-        var coefficient = Integer(match.Groups["sign"].Value + digits);
+        var (match, exp) = ValidateDecimal(text);
+        var coefficient = Integer(match.Groups["sign"].Value + match.Groups["whole"].Value + match.Groups["part"].Value);
         int scale = exp - match.Groups["part"].Length;
         return new Fraction(coefficient * BigInteger.Pow(10, Math.Max(0, scale)), BigInteger.Pow(10, Math.Max(0, -scale)));
     }

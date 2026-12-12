@@ -1,9 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <NuGetLockFilePath Condition="'$(DRNumberPackageVersion)' != ''">$(BaseIntermediateOutputPath)candidate-packages.lock.json</NuGetLockFilePath>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/DRNumber/DRNumber.csproj" />
+    <ProjectReference Include="../../src/DRNumber/DRNumber.csproj" Condition="'$(DRNumberPackageVersion)' == ''" />
+    <PackageReference Include="DRNumber.NET" Version="[$(DRNumberPackageVersion)]" Condition="'$(DRNumberPackageVersion)' != ''" />
     <PackageReference Include="Rationals" Version="[2.3.0]" />
     <PackageReference Include="PeterO.Numbers" Version="[1.8.2]" />
     <None Update="Statistics/PiDigits.txt" CopyToOutputDirectory="PreserveNewest" />

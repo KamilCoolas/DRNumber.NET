@@ -79,6 +79,22 @@ for row in memory:
         require(int(row[f"{phase}_native_allocation_bytes"]) >= int(row[f"{phase}_native_peak_extra_bytes"]) >= 0,
                 "Invalid native allocation bounds.")
 
+retained_file = evidence / "retained-operands.csv"
+if retained_file.exists():
+    retained = read(retained_file.name)
+    retained_keys = {(r["method"], r["shape"], int(r["count"]), int(r["process_repetition"])) for r in retained}
+    expected_retained = {(method, shape, count, repetition)
+                         for method in ("DR64", "DR128", "Rationals", "ERational", "BigInteger")
+                         for shape in ("shared", "heterogeneous")
+                         for count in (1024, 100000, 1000000) for repetition in (1, 2, 3)}
+    require(len(retained) == len(expected_retained) and retained_keys == expected_retained,
+            "Missing or duplicate retained-operand repetitions.")
+    for row in retained:
+        require(int(row["construction_allocation_bytes"]) >= int(row["array_allocation_bytes"]) >=
+                int(row["element_payload_bytes"]) > 0, "Invalid retained-operand allocation bounds.")
+        require(int(row["retained_delta_bytes"]) > 0, "Nonpositive retained-operand heap delta.")
+    print(f"PASS {len(retained)} retained-operand records")
+
 projection = ["task,phase,metric,method,median_ns,metric_value"]
 for task in sorted(tasks):
     for phase in sorted(phases):

@@ -143,6 +143,7 @@ internal static class Engine
         bool dot = operation == "dot";
         var weights = dot ? SourceText.List(second) : [];
         if (dot && source.Length != weights.Length) throw new FormatException("Both lists must have the same number of values.");
+        if (dot) SourceText.CheckGrowth(source.Concat(weights));
         var exact = Fraction.Zero;
         for (int i = 0; i < source.Length; i++) exact += dot ? source[i] * weights[i] : source[i];
         var left = new ExactAccumulator();

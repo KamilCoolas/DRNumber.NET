@@ -1,6 +1,8 @@
 name: Playground
 
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - '.github/workflows/playground.yml'
@@ -16,6 +18,10 @@ on:
         description: Deploy the verified main build to GitHub Pages
         type: boolean
         default: false
+      revision:
+        description: Exact approved main commit SHA for deployment
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -35,6 +41,11 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
+      - name: Verify the approved deployment revision
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy
+        env:
+          APPROVED_REVISION: ${{ inputs.revision }}
+        run: test "$GITHUB_REF" = refs/heads/main && test "$APPROVED_REVISION" = "$GITHUB_SHA"
       - name: Build and verify published assets
         run: |
           dotnet workload restore playground/DRNumber.Playground
@@ -42,6 +53,7 @@ jobs:
           dotnet run --project samples/Applications -c Release
           dotnet publish playground/DRNumber.Playground -c Release -o .artifacts/playground-publish
           touch .artifacts/playground-publish/wwwroot/.nojekyll
+          node playground/tests/worker-client.mjs
           node playground/tests/browser.mjs .artifacts/playground-publish/wwwroot
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
         if: github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == 'refs/heads/main'

@@ -34,9 +34,10 @@ Choose an appropriate isolated logical CPU on your host. Each competitive run sa
 | [Native memory](memory.csv) | Retained allocated operand bytes, gross allocation and peak extra live native bytes |
 | [Pareto projections](projections.csv) | Non-dominated latency/error and latency/known-payload points among tolerance-eligible rows |
 | [Scaling](scaling.csv) | Diagnostic CLI sweep across 16 to 1,000,000 elements, separate from the BenchmarkDotNet panel |
+| [Retained operands](retained-operands.csv) | Supplemental forced-GC heap deltas and allocation traffic from isolated processes |
 | [Integrity checks](checksums.sha256) | SHA-256 digests of the published CSV files |
 
-Inline operand payload excludes object headers; native retained operand bytes include native operand structs and their allotted GMP limb storage. Managed allocation is traffic rather than retained heap. Process RSS includes the runtime and all live state. Managed rational retained heap and accumulator capacity were not measured directly.
+Inline operand payload excludes object headers; native retained operand bytes include native operand structs and their allotted GMP limb storage. Managed allocation is traffic rather than retained heap. Process RSS includes the runtime and all live state. This timing panel does not measure retained managed heap or accumulator capacity. The supplemental retained-operand experiment below measures the incremental managed heap of the stored arrays and their reachable values.
 
 The recorded timing run used Linux x64, Ubuntu 26.04, AMD Ryzen 7 9800X3D, SDK 10.0.405, .NET 10.0.16 with x64 RyuJIT, logical CPU 6, GMP 6.3.0 and GCC with quadmath. See the [original panel](../README.md) for broader coverage with its own separate dataset definition and measurement boundaries.
 
@@ -57,8 +58,17 @@ Median nanoseconds per task. The raw timing file includes the corresponding allo
 | GMP | 2,808.8 | 6,838.2 | 688.8 | 1,671.4 |
 | GCC binary128 | 576.0 | 2,549.3 | 148.0 | 688.1 |
 
-DR64 returned the exact shared result at 2.53 µs prepared and 6.94 µs from source. Rationals was faster in both phases. DR64 allocated zero bytes during the prepared arithmetic and held 512 bytes of operand payload. ERational was slower in both phases, preserving the same exact result. GMP had a lower source-to-result median than DR64 on this fixture, with a small difference relative to its confidence interval.
+DR64 returned the exact shared result at 2.53 µs prepared and 6.94 µs from source. Rationals was faster in both phases. DR64 allocated zero bytes during the prepared arithmetic and held 512 bytes of operand payload. ERational was slower in both phases, preserving the same exact result. The 6.940 µs and 6.838 µs complete-phase medians for DR64 and GMP are close. This run does not support a speed advantage between them.
 
-On changing denominators, both DR widths meet tolerance. The 64-bit path takes 91.31 µs and allocates 56,216 managed bytes from source. The 128-bit path takes 21.84 µs and allocates 5,016 bytes, and Rationals and GMP return the exact result sooner than either. Decimal and binary64 are substantially faster when the measured tolerance is sufficient.
+On changing denominators, both DR widths meet tolerance. The 64-bit path takes 91.31 µs and allocates 56,216 managed bytes from source. The 128-bit path takes 21.84 µs and allocates 5,016 bytes, and Rationals and GMP return the exact result sooner than either. Rationals outperformed both DR widths in both timing phases of both profiles. Decimal and binary64 are substantially faster when the measured tolerance is sufficient.
 
 The separate 1,000,000-element scaling case measures 8,000,024 and 16,000,024 bytes at array allocation for DR64 and DR128. Each number includes a 24-byte array overhead on the tested host. The full scaling process reached 103,096 KiB resident memory. These figures apply to the CLI sweep, with operand, weight and baseline arrays live, and exclude BenchmarkDotNet execution.
+
+
+## Retained operand experiment
+
+Run `bash scripts/retained-operands.sh` with the pinned SDK. Each row comes from a fresh process with a 512 MiB managed heap limit. The experiment measures arrays of 1,024, 100,000 and 1,000,000 equivalent values using three repetitions per method, dataset and length. Every stored operand is checked against the exact source fraction. The common denominator is 1009. The heterogeneous denominator varies as `1009 + 2*i`, with numerator `1 + i % 127`.
+
+Array allocation is the thread allocation delta around the array constructor. Construction traffic includes array allocation and all allocations during operand conversion. Retained bytes are the change in `GC.GetTotalMemory(forceFullCollection: true)` between a warmed baseline and the populated live array. This is a process-level managed heap estimate. Shared objects contribute at most once to the heap delta, and objects already present at baseline contribute no additional retained bytes. The measurement includes small runtime noise. The CSV keeps all repetitions. No reduction or temporary accumulator is included.
+
+At 1,000,000 operands the measured retained deltas were about 8 MB for DRNumber64, 16 MB for DRNumber128, 32 MB for Rationals and the custom BigInteger rational, and 80 MB for ERational. ERational's 8 MB inline payload consists of references. Its construction allocated about 144 MB, including objects collected before the retained reading. The numerator and denominator values in this corpus fit small integers. Larger BigInteger components can require additional managed arrays.

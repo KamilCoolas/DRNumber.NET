@@ -20,10 +20,29 @@ Open [the locally served playground](http://127.0.0.1:8000/DRNumber.NET/#playgro
 
 ```sh
 dotnet run --project playground/tests -c Release
+node playground/tests/worker-client.mjs
 node playground/tests/browser.mjs .artifacts/playground-publish/wwwroot
 ```
 
 The browser harness uses Node 22 or newer and headless Chrome with the Chrome DevTools Protocol. The server and debug ports bind locally. Set `CHROME_BIN` if Chrome uses a different executable name. The harness covers the desktop (1440×900) and mobile (390×844) viewports, direct fragment URLs, refresh, asset loading, numeric examples, input limits and the original and expanded evidence datasets.
+
+For the optional browser comparison and fault-injection suite, install the pinned
+Playwright tooling separately from the website and run:
+
+```sh
+npm install --prefix .artifacts/browser-tools playwright@1.58.2
+.artifacts/browser-tools/node_modules/.bin/playwright install firefox webkit
+PLAYWRIGHT_MODULE="$PWD/.artifacts/browser-tools/node_modules/playwright" \
+  node playground/tests/cross-browser.mjs .artifacts/playground-publish/wwwroot
+```
+
+The dependency is for tests only. Use its matching OS packages on a supported host.
+The Chromium coverage uses the local Chrome binary. WebKit automation and the
+Safari application are distinct. The suite measures HTTP response body bytes
+with gzip when available and elapsed time through first interaction on loopback.
+It injects a busy worker, a stalled startup, exceptions and a bounded test
+WebAssembly memory allocation failure. Each case must recover with a real
+DRNumber calculation. The worker protocol test separately rejects stale replies.
 
 ## Browser input budgets
 
@@ -38,10 +57,10 @@ The browser harness uses Node 22 or newer and headless Chrome with the Chrome De
 | Execution and concurrency | One request at a time, 20 seconds to start the worker, 2 seconds per calculation |
 | Runtime linear memory | 32 MiB starting size, 128 MiB WebAssembly maximum |
 
-These are Playground controls. Dot-product growth accounting includes both stored lists before entering the accumulator. The worker is terminated on timeout, so the next request can start with a clean runtime. The linear-memory maximum does not include unrelated browser memory. Decimal display is rounded. Keys in the result table indicate when a mathematical fraction is exact and when it is too large to print.
+These are Playground controls. Dot-product growth accounting includes both stored lists before entering the accumulator. The worker is terminated on timeout or explicit cancellation, so the next request can start with a clean runtime. Moving to a different tool cancels any in-flight calculation. The linear-memory maximum does not include unrelated browser memory. Decimal display is rounded. Keys in the result table indicate when a mathematical fraction is exact and when it is too large to print.
 
 Examples of input include `1/7`, `2^-900`, `1/7@568` and `0.1`. Select **System.Decimal source** or **Binary64 source** to use the exact finite value stored by that conventional type. The default **Exact text** source uses the exact decimal fraction.
 
 ## Hosting
 
-[The Playground workflow](../.github/workflows/playground.yml) validates published static assets. It deploys only on a manual run with deployment selected on `main`. Configure Pages to use GitHub Actions and set a required reviewer on the `github-pages` environment before an authorized first deployment. The build uses repository-relative paths, a hash route, and runtime-fingerprinted assets. Reloading revalidates the entry assets according to the host's HTTP cache policy. The workflow publishes a build artifact rather than committing generated assets.
+[The Playground workflow](../.github/workflows/playground.yml) validates published static assets. It deploys only on a manual run with deployment selected on `main` and an exact approved commit SHA matching the workflow revision. Configure Pages to use GitHub Actions and set a required reviewer on the `github-pages` environment before an authorized first deployment. The build uses repository-relative paths, a hash route, and runtime-fingerprinted assets. Reloading revalidates the entry assets according to the host's HTTP cache policy. The workflow publishes a build artifact rather than committing generated assets.

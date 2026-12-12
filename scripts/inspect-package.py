@@ -10,9 +10,11 @@ from zipfile import ZipFile
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("feed", type=Path)
-parser.add_argument("version")
+parser.add_argument("version", nargs="?")
 args = parser.parse_args()
 root = Path(__file__).resolve().parent.parent
+version = args.version or subprocess.check_output(
+    ["dotnet", "msbuild", "src/DRNumber/DRNumber.csproj", "-getProperty:PackageVersion"], cwd=root, text=True).strip()
 manifest = "DRNumber.NET.nuspec"
 common = {manifest, "_rels/.rels", "[Content_Types].xml",
           "package/services/metadata/core-properties/nuget.psmdcp"}
@@ -28,7 +30,7 @@ with tempfile.TemporaryDirectory() as temporary:
         ("nupkg", {"LICENSE", "README.md", "CHANGELOG.md", prefix + "dll", prefix + "xml"}),
         ("snupkg", {prefix + "pdb"}),
     ):
-        path = args.feed / f"DRNumber.NET.{args.version}.{extension}"
+        path = args.feed / f"DRNumber.NET.{version}.{extension}"
         with ZipFile(path) as archive:
             require(sorted(archive.namelist()) == sorted(common | extra), f"unexpected files in {extension}")
             require(archive.testzip() is None, f"invalid {extension} CRC")
@@ -38,7 +40,7 @@ with tempfile.TemporaryDirectory() as temporary:
             def text(name):
                 return metadata.findtext(f"n:{name}", namespaces=metadata_ns)
 
-            require(text("id") == "DRNumber.NET" and text("version") == args.version, "package identity")
+            require(text("id") == "DRNumber.NET" and text("version") == version, "package identity")
             groups = metadata.findall("n:dependencies/n:group", metadata_ns)
             require(len(groups) == 1 and groups[0].get("targetFramework") == "net10.0" and not list(groups[0]),
                     "target framework and runtime dependencies")

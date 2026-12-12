@@ -42,14 +42,16 @@
         </div>
       </div>
       <div class="cards">
-        <article><span class="card-symbol" aria-hidden="true">64</span><h2>DRNumber64</h2><p>Eight bytes per value. Store representable small ratios directly in dense arrays.</p></article>
-        <article><span class="card-symbol" aria-hidden="true">128</span><h2>DRNumber128</h2><p>Sixteen bytes per value, with wider rational fields and a larger binary exponent range.</p></article>
+        <article><span class="card-symbol" aria-hidden="true">64</span><h2>DRNumber64</h2><p>Choose eight-byte values for dense arrays of small exact ratios, such as a shared-denominator collection.</p></article>
+        <article><span class="card-symbol" aria-hidden="true">128</span><h2>DRNumber128</h2><p>Choose sixteen-byte values for wider rational fields, large offsets with small differences, or binary magnitudes such as 2¹¹⁰⁰.</p></article>
         <article><span class="card-symbol" aria-hidden="true">Σ</span><h2>Exact intermediates</h2><p>Accumulate stored operands as exact fractions and round once at the final encoding.</p></article>
       </div>
       <section class="prose-section">
         <h2>Two representations in one word</h2>
         <p>Each value uses a binary significand or a scaled integer ratio. Both are finite. The rational fields have a narrower exponent range than the binary fields. Exact working state can grow beyond the stored word size, especially with unrelated denominators.</p>
-        <a href="https://www.nuget.org/packages/DRNumber.NET/0.9.0-beta.1">DRNumber.NET on NuGet ↗</a>
+        <p>Install the published beta in a .NET 10 project.</p>
+        <pre><code>dotnet add package DRNumber.NET --version 0.9.0-beta.1</code></pre>
+        <a href="https://www.nuget.org/packages/DRNumber.NET/0.9.0-beta.1">Published beta on NuGet ↗</a>
       </section>
     </section>
     <section id="playground" class="page" hidden>

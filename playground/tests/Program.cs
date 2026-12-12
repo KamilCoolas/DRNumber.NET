@@ -26,6 +26,13 @@ Equal(Fraction.Scaled(3, 1, -1075).ToDouble(), double.Epsilon * 2);
 Equal(new Fraction(5, 2).RoundInteger(), new System.Numerics.BigInteger(2));
 Equal(new Fraction(-7, 2).RoundInteger(), new System.Numerics.BigInteger(-4));
 Throws<FormatException>(() => SourceText.Parse("7e1501"));
+foreach (string sourceKind in new[] { "exact", "decimal", "binary64" })
+{
+    Throws<FormatException>(() => SourceText.Parse(new string('0', 81) + "1", sourceKind));
+    Throws<FormatException>(() => SourceText.Parse("0e1501", sourceKind));
+    Throws<FormatException>(() => SourceText.Parse(new string(' ', 192) + "1", sourceKind));
+}
+Throws<FormatException>(() => Engine.Calculate("reduction", 128, false, "dot", "1/1@16390", "1/1@16390"));
 Throws<FormatException>(() => SourceText.Parse("1@16601"));
 Throws<FormatException>(() => SourceText.Parse(new string('1', 81)));
 Throws<FormatException>(() => SourceText.Parse("1,000"));
