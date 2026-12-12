@@ -9,7 +9,7 @@ The footer reads the library informational version from the loaded assembly. The
 From the repository root with the pinned SDK:
 
 ```sh
-dotnet workload restore playground/DRNumber.Playground
+dotnet workload restore playground/DRNumber.Playground/DRNumber.Playground.csproj
 dotnet publish playground/DRNumber.Playground -c Release -o .artifacts/playground-publish
 mkdir -p .artifacts/site
 ln -sfn ../playground-publish/wwwroot .artifacts/site/DRNumber.NET

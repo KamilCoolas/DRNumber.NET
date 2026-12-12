@@ -48,7 +48,7 @@ jobs:
         run: test "$GITHUB_REF" = refs/heads/main && test "$APPROVED_REVISION" = "$GITHUB_SHA"
       - name: Build and verify published assets
         run: |
-          dotnet workload restore playground/DRNumber.Playground
+          dotnet workload restore playground/DRNumber.Playground/DRNumber.Playground.csproj
           dotnet run --project playground/tests -c Release
           dotnet run --project samples/Applications -c Release
           dotnet publish playground/DRNumber.Playground -c Release -o .artifacts/playground-publish
