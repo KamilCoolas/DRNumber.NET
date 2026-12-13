@@ -23,13 +23,13 @@ All three operands of the sum fit exactly. Adding the first two with an ordinary
 
 ## Installation
 
-The package ID is **DRNumber.NET**, the namespace is **DRNumber**, and the target framework is **net10.0**. Run this command to install the published beta from [NuGet.org](https://www.nuget.org/packages/DRNumber.NET/0.9.0-beta.1) in your .NET 10 project directory.
+The package ID is **DRNumber.NET**, the namespace is **DRNumber**, and the target framework is **net10.0**. Run this command in your .NET 10 project directory to install the published beta. [DRNumber.NET 0.9.0-beta.2 on NuGet.org](https://www.nuget.org/packages/DRNumber.NET/0.9.0-beta.2)
 
 ```bash
-dotnet add package DRNumber.NET --version 0.9.0-beta.1 --source https://api.nuget.org/v3/index.json
+dotnet add package DRNumber.NET --version 0.9.0-beta.2 --source https://api.nuget.org/v3/index.json
 ```
 
-To try the `0.9.0-beta.2` release candidate locally, run these Bash commands from the repository root with the SDK pinned in `global.json`.
+To build and try `0.9.0-beta.2` locally, run these Bash commands from the repository root with the SDK pinned in `global.json`.
 
 ```bash
 dotnet pack src/DRNumber -c Release -o .artifacts/feed
@@ -122,7 +122,23 @@ Median time per numeric source-to-result task (ns).
 
 DRNumber64 preserved the exact shared-denominator sum and finished sooner than both arbitrary-precision methods in this run. On offset covariance it missed the tolerance and took longer than either. DRNumber128 returned the exact covariance. Decimal and native binary128 met the tolerance in less time.
 
-Input preservation counts 436 slots, including 116 auxiliary zeros. The timing table reports median nanoseconds for converting numeric source records and calculating a result. Prepared arithmetic, dispersion, allocation traffic and retained operand sizes are reported separately. GMP computes the complete rational internally and returns low words to the timed caller. The accuracy audit separately extracts the complete result. The managed exact competitor is a custom BigInteger implementation. Rationals 2.3.0 is a test reference. [Benchmark methods and CSV evidence](https://github.com/KamilCoolas/DRNumber.NET/blob/main/docs/benchmarks/README.md)
+Input preservation counts 436 slots, including 116 auxiliary zeros. The timing table reports median nanoseconds for converting numeric source records and calculating a result. Prepared arithmetic, dispersion, allocation traffic and retained operand sizes are reported separately. GMP computes the complete rational internally and returns low words to the timed caller. The accuracy audit separately extracts the complete result. The managed exact competitor is a custom BigInteger implementation. In this panel, Rationals 2.3.0 serves as a test reference. [Benchmark methods and CSV evidence](https://github.com/KamilCoolas/DRNumber.NET/blob/main/docs/benchmarks/README.md)
+
+### Beta.2 application benchmarks
+
+The separate beta.2 panel directly benchmarks Rationals 2.3.0, PeterO.Numbers ERational 1.8.2 and GMP alongside the DRNumber types and other controls. It measures two sums on Linux x64 with .NET 10 and a Ryzen 7 9800X3D. The shared-denominator profile uses 64 operands and the changing-denominator profile uses 16. Both DRNumber types returned the exact shared sum, 2510/1009. They represented all 16 changing-denominator inputs exactly and rounded the final sum, whose exact denominator is 148 bits. Rationals, ERational and GMP returned both sums exactly. All ten methods met the normalized error tolerance of 10^-12 on both profiles.
+
+| Method | Shared denominator (µs) | Changing denominators (µs) |
+| --- | ---: | ---: |
+| DRNumber64 | 6.940 | 91.311 |
+| DRNumber128 | 10.305 | 21.835 |
+| Rationals | 3.434 | 3.806 |
+| ERational | 10.974 | 44.196 |
+| GMP | 6.838 | 1.671 |
+
+The table shows median source-to-result times, including operand conversion. Rationals was faster than both DRNumber types in both profiles. GMP and DRNumber64 had close medians on the shared sum. GMP was faster than both DRNumber types on changing denominators, and ERational was faster than DRNumber64 on that profile. The full results include prepared arithmetic timings, raw samples, dispersion and allocation data. [Application benchmark methods and results](https://github.com/KamilCoolas/DRNumber.NET/blob/main/docs/benchmarks/applications/README.md)
+
+A separate experiment used fresh processes and three repetitions per method and dataset to estimate retained managed heap after full garbage collection. For arrays of one million equivalent small-integer fractions, the measured deltas were about **8 MB** for DRNumber64, **16 MB** for DRNumber128, **32 MB** for Rationals and **79.86 MB** for ERational. These figures cover the populated arrays and their reachable values relative to a warmed baseline. The experiment ran no reductions, so it provides no estimate of arithmetic working memory. [Retained operand measurements](https://github.com/KamilCoolas/DRNumber.NET/blob/main/docs/benchmarks/applications/retained-operands.csv)
 
 ## Exact reductions and statistics
 
