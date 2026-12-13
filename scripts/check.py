@@ -4,6 +4,7 @@
 import argparse
 import os
 from pathlib import Path
+from xml.etree import ElementTree as ET
 import subprocess
 import sys
 import tempfile
@@ -48,9 +49,29 @@ dotnet(contract, "--baseline")
 feed = out / "feed"
 dotnet("pack", library, "-c", "Release", "--no-build", "-o", feed)
 version = subprocess.check_output(["dotnet", "msbuild", library, "-getProperty:PackageVersion"], cwd=root, text=True).strip()
-consumer(package, "DRNumber.PackageTests", feed, out / "packages")
-consumer("samples/Quickstart/Quickstart.csproj", "Quickstart", feed, out / "packages",
-         f"-p:DRNumberPackageVersion={version}")
+package_version = f"-p:DRNumberPackageVersion={version}"
+consumer(package, "DRNumber.PackageTests", feed, out / "packages", package_version)
+consumer("samples/Quickstart/Quickstart.csproj", "Quickstart", feed, out / "packages", package_version)
+applications = "samples/Applications/Applications.csproj"
+application_artifacts = out / "Applications"
+application_env = dict(os.environ, NUGET_PACKAGES=str(out / "application-packages"))
+application_config = out / "Applications.NuGet.config"
+config = ET.Element("configuration")
+sources = ET.SubElement(config, "packageSources")
+ET.SubElement(sources, "clear")
+ET.SubElement(sources, "add", key="candidate", value=str(feed))
+ET.SubElement(sources, "add", key="comparators", value="https://api.nuget.org/v3/index.json")
+mapping = ET.SubElement(config, "packageSourceMapping")
+ET.SubElement(ET.SubElement(mapping, "packageSource", key="candidate"), "package", pattern="DRNumber.NET")
+comparators = ET.SubElement(mapping, "packageSource", key="comparators")
+for pattern in ("Rationals", "PeterO.Numbers"):
+    ET.SubElement(comparators, "package", pattern=pattern)
+ET.ElementTree(config).write(application_config, encoding="utf-8", xml_declaration=True)
+dotnet("restore", applications, "--configfile", application_config, "--artifacts-path", application_artifacts,
+       package_version, env=application_env)
+dotnet("build", applications, "-c", "Release", "--no-restore", "--artifacts-path", application_artifacts,
+       package_version, env=application_env)
+dotnet(application_artifacts / "bin" / "Applications" / "release" / "Applications.dll", env=application_env)
 
 validation = executable("DRNumber.Tests")
 if args.mode == "audit":
@@ -67,8 +88,6 @@ else:
 if args.aot_rid:
     # Runtime and linker packs come from the standard NuGet feed. Only this
     # local feed is mapped to the DRNumber.NET identity.
-    from xml.etree import ElementTree as ET
-
     config = ET.Element("configuration")
     sources = ET.SubElement(config, "packageSources")
     ET.SubElement(sources, "clear")

@@ -60,17 +60,21 @@ void *drn_prepare(const operand *x, const operand *y, int n, int op, int quad) {
     state *s = allocate(sizeof(*s));
     s->op = op; s->length = n; s->quad = quad;
     size_t width = quad ? sizeof(__float128) : sizeof(mpq_t);
-    s->x = allocate(n * width); s->y = allocate(n * width);
+    s->x = allocate(n * width); s->y = y ? allocate(n * width) : NULL;
     if (quad) {
         for (int i = 0; i < n; i++) {
             ((__float128 *)s->x)[i] = load_quad(x[i]);
-            ((__float128 *)s->y)[i] = load_quad(y[i]);
+            if (y) ((__float128 *)s->y)[i] = load_quad(y[i]);
         }
     } else {
         mpq_inits(s->qresult, s->a, s->b, s->c, s->e, s->f, NULL);
         for (int i = 0; i < n; i++) {
-            mpq_init(((mpq_t *)s->x)[i]); mpq_init(((mpq_t *)s->y)[i]);
-            load_q(((mpq_t *)s->x)[i], x[i]); load_q(((mpq_t *)s->y)[i], y[i]);
+            mpq_init(((mpq_t *)s->x)[i]);
+            load_q(((mpq_t *)s->x)[i], x[i]);
+            if (y) {
+                mpq_init(((mpq_t *)s->y)[i]);
+                load_q(((mpq_t *)s->y)[i], y[i]);
+            }
         }
     }
     return s;
@@ -81,11 +85,13 @@ void drn_release(void *context) {
     size_t width = s->quad ? sizeof(__float128) : sizeof(mpq_t);
     if (!s->quad) {
         for (int i = 0; i < s->length; i++) {
-            mpq_clear(((mpq_t *)s->x)[i]); mpq_clear(((mpq_t *)s->y)[i]);
+            mpq_clear(((mpq_t *)s->x)[i]);
+            if (s->y) mpq_clear(((mpq_t *)s->y)[i]);
         }
         mpq_clears(s->qresult, s->a, s->b, s->c, s->e, s->f, NULL);
     }
-    release(s->x, s->length * width); release(s->y, s->length * width);
+    release(s->x, s->length * width);
+    if (s->y) release(s->y, s->length * width);
     release(s, sizeof(*s));
 }
 
@@ -182,5 +188,29 @@ int drn_retained_bytes(void *context) {
         retained += (mpq_numref(x[i])->_mp_alloc + mpq_denref(x[i])->_mp_alloc +
             mpq_numref(y[i])->_mp_alloc + mpq_denref(y[i])->_mp_alloc) * sizeof(mp_limb_t);
     }
+    return (int)retained;
+}
+
+// Complete canonical export with a caller-provided, bounded buffer per integer.
+int drn_sum_export(void *context, unsigned char *num, unsigned char *den, size_t capacity,
+                   size_t *nlen, size_t *dlen, int *sign) {
+    state *s = context;
+    run_exact(s);
+    mpz_srcptr n = mpq_numref(s->qresult), d = mpq_denref(s->qresult);
+    if ((mpz_sizeinbase(n, 2) + 7) / 8 > capacity || (mpz_sizeinbase(d, 2) + 7) / 8 > capacity)
+        return 0;
+    mpz_export(num, nlen, -1, 1, 0, 0, n);
+    mpz_export(den, dlen, -1, 1, 0, 0, d);
+    *sign = mpz_sgn(n);
+    return 1;
+}
+
+int drn_sum_retained(void *context) {
+    state *s = context;
+    if (s->quad) return s->length * sizeof(__float128);
+    size_t retained = s->length * sizeof(mpq_t);
+    mpq_t *x = s->x;
+    for (int i = 0; i < s->length; i++)
+        retained += (mpq_numref(x[i])->_mp_alloc + mpq_denref(x[i])->_mp_alloc) * sizeof(mp_limb_t);
     return (int)retained;
 }

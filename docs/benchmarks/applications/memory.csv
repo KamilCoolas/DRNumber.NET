@@ -1,0 +1,5 @@
+task,method,retained_native_operand_bytes,prepared_native_allocation_bytes,prepared_native_peak_extra_bytes,complete_native_allocation_bytes,complete_native_peak_extra_bytes
+shared-sum,GMP,3072,0,0,3392,3384
+shared-sum,binary128,1024,0,0,1264,1264
+changing-sum,GMP,768,0,0,1200,1112
+changing-sum,binary128,256,0,0,496,496

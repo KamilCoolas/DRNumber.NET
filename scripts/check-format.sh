@@ -6,6 +6,7 @@ if [[ ${1:-} == --fix ]]; then mode=(); fi
 
 # Check the maintained formatting scope.
 dotnet format whitespace . --folder "${mode[@]}" --include \
-    benchmarks/DRNumber.Benchmarks/{BatchWorkloads,Competitive,CompetitivePanel,GeneralFormatControl,RemainderWorkloads,CompleteWorkloads,DivisionFallbackDiagnostics,GenericMathWorkloads,LifecycleControls,LifecycleWorkloads,GcdDiagnostics,Program,RationalWorkloads,Workloads}.cs \
+    benchmarks/DRNumber.Benchmarks/{ApplicationPanel,BatchWorkloads,Competitive,CompetitivePanel,GeneralFormatControl,RemainderWorkloads,CompleteWorkloads,DivisionFallbackDiagnostics,GenericMathWorkloads,LifecycleControls,LifecycleWorkloads,GcdDiagnostics,Program,RationalWorkloads,RetainedOperands,Workloads}.cs \
     tests/DRNumber.CompatibilityTests/Program.cs tests/DRNumber.PackageTests/Program.cs \
-    tests/DRNumber.Tests/{BetaFuzzChecks,CertifiedTieChecks,ConsolidationChecks,ConversionTextChecks,DivisionChecks,ExactBatchChecks,GenericMathChecks,RationalArithmeticChecks,WideRoundingChecks}.cs src/DRNumber/{BinaryQuotient,DRNumber64.GenericMath,DRNumber128.GenericMath,DRNumber64.GenericMathText,DRNumber128.GenericMathText,DRNumber64.Reductions,DRNumber128.Reductions,ExactBatch,ExactMoments,GenericMathConversion,GenericMathText,ScaledRemainder}.cs samples/{Quickstart,NativeAot}/Program.cs scripts/inspect-symbols.cs
+    tests/DRNumber.Tests/{BetaFuzzChecks,CertifiedTieChecks,ConsolidationChecks,ConversionTextChecks,DivisionChecks,ExactBatchChecks,GenericMathChecks,RationalArithmeticChecks,WideRoundingChecks}.cs src/DRNumber/{BinaryQuotient,DRNumber64.GenericMath,DRNumber128.GenericMath,DRNumber64.GenericMathText,DRNumber128.GenericMathText,DRNumber64.Reductions,DRNumber128.Reductions,ExactBatch,ExactMoments,GenericMathConversion,GenericMathText,ScaledRemainder}.cs samples/{Quickstart,NativeAot}/Program.cs scripts/inspect-symbols.cs \
+    samples/Applications playground/DRNumber.Playground playground/tests

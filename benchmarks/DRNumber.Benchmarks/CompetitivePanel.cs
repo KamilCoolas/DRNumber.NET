@@ -255,14 +255,20 @@ internal static class CompetitiveNative
 {
     private const string Library = "drn_competitive";
 
+    [DllImport(Library, EntryPoint = "drn_sum_export")]
+    internal static extern unsafe int SumExport(nint context, byte* n, byte* d, nuint capacity,
+        out nuint nLength, out nuint dLength, out int sign);
+    [DllImport(Library, EntryPoint = "drn_sum_retained")]
+    internal static extern int SumRetained(nint context);
+
     [DllImport(Library, EntryPoint = "drn_native_init")]
     internal static extern void Initialize();
     [DllImport(Library, EntryPoint = "drn_prepare")]
-    internal static extern nint Prepare(CompetitiveOperand[] x, CompetitiveOperand[] y, int count, CompetitiveOperation op, int quad);
+    internal static extern nint Prepare(CompetitiveOperand[] x, CompetitiveOperand[]? y, int count, CompetitiveOperation op, int quad);
     [DllImport(Library, EntryPoint = "drn_run")]
     internal static extern NativeWord Run(nint context);
     [DllImport(Library, EntryPoint = "drn_full")]
-    internal static extern NativeWord Full(CompetitiveOperand[] x, CompetitiveOperand[] y, int count, CompetitiveOperation op, int quad);
+    internal static extern NativeWord Full(CompetitiveOperand[] x, CompetitiveOperand[]? y, int count, CompetitiveOperation op, int quad);
     [DllImport(Library, EntryPoint = "drn_release")]
     internal static extern void Release(nint context);
     [DllImport(Library, EntryPoint = "drn_exact_text")]

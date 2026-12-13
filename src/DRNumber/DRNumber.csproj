@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>0.9.0-beta.1</Version>
+    <Version>0.9.0-beta.2</Version>
     <PackageId>DRNumber.NET</PackageId>
     <PackageProjectUrl>https://github.com/KamilCoolas/DRNumber.NET</PackageProjectUrl>
     <RepositoryUrl>https://github.com/KamilCoolas/DRNumber.NET.git</RepositoryUrl>
@@ -11,7 +11,7 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Description>Fixed-width binary and scaled rational numbers, exact accumulation, statistics, and predicates.</Description>
-    <PackageReleaseNotes>Initial public beta with exact reductions, paired statistics and Generic Math.</PackageReleaseNotes>
+    <PackageReleaseNotes>Adds executable applications, direct rational-library comparisons and a browser-local numerical Playground.</PackageReleaseNotes>
     <PackageTags>numerics;rational;floating-point;exact-arithmetic</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <DebugType>portable</DebugType>

@@ -1,5 +1,9 @@
 # Competitive benchmark evidence
 
+The [application panel](applications/README.md) adds direct Rationals and
+PeterO.Numbers comparisons and complete GMP output export for two sum workloads.
+The original panel below retains its own workload, denominator and timing contract.
+
 Run `bash scripts/competitive.sh` on Linux x64 with GCC, GMP development headers, quadmath, pkg-config, Python 3.11+ and the pinned SDK. Each run creates a new directory under `.artifacts` with numerical and memory audits, BenchmarkDotNet logs, reports and CSVs. Use `--audit-only` for the two audits. Run `python3 scripts/check-panel.py` to validate the published tables, iteration medians, eligibility, projections and CSV checksums.
 
 The common-source records describe rational addition, unit conversion, ratio, decimal invoice, mixed ratio, shared and changing denominator sums, dot product, population covariance and variance, wide exponent and cancellation. The [workload definitions](../../benchmarks/DRNumber.Benchmarks/CompetitivePanel.cs) specify the actual operands and kernels. Neumaier compensates reductions of already rounded terms or products. Floating statistical controls use centered formulas. The custom BigInteger rational and native GMP cross-check all twelve complete rational answers during the audit. Rationals is used only in validation.

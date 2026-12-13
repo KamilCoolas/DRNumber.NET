@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EmccMaximumHeapSize>134217728</EmccMaximumHeapSize>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/DRNumber/DRNumber.csproj" />
+    <Compile Include="../../samples/Applications/Fraction.cs" Link="Fraction.cs" />
+    <Content Include="../../docs/benchmarks/competitive-*.csv" Link="wwwroot/evidence/%(Filename)%(Extension)" />
+    <Content Include="../../docs/benchmarks/native-memory.csv" Link="wwwroot/evidence/native-memory.csv" />
+    <Content Include="../../docs/benchmarks/applications/*.csv" Link="wwwroot/evidence/applications/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

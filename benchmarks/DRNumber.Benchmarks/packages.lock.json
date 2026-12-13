@@ -20,6 +20,18 @@
           "System.Management": "9.0.5"
         }
       },
+      "PeterO.Numbers": {
+        "type": "Direct",
+        "requested": "[1.8.2, 1.8.2]",
+        "resolved": "1.8.2",
+        "contentHash": "d+A5KLoWbwOTpvubPaGXLgCzANE00jXmsT+yneHwLe2OlobBBFLaIHyoDwmekuHM17z9hU++RF6mL+zZ2x69nA=="
+      },
+      "Rationals": {
+        "type": "Direct",
+        "requested": "[2.3.0, 2.3.0]",
+        "resolved": "2.3.0",
+        "contentHash": "/LI/M9oN9ojuczTktfRJGUaXRABnib0chDu0sYsSqS4c8q/qlRrddjeut92peEk+Yz1vpHz+0z3bykh28x8NRA=="
+      },
       "BenchmarkDotNet.Annotations": {
         "type": "Transitive",
         "resolved": "0.15.8",
