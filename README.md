@@ -5,6 +5,8 @@
 
 Fixed-width binary–rational numbers for .NET. Store fractions exactly when representable, use a wide binary exponent range, and control rounding within immutable 8-byte and 16-byte values.
 
+**[Open the interactive Playground](https://kamilcoolas.github.io/DRNumber.NET/#playground)**
+
 ```csharp
 using System;
 using System.Numerics;
