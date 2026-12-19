@@ -25,21 +25,43 @@ All three operands of the sum fit exactly. Adding the first two with an ordinary
 
 ## Installation
 
-The package ID is **DRNumber.NET**, the namespace is **DRNumber**, and the target framework is **net10.0**. Run this command in your .NET 10 project directory to install the published beta. [DRNumber.NET 0.9.0-beta.2 on NuGet.org](https://www.nuget.org/packages/DRNumber.NET/0.9.0-beta.2)
+The package ID is **DRNumber.NET**, the namespace is **DRNumber**, and the target framework is **net10.0**. Check the [NuGet version list](https://www.nuget.org/packages/DRNumber.NET#versions-body-tab). Once 0.9.0-beta.3 is listed, install it in your .NET 10 project with the command below. If indexing is still pending, use 0.9.0-beta.2 or build beta.3 from source.
 
 ```bash
-dotnet add package DRNumber.NET --version 0.9.0-beta.2 --source https://api.nuget.org/v3/index.json
+dotnet add package DRNumber.NET --version 0.9.0-beta.3 --source https://api.nuget.org/v3/index.json
 ```
 
-To build and try `0.9.0-beta.2` locally, run these Bash commands from the repository root with the SDK pinned in `global.json`.
+To build and try `0.9.0-beta.3` from source, run these Bash commands from the repository root with the SDK pinned in `global.json`.
 
 ```bash
 dotnet pack src/DRNumber -c Release -o .artifacts/feed
 dotnet new console -f net10.0 -o .artifacts/demo
-dotnet add .artifacts/demo package DRNumber.NET --version 0.9.0-beta.2 --source "$PWD/.artifacts/feed"
+dotnet add .artifacts/demo package DRNumber.NET --version 0.9.0-beta.3 --source "$PWD/.artifacts/feed"
 ```
 
 Paste the opening example into `.artifacts/demo/Program.cs` and run `dotnet run --project .artifacts/demo --no-restore`. To run the included sample directly from source, use `dotnet run --project samples/Quickstart -c Release`.
+
+## Resource-controlled operations
+
+**New in beta.3** — Set limits on UTF-8 or UTF-16 input with `TryParseBounded`. For streaming sums and paired statistics, use `ControlledExactAccumulator` or `ControlledExactMoments` to cap the number of items and the size of the exact state. If an update exceeds a limit, the batch reports how many items were accepted and the previous exact total remains available.
+
+For example, with a 512-item limit on a batch of 1,024 values, you can read the exact total of the first 512 and resume at item 513. All 320 restrictive batches in our resource tests stopped at the expected prefix. All 40 active cancellation tests preserved the accepted prefix.
+
+[Resource limits and C# examples](https://github.com/KamilCoolas/DRNumber.NET/blob/main/docs/RESOURCE-LIMITS.md) · [Compatibility and release notes](https://github.com/KamilCoolas/DRNumber.NET/blob/main/docs/BETA3-RELEASE.md)
+
+### How much does a controlled sum cost?
+
+**One million fractions with a shared denominator** took a median of **347 ms with DRNumber64** and **378 ms with DRNumber128**, with zero measured managed allocations during the updates. Changing denominators can make the exact state grow quickly, even in a much shorter stream.
+
+| Controlled sum | DRNumber64 median / P95 | DRNumber128 median / P95 | Median managed bytes per batch, either width |
+| --- | ---: | ---: | ---: |
+| 1,024 shared denominator | 0.378 / 0.395 ms | 0.406 / 0.417 ms | 0 |
+| 1,024 changing denominators | 15.712 / 15.773 ms | 15.755 / 15.791 ms | 1,845,448 |
+| 1,000,000 shared denominator | 346.696 / 350.273 ms | 377.777 / 389.082 ms | 0 |
+
+Each row uses 20 isolated runs per width on a Ryzen 7 9800X3D, Linux x64, .NET 10.0.16, pinned to one logical CPU. Timings cover updates only. Use the existing unrestricted accumulator for trusted streams when throughput matters most. Its median was 95 ms for the same million-item DRNumber64 sum. Cancellation is cooperative and structural limits cannot guarantee a memory ceiling or deadline.
+
+Across six additional summation workloads, both widths returned the exact source result in five and met the normalized error tolerance of 10⁻¹² in all six. Arbitrary-precision rational controls returned all six exactly. [See workloads, comparisons and raw measurements](https://github.com/KamilCoolas/DRNumber.NET/blob/main/docs/benchmarks/beta3/final/README.md).
 
 ## Applications and Playground
 

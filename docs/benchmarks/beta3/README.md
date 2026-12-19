@@ -1,0 +1,38 @@
+# Beta.3 candidate resource and timing evidence
+
+Host: Linux x64, Ubuntu 26.04, AMD Ryzen 7 9800X3D, SDK 10.0.405, runtime 10.0.16. The published baseline is beta.2 tag commit 6458808a0371baa930ca956ca2d0c009e049b509. The measured library matches the [beta.3 DLL checksum](../../BETA3-RELEASE.md). The following measurements were completed locally, with other validation activity on the host. Timing dispersion is present; these are engineering measurements rather than hard throughput guarantees.
+
+## Existing numeric panel
+
+Two alternating baseline/candidate panel runs pinned both processes to logical CPU 6. Each contains five timed intervals per workload and policy. The paired median of the per-workload candidate/baseline ratios was 0.998 and 1.020 for 64-bit, and 0.994 and 1.016 for 128-bit. The second test had 43 and 54 individual median regressions above 10% respectively; none repeated in both tests. No additional managed allocation repeated in both tests. The independent fixed-iteration `--verify` transcript agreed for all 344 workload words. The timed interval checksum depends on its iteration count and is not the fixed-iteration correctness transcript.
+
+The raw `paired-*` CSV columns are width, rounding, workload, interval index, ns/task, managed bytes/task, iterations and checksum. The `beta3-words.csv` output is the fixed-iteration transcript. Reproduce the baseline and candidate from their respective checkouts with `dotnet run --project benchmarks/DRNumber.Benchmarks -c Release -- --panel` and `--verify`. The earlier unpinned panel was noisy; the paired runs were added to check the apparent regressions.
+
+## Exact sum resource panel
+
+The new panel runs sizes 16, 64, 256, 1024, 10,000, 100,000 and 1,000,000 where permitted. Changing denominators stop at 1,024; beyond 10,000 only the common denominator case runs. The input shapes include common, repeated, changing, binary, mixed and integer. Each scenario has three process repetitions and unrestricted, controlled, restrictive count and pre-cancelled modes. There are 744 observations per file. A process is single-flight, has a 45-second deadline and a 256 MiB managed heap setting. The latter is not a process memory cap. `post_gc_managed_bytes` includes the live test harness and prepared operands, and `peak_working_set_bytes` includes runtime/native memory. Neither is isolated retained accumulator capacity. The logical exact state is measured by reduced numerator and denominator bits. Allocated bytes are thread allocation during preparation or updating. Encoding and serializing the final word are measured together.
+
+An experiment replaced scaled BigInteger operand extraction on the controlled path with fixed-width normalization before materialization. It avoids padded significands and rejects oversized shifts before creating a large integer. The entire resource panel produced matching statuses, counts, final words and state bit sizes before and after the change. The independent randomized fraction checks also passed. At 1,024 common-denominator elements, DR64 managed update allocations fell from 59,552 to 0 bytes; DR128 fell from 485,192 to 0. For the changing denominators case, allocations fell from 1,914,600 to 1,855,048 (64) and 2,338,304 to 1,855,048 (128). Median update time with 1,024 elements follows.
+
+| Shape | DR64 before / after, ms | DR128 before / after, ms |
+| --- | ---: | ---: |
+| Common | 0.403 / 0.409 | 0.624 / 0.410 |
+| Binary | 0.516 / 0.373 | 0.705 / 0.408 |
+| Integer | 0.467 / 0.348 | 0.686 / 0.386 |
+| Changing | 16.019 / 15.899 | 15.568 / 16.526 |
+
+Admit the normalization change for lower managed allocation and early shift rejection, with matched results. Changing-denominator work is still expensive; a controlled builder pays for transaction semantics and conservatively checks the intermediate sizes. Existing unrestricted limb-based accumulation remains preferable for trusted, throughput-critical input. For example, the original unrestricted panel at 1,024 changing-denominator elements measured 7.65 ms (64) and 8.12 ms (128), versus about 15.90 and 16.53 ms with the optimized controlled path. This comparison describes the additional control contract, not an arithmetic superiority claim. No new algorithm was accepted for offset covariance or general BestFraction search because these paths need a dedicated profile and independent rounding verification.
+
+Replay with `python3 scripts/resource-control-panel.py benchmarks/DRNumber.Benchmarks/bin/Release/net10.0/DRNumber.Benchmarks.dll output.csv --full --repetitions 3` after a Release build. The `resource-panel-before-normalization.csv` is the recorded development experiment before optimizing the new path. It is not the beta.2 baseline.
+
+## Parsing and cancellation
+
+Five repetitions of isolated parsing probes measure per-call elapsed time and thread allocations. A 100,000-byte input was rejected before decoding, about 17–19 ns and zero allocated bytes per call in this fixture. Short `17/31` UTF-8 bounded parsing used approximately 452 ns (64) and 487 ns (128), versus 108 ns and 141 ns with the legacy API, with zero measured allocation in either. Long admitted text may still be costly; restrictive digit/input bounds rejected the long fraction with zero measured allocations. Unrestricted oversized or exponent-adversarial input was deliberately excluded from this timed comparison.
+
+There were 15 cancellation probes per width on a one-million-element prepared stream, using a timer scheduled for 5 ms. All reported cancellation; each exact committed state equaled the reported prefix. Median accepted count was 9,999 per width. The measured median wall time including startup was 7.89 ms (64) and 8.32 ms (128). `signal_to_return_ns` is measured from the registered callback if it was observed before return; `-1` means the callback did not supply a usable timestamp. It is not a hard response-time bound. Pre-cancelled parsing is separately measured in `resource-parsing.csv`. Replay with `python3 scripts/resource-parsing-panel.py benchmarks/DRNumber.Benchmarks/bin/Release/net10.0/DRNumber.Benchmarks.dll output-directory`.
+
+## Competitive validation
+
+The existing native competitive and application audits were replayed with the package-pinned dependencies Rationals 2.3.0 and PeterO.Numbers 1.8.2, GMP and quadmath on the same host. Their fresh accuracy and native allocation CSV files are included. Historical benchmark timings remain under the original beta.2 evidence directory. The [final local panel](final/README.md) adds fresh competitor timings, sampled isolated live managed memory, measured retained buffer capacity, instrumented fallback counts and twenty-observation per-shape P95. It describes the process watchdog and the remaining limits of the memory measurements. The resource sum panel is not a comparable cross-library timing benchmark. See the [original benchmark evidence](../README.md) for the applicable exactness and tolerance contracts.
+
+At one million common-denominator elements, the controlled path admitted the complete batch with zero measured update allocation in both widths. Median update time was 201 ms for DR64 and 193 ms for DR128. Median post-GC managed bytes (including the prepared operands and harness) were approximately 8.06 MB and 16.06 MB, while median peak process working set was 48.84 MB and 56.91 MB. For 1,024 changing-denominator elements, the reduced state contained 5,620 numerator and 5,627 denominator bits in both widths; the restrictive count case stopped at 512, with 2,923 and 2,930 bits. These results demonstrate the distinction between state size and allocation traffic.

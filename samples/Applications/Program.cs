@@ -7,7 +7,9 @@ var applications = new (string Name, Action Run)[]
 {
     ("Engineering", Engineering.Run), ("Finance", Finance.Run), ("Statistics", Statistics.Run),
     ("Geometry", Geometry.Run), ("DataProcessing", () => DataProcessing.Run(args.Contains("--scale"))),
-    ("ScientificComputing", ScientificComputing.Run)
+    ("ScientificComputing", ScientificComputing.Run),
+    ("SafeNumericalApi", Reliability.SafeNumericalApi), ("MemoryBoundedBatch", Reliability.MemoryBoundedBatch),
+    ("ParallelExactStatistics", Reliability.ParallelExactStatistics), ("PrecisionAndMemory", Reliability.PrecisionAndMemory)
 };
 var selected = applications.Where(x => args.Length == 0 || args.Contains(x.Name, StringComparer.OrdinalIgnoreCase) ||
     args.All(argument => argument == "--scale")).ToArray();

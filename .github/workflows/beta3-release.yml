@@ -1,0 +1,36 @@
+name: Publish beta.3 GitHub prerelease
+on:
+  push:
+    tags: ['v0.9.0-beta.3']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.repository == 'KamilCoolas/DRNumber.NET'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: global.json
+      - name: Reproduce reviewed packages
+        run: |
+          dotnet pack src/DRNumber -c Release -o feed
+          cp docs/benchmarks/beta3/SHA256SUMS feed/
+          (cd feed && sha256sum --check SHA256SUMS)
+          python3 scripts/inspect-package.py feed
+      - name: Publish verified archives and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$(git rev-parse HEAD)"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease \
+            --title "DRNumber.NET 0.9.0-beta.3 — Resource control and reliability" \
+            --notes-file docs/beta3-notes.md feed/*.nupkg feed/*.snupkg feed/SHA256SUMS

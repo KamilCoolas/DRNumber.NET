@@ -12,6 +12,28 @@ public static class Statistics64
         return ExactMoments.Capture(x, y).ToStatistics64(rounding);
     }
 
+
+    /// <summary>Computes complete paired statistics with cooperative cancellation between batches.</summary>
+    public static BatchStatistics<DRNumber64> Summarize(ReadOnlySpan<DRNumber64> x, ReadOnlySpan<DRNumber64> y,
+        Rounding rounding, CancellationToken cancellationToken)
+    {
+        if (!cancellationToken.CanBeCanceled) return Summarize(x, y, rounding);
+        ExactBatch.EqualLengths(x.Length, y.Length);
+        if (x.IsEmpty) throw new ArgumentException("At least one pair is required.", nameof(x));
+        var state = new ExactMoments();
+        for (int offset = 0; offset < x.Length;)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            int length = Math.Min(64, x.Length - offset);
+            state.AddRange(x.Slice(offset, length), y.Slice(offset, length));
+            offset += length;
+        }
+        cancellationToken.ThrowIfCancellationRequested();
+        var result = state.Snapshot().ToStatistics64(rounding);
+        cancellationToken.ThrowIfCancellationRequested();
+        return result;
+    }
+
     /// <summary>Arithmetic mean with one rounding.</summary>
     public static DRNumber64 Mean(ReadOnlySpan<DRNumber64> values, Rounding rounding = Rounding.BestFraction)
     {

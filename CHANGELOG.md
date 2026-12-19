@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-beta.3 — reliability and resource control
+
+- Add bounded invariant UTF-16 and UTF-8 parsing for both widths and rounding policies with explicit outcomes.
+- Add controlled exact accumulators and paired moments with inclusive structural budgets, atomic element updates and accepted-prefix batches.
+- Add cooperative cancellation to controlled streams, parsing, sum, dot product and paired statistics.
+- Add a Resource & Reliability Lab and executable example scenarios.
+
 ## 0.9.0-beta.2 — application examples and Playground
 
 - Add six executable application examples with independent mathematical references.

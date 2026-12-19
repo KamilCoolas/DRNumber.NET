@@ -1,0 +1,13 @@
+task,method,retained_native_operand_bytes,prepared_native_allocation_bytes,prepared_native_peak_extra_bytes,complete_native_allocation_bytes,complete_native_peak_extra_bytes
+shared-1024,GMP,48408,0,0,48728,48720
+shared-1024,binary128,16384,0,0,16624,16624
+repeated-64,GMP,3024,0,0,3344,3336
+repeated-64,binary128,1024,0,0,1264,1264
+changing-64,GMP,3024,0,0,3872,3432
+changing-64,binary128,1024,0,0,1264,1264
+binary-256,GMP,12104,0,0,12424,12416
+binary-256,binary128,4096,0,0,4336,4336
+mixed-64,GMP,3024,0,0,3344,3336
+mixed-64,binary128,1024,0,0,1264,1264
+integer-1024,GMP,48408,0,0,48728,48720
+integer-1024,binary128,16384,0,0,16624,16624

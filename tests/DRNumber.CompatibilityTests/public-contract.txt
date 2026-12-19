@@ -38,6 +38,42 @@ DRNumber.BatchStatistics`1 property T PopulationVarianceX
 DRNumber.BatchStatistics`1 property T PopulationVarianceY
 DRNumber.BatchStatistics`1 static Boolean op_Equality(DRNumber.BatchStatistics`1[T], DRNumber.BatchStatistics`1[T]) (left:DRNumber.BatchStatistics`1[T]:False:, right:DRNumber.BatchStatistics`1[T]:False:)
 DRNumber.BatchStatistics`1 static Boolean op_Inequality(DRNumber.BatchStatistics`1[T], DRNumber.BatchStatistics`1[T]) (left:DRNumber.BatchStatistics`1[T]:False:, right:DRNumber.BatchStatistics`1[T]:False:)
+DRNumber.ControlledExactAccumulator instance DRNumber.DRNumber128 ToDRNumber128(DRNumber.Rounding) (rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.ControlledExactAccumulator instance DRNumber.DRNumber64 ToDRNumber64(DRNumber.Rounding) (rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.ControlledExactAccumulator instance DRNumber.DRNumberOperationStatus TryAdd(DRNumber.DRNumber128, System.Threading.CancellationToken) (value:DRNumber.DRNumber128:False:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactAccumulator instance DRNumber.DRNumberOperationStatus TryAdd(DRNumber.DRNumber64, System.Threading.CancellationToken) (value:DRNumber.DRNumber64:False:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactAccumulator instance DRNumber.DRNumberOperationStatus TryAddProduct(DRNumber.DRNumber128, DRNumber.DRNumber128, System.Threading.CancellationToken) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactAccumulator instance DRNumber.DRNumberOperationStatus TryAddProduct(DRNumber.DRNumber64, DRNumber.DRNumber64, System.Threading.CancellationToken) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactAccumulator instance DRNumber.DRNumberOperationStatus TryMerge(DRNumber.ControlledExactAccumulator, System.Threading.CancellationToken) (source:DRNumber.ControlledExactAccumulator:False:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactAccumulator instance DRNumber.DRNumberOperationStatus TryToDRNumber128(DRNumber.Rounding, DRNumber.DRNumber128 ByRef, System.Threading.CancellationToken) (rounding:DRNumber.Rounding:False:, result:DRNumber.DRNumber128&:True:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactAccumulator instance DRNumber.DRNumberOperationStatus TryToDRNumber64(DRNumber.Rounding, DRNumber.DRNumber64 ByRef, System.Threading.CancellationToken) (rounding:DRNumber.Rounding:False:, result:DRNumber.DRNumber64&:True:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactAccumulator instance DRNumber.ExactBatchResult TryAddProducts(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128], System.Threading.CancellationToken) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactAccumulator instance DRNumber.ExactBatchResult TryAddProducts(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64], System.Threading.CancellationToken) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactAccumulator instance DRNumber.ExactBatchResult TryAddRange(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.Threading.CancellationToken) (values:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactAccumulator instance DRNumber.ExactBatchResult TryAddRange(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.Threading.CancellationToken) (values:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactAccumulator instance DRNumber.ExactResourceLimits get_Limits() ()
+DRNumber.ControlledExactAccumulator instance Int64 get_Count() ()
+DRNumber.ControlledExactAccumulator instance Int64 get_StateBits() ()
+DRNumber.ControlledExactAccumulator instance System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] ToFraction() ()
+DRNumber.ControlledExactAccumulator instance Void .ctor(DRNumber.ExactResourceLimits) (limits:DRNumber.ExactResourceLimits:False:)
+DRNumber.ControlledExactAccumulator instance Void Clear() ()
+DRNumber.ControlledExactAccumulator property DRNumber.ExactResourceLimits Limits
+DRNumber.ControlledExactAccumulator property Int64 Count
+DRNumber.ControlledExactAccumulator property Int64 StateBits
+DRNumber.ControlledExactMoments instance DRNumber.DRNumberOperationStatus TryAdd(DRNumber.DRNumber128, DRNumber.DRNumber128, System.Threading.CancellationToken) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactMoments instance DRNumber.DRNumberOperationStatus TryAdd(DRNumber.DRNumber64, DRNumber.DRNumber64, System.Threading.CancellationToken) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactMoments instance DRNumber.DRNumberOperationStatus TryMerge(DRNumber.ControlledExactMoments, System.Threading.CancellationToken) (source:DRNumber.ControlledExactMoments:False:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactMoments instance DRNumber.ExactBatchResult TryAddRange(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128], System.Threading.CancellationToken) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactMoments instance DRNumber.ExactBatchResult TryAddRange(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64], System.Threading.CancellationToken) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.ControlledExactMoments instance DRNumber.ExactMomentsSnapshot Snapshot() ()
+DRNumber.ControlledExactMoments instance DRNumber.ExactResourceLimits get_Limits() ()
+DRNumber.ControlledExactMoments instance Int64 get_Count() ()
+DRNumber.ControlledExactMoments instance Int64 get_StateBits() ()
+DRNumber.ControlledExactMoments instance Void .ctor(DRNumber.ExactResourceLimits) (limits:DRNumber.ExactResourceLimits:False:)
+DRNumber.ControlledExactMoments instance Void Clear() ()
+DRNumber.ControlledExactMoments property DRNumber.ExactResourceLimits Limits
+DRNumber.ControlledExactMoments property Int64 Count
+DRNumber.ControlledExactMoments property Int64 StateBits
 DRNumber.DRNumber128 field System.Int32 ByteSize = 16
 DRNumber.DRNumber128 implements System.IComparable
 DRNumber.DRNumber128 implements System.IComparable`1[DRNumber.DRNumber128]
@@ -172,6 +208,7 @@ DRNumber.DRNumber128 static DRNumber.DRNumber128 CreateTruncating[TOther](TOther
 DRNumber.DRNumber128 static DRNumber.DRNumber128 Divide(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.Rounding) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:, rounding:DRNumber.Rounding:False:)
 DRNumber.DRNumber128 static DRNumber.DRNumber128 DivideExact(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
 DRNumber.DRNumber128 static DRNumber.DRNumber128 DotProduct(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 DotProduct(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding, System.Threading.CancellationToken) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:, cancellationToken:System.Threading.CancellationToken:False:)
 DRNumber.DRNumber128 static DRNumber.DRNumber128 FromBigInteger(System.Numerics.BigInteger) (value:System.Numerics.BigInteger:False:)
 DRNumber.DRNumber128 static DRNumber.DRNumber128 FromBits(System.UInt128) (bits:System.UInt128:False:)
 DRNumber.DRNumber128 static DRNumber.DRNumber128 FromBytes(System.ReadOnlySpan`1[System.Byte]) (bytes:System.ReadOnlySpan`1[System.Byte]:False:)
@@ -207,6 +244,7 @@ DRNumber.DRNumber128 static DRNumber.DRNumber128 Remainder(DRNumber.DRNumber128,
 DRNumber.DRNumber128 static DRNumber.DRNumber128 Subtract(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.Rounding) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:, rounding:DRNumber.Rounding:False:)
 DRNumber.DRNumber128 static DRNumber.DRNumber128 SubtractExact(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
 DRNumber.DRNumber128 static DRNumber.DRNumber128 Sum(System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.DRNumber128 static DRNumber.DRNumber128 Sum(System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding, System.Threading.CancellationToken) (values:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:, cancellationToken:System.Threading.CancellationToken:False:)
 DRNumber.DRNumber128 static DRNumber.DRNumber128 get_AdditiveIdentity() ()
 DRNumber.DRNumber128 static DRNumber.DRNumber128 get_MaxValue() ()
 DRNumber.DRNumber128 static DRNumber.DRNumber128 get_MinValue() ()
@@ -242,6 +280,8 @@ DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Multiply(DRNumber.DRNumber12
 DRNumber.DRNumber128 static DRNumber.DRNumber128 op_Subtraction(DRNumber.DRNumber128, DRNumber.DRNumber128) (x:DRNumber.DRNumber128:False:, y:DRNumber.DRNumber128:False:)
 DRNumber.DRNumber128 static DRNumber.DRNumber128 op_UnaryNegation(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
 DRNumber.DRNumber128 static DRNumber.DRNumber128 op_UnaryPlus(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumberOperationStatus TryParseBounded(System.ReadOnlySpan`1[System.Byte], DRNumber.DRNumberParseLimits, DRNumber.Rounding, DRNumber.DRNumber128 ByRef, System.Threading.CancellationToken) (text:System.ReadOnlySpan`1[System.Byte]:False:, limits:DRNumber.DRNumberParseLimits:False:, rounding:DRNumber.Rounding:False:, result:DRNumber.DRNumber128&:True:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.DRNumber128 static DRNumber.DRNumberOperationStatus TryParseBounded(System.ReadOnlySpan`1[System.Char], DRNumber.DRNumberParseLimits, DRNumber.Rounding, DRNumber.DRNumber128 ByRef, System.Threading.CancellationToken) (text:System.ReadOnlySpan`1[System.Char]:False:, limits:DRNumber.DRNumberParseLimits:False:, rounding:DRNumber.Rounding:False:, result:DRNumber.DRNumber128&:True:, cancellationToken:System.Threading.CancellationToken:False:)
 DRNumber.DRNumber128 static Double op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
 DRNumber.DRNumber128 static Int16 op_Explicit(DRNumber.DRNumber128) (value:DRNumber.DRNumber128:False:)
 DRNumber.DRNumber128 static Int32 get_Radix() ()
@@ -399,6 +439,7 @@ DRNumber.DRNumber64 static DRNumber.DRNumber64 CreateTruncating[TOther](TOther) 
 DRNumber.DRNumber64 static DRNumber.DRNumber64 Divide(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.Rounding) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:, rounding:DRNumber.Rounding:False:)
 DRNumber.DRNumber64 static DRNumber.DRNumber64 DivideExact(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
 DRNumber.DRNumber64 static DRNumber.DRNumber64 DotProduct(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 DotProduct(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding, System.Threading.CancellationToken) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:, cancellationToken:System.Threading.CancellationToken:False:)
 DRNumber.DRNumber64 static DRNumber.DRNumber64 FromBigInteger(System.Numerics.BigInteger) (value:System.Numerics.BigInteger:False:)
 DRNumber.DRNumber64 static DRNumber.DRNumber64 FromBits(UInt64) (bits:System.UInt64:False:)
 DRNumber.DRNumber64 static DRNumber.DRNumber64 FromBytes(System.ReadOnlySpan`1[System.Byte]) (bytes:System.ReadOnlySpan`1[System.Byte]:False:)
@@ -434,6 +475,7 @@ DRNumber.DRNumber64 static DRNumber.DRNumber64 Remainder(DRNumber.DRNumber64, DR
 DRNumber.DRNumber64 static DRNumber.DRNumber64 Subtract(DRNumber.DRNumber64, DRNumber.DRNumber64, DRNumber.Rounding) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:, rounding:DRNumber.Rounding:False:)
 DRNumber.DRNumber64 static DRNumber.DRNumber64 SubtractExact(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
 DRNumber.DRNumber64 static DRNumber.DRNumber64 Sum(System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.DRNumber64 static DRNumber.DRNumber64 Sum(System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding, System.Threading.CancellationToken) (values:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:, cancellationToken:System.Threading.CancellationToken:False:)
 DRNumber.DRNumber64 static DRNumber.DRNumber64 get_AdditiveIdentity() ()
 DRNumber.DRNumber64 static DRNumber.DRNumber64 get_MaxValue() ()
 DRNumber.DRNumber64 static DRNumber.DRNumber64 get_MinValue() ()
@@ -469,6 +511,8 @@ DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Multiply(DRNumber.DRNumber64, 
 DRNumber.DRNumber64 static DRNumber.DRNumber64 op_Subtraction(DRNumber.DRNumber64, DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:, y:DRNumber.DRNumber64:False:)
 DRNumber.DRNumber64 static DRNumber.DRNumber64 op_UnaryNegation(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
 DRNumber.DRNumber64 static DRNumber.DRNumber64 op_UnaryPlus(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumberOperationStatus TryParseBounded(System.ReadOnlySpan`1[System.Byte], DRNumber.DRNumberParseLimits, DRNumber.Rounding, DRNumber.DRNumber64 ByRef, System.Threading.CancellationToken) (text:System.ReadOnlySpan`1[System.Byte]:False:, limits:DRNumber.DRNumberParseLimits:False:, rounding:DRNumber.Rounding:False:, result:DRNumber.DRNumber64&:True:, cancellationToken:System.Threading.CancellationToken:False:)
+DRNumber.DRNumber64 static DRNumber.DRNumberOperationStatus TryParseBounded(System.ReadOnlySpan`1[System.Char], DRNumber.DRNumberParseLimits, DRNumber.Rounding, DRNumber.DRNumber64 ByRef, System.Threading.CancellationToken) (text:System.ReadOnlySpan`1[System.Char]:False:, limits:DRNumber.DRNumberParseLimits:False:, rounding:DRNumber.Rounding:False:, result:DRNumber.DRNumber64&:True:, cancellationToken:System.Threading.CancellationToken:False:)
 DRNumber.DRNumber64 static Double op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
 DRNumber.DRNumber64 static Int16 op_Explicit(DRNumber.DRNumber64) (value:DRNumber.DRNumber64:False:)
 DRNumber.DRNumber64 static Int32 get_Radix() ()
@@ -491,6 +535,32 @@ DRNumber.DRNumber64JsonConverter instance DRNumber.DRNumber64 ReadAsPropertyName
 DRNumber.DRNumber64JsonConverter instance Void .ctor() ()
 DRNumber.DRNumber64JsonConverter instance Void Write(System.Text.Json.Utf8JsonWriter, DRNumber.DRNumber64, System.Text.Json.JsonSerializerOptions) (writer:System.Text.Json.Utf8JsonWriter:False:, value:DRNumber.DRNumber64:False:, options:System.Text.Json.JsonSerializerOptions:False:)
 DRNumber.DRNumber64JsonConverter instance Void WriteAsPropertyName(System.Text.Json.Utf8JsonWriter, DRNumber.DRNumber64, System.Text.Json.JsonSerializerOptions) (writer:System.Text.Json.Utf8JsonWriter:False:, value:DRNumber.DRNumber64:False:, options:System.Text.Json.JsonSerializerOptions:False:)
+DRNumber.DRNumberOperationStatus field DRNumber.DRNumberOperationStatus BudgetExceeded = 4
+DRNumber.DRNumberOperationStatus field DRNumber.DRNumberOperationStatus Cancelled = 5
+DRNumber.DRNumberOperationStatus field DRNumber.DRNumberOperationStatus InputLimitExceeded = 3
+DRNumber.DRNumberOperationStatus field DRNumber.DRNumberOperationStatus InvalidInput = 1
+DRNumber.DRNumberOperationStatus field DRNumber.DRNumberOperationStatus OutOfRange = 2
+DRNumber.DRNumberOperationStatus field DRNumber.DRNumberOperationStatus Success = 0
+DRNumber.DRNumberOperationStatus field System.Int32 value__
+DRNumber.DRNumberOperationStatus implements System.IComparable
+DRNumber.DRNumberOperationStatus implements System.IConvertible
+DRNumber.DRNumberOperationStatus implements System.IFormattable
+DRNumber.DRNumberOperationStatus implements System.ISpanFormattable
+DRNumber.DRNumberParseLimits instance Int32 get_MaxAbsoluteExponent() ()
+DRNumber.DRNumberParseLimits instance Int32 get_MaxCoefficientDigits() ()
+DRNumber.DRNumberParseLimits instance Int32 get_MaxDenominatorDigits() ()
+DRNumber.DRNumberParseLimits instance Int32 get_MaxInputLength() ()
+DRNumber.DRNumberParseLimits instance Int32 get_MaxIntermediateBits() ()
+DRNumber.DRNumberParseLimits instance Int32 get_MaxNumeratorDigits() ()
+DRNumber.DRNumberParseLimits instance Int64 get_MaxWork() ()
+DRNumber.DRNumberParseLimits instance Void .ctor(Int32, Int32, Int32, Int32, Int32, Int32, Int64) (maxInputLength:System.Int32:False:, maxCoefficientDigits:System.Int32:False:, maxNumeratorDigits:System.Int32:False:, maxDenominatorDigits:System.Int32:False:, maxAbsoluteExponent:System.Int32:False:, maxIntermediateBits:System.Int32:False:, maxWork:System.Int64:False:)
+DRNumber.DRNumberParseLimits property Int32 MaxAbsoluteExponent
+DRNumber.DRNumberParseLimits property Int32 MaxCoefficientDigits
+DRNumber.DRNumberParseLimits property Int32 MaxDenominatorDigits
+DRNumber.DRNumberParseLimits property Int32 MaxInputLength
+DRNumber.DRNumberParseLimits property Int32 MaxIntermediateBits
+DRNumber.DRNumberParseLimits property Int32 MaxNumeratorDigits
+DRNumber.DRNumberParseLimits property Int64 MaxWork
 DRNumber.ExactAccumulator instance Boolean TryToDRNumber128Exact(DRNumber.DRNumber128 ByRef) (result:DRNumber.DRNumber128&:True:)
 DRNumber.ExactAccumulator instance Boolean TryToDRNumber64Exact(DRNumber.DRNumber64 ByRef) (result:DRNumber.DRNumber64&:True:)
 DRNumber.ExactAccumulator instance Boolean get_IsWide() ()
@@ -516,6 +586,21 @@ DRNumber.ExactAccumulator instance Void Subtract(DRNumber.DRNumber128) (x:DRNumb
 DRNumber.ExactAccumulator instance Void Subtract(DRNumber.DRNumber64) (x:DRNumber.DRNumber64:False:)
 DRNumber.ExactAccumulator property Boolean IsWide
 DRNumber.ExactAccumulator property Boolean IsZero
+DRNumber.ExactBatchResult implements System.IEquatable`1[DRNumber.ExactBatchResult]
+DRNumber.ExactBatchResult instance Boolean Equals(DRNumber.ExactBatchResult) (other:DRNumber.ExactBatchResult:False:)
+DRNumber.ExactBatchResult instance Boolean Equals(System.Object) (obj:System.Object:False:)
+DRNumber.ExactBatchResult instance DRNumber.DRNumberOperationStatus get_Status() ()
+DRNumber.ExactBatchResult instance Int32 GetHashCode() ()
+DRNumber.ExactBatchResult instance Int32 get_Processed() ()
+DRNumber.ExactBatchResult instance System.String ToString() ()
+DRNumber.ExactBatchResult instance Void .ctor(DRNumber.DRNumberOperationStatus, Int32) (Status:DRNumber.DRNumberOperationStatus:False:, Processed:System.Int32:False:)
+DRNumber.ExactBatchResult instance Void Deconstruct(DRNumber.DRNumberOperationStatus ByRef, Int32 ByRef) (Status:DRNumber.DRNumberOperationStatus&:True:, Processed:System.Int32&:True:)
+DRNumber.ExactBatchResult instance Void set_Processed(Int32) (value:System.Int32:False:)
+DRNumber.ExactBatchResult instance Void set_Status(DRNumber.DRNumberOperationStatus) (value:DRNumber.DRNumberOperationStatus:False:)
+DRNumber.ExactBatchResult property DRNumber.DRNumberOperationStatus Status
+DRNumber.ExactBatchResult property Int32 Processed
+DRNumber.ExactBatchResult static Boolean op_Equality(DRNumber.ExactBatchResult, DRNumber.ExactBatchResult) (left:DRNumber.ExactBatchResult:False:, right:DRNumber.ExactBatchResult:False:)
+DRNumber.ExactBatchResult static Boolean op_Inequality(DRNumber.ExactBatchResult, DRNumber.ExactBatchResult) (left:DRNumber.ExactBatchResult:False:, right:DRNumber.ExactBatchResult:False:)
 DRNumber.ExactMoments instance DRNumber.ExactMomentsSnapshot Snapshot() ()
 DRNumber.ExactMoments instance Int64 get_Count() ()
 DRNumber.ExactMoments instance Void .ctor() ()
@@ -540,6 +625,17 @@ DRNumber.ExactMomentsSnapshot property System.ValueTuple`2[System.Numerics.BigIn
 DRNumber.ExactMomentsSnapshot property System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] SumXY
 DRNumber.ExactMomentsSnapshot property System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] SumY
 DRNumber.ExactMomentsSnapshot property System.ValueTuple`2[System.Numerics.BigInteger,System.Numerics.BigInteger] SumYY
+DRNumber.ExactResourceLimits instance Int32 get_MaxDenominatorBits() ()
+DRNumber.ExactResourceLimits instance Int32 get_MaxIntermediateBits() ()
+DRNumber.ExactResourceLimits instance Int32 get_MaxNumeratorBits() ()
+DRNumber.ExactResourceLimits instance Int64 get_MaxCount() ()
+DRNumber.ExactResourceLimits instance Int64 get_MaxStateBits() ()
+DRNumber.ExactResourceLimits instance Void .ctor(Int64, Int32, Int32, Int32, Int64) (maxCount:System.Int64:False:, maxNumeratorBits:System.Int32:False:, maxDenominatorBits:System.Int32:False:, maxIntermediateBits:System.Int32:False:, maxStateBits:System.Int64:False:)
+DRNumber.ExactResourceLimits property Int32 MaxDenominatorBits
+DRNumber.ExactResourceLimits property Int32 MaxIntermediateBits
+DRNumber.ExactResourceLimits property Int32 MaxNumeratorBits
+DRNumber.ExactResourceLimits property Int64 MaxCount
+DRNumber.ExactResourceLimits property Int64 MaxStateBits
 DRNumber.InexactResultException implements System.Runtime.Serialization.ISerializable
 DRNumber.InexactResultException instance Void .ctor() ()
 DRNumber.Predicates static Boolean SegmentsIntersect(DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128, DRNumber.DRNumber128) (p1x:DRNumber.DRNumber128:False:, p1y:DRNumber.DRNumber128:False:, p2x:DRNumber.DRNumber128:False:, p2y:DRNumber.DRNumber128:False:, q1x:DRNumber.DRNumber128:False:, q1y:DRNumber.DRNumber128:False:, q2x:DRNumber.DRNumber128:False:, q2y:DRNumber.DRNumber128:False:)
@@ -556,6 +652,7 @@ DRNumber.Rounding implements System.IConvertible
 DRNumber.Rounding implements System.IFormattable
 DRNumber.Rounding implements System.ISpanFormattable
 DRNumber.Statistics128 static DRNumber.BatchStatistics`1[DRNumber.DRNumber128] Summarize(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics128 static DRNumber.BatchStatistics`1[DRNumber.DRNumber128] Summarize(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding, System.Threading.CancellationToken) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:, cancellationToken:System.Threading.CancellationToken:False:)
 DRNumber.Statistics128 static DRNumber.DRNumber128 Mean(System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
 DRNumber.Statistics128 static DRNumber.DRNumber128 PopulationCovariance(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
 DRNumber.Statistics128 static DRNumber.DRNumber128 PopulationVariance(System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
@@ -563,6 +660,7 @@ DRNumber.Statistics128 static DRNumber.DRNumber128 SampleCovariance(System.ReadO
 DRNumber.Statistics128 static DRNumber.DRNumber128 SampleVariance(System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
 DRNumber.Statistics128 static System.ValueTuple`2[DRNumber.DRNumber128,DRNumber.DRNumber128] FitLine(System.ReadOnlySpan`1[DRNumber.DRNumber128], System.ReadOnlySpan`1[DRNumber.DRNumber128], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber128]:False:, rounding:DRNumber.Rounding:False:BestFraction)
 DRNumber.Statistics64 static DRNumber.BatchStatistics`1[DRNumber.DRNumber64] Summarize(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
+DRNumber.Statistics64 static DRNumber.BatchStatistics`1[DRNumber.DRNumber64] Summarize(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding, System.Threading.CancellationToken) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:, cancellationToken:System.Threading.CancellationToken:False:)
 DRNumber.Statistics64 static DRNumber.DRNumber64 Mean(System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
 DRNumber.Statistics64 static DRNumber.DRNumber64 PopulationCovariance(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
 DRNumber.Statistics64 static DRNumber.DRNumber64 PopulationVariance(System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
@@ -570,13 +668,19 @@ DRNumber.Statistics64 static DRNumber.DRNumber64 SampleCovariance(System.ReadOnl
 DRNumber.Statistics64 static DRNumber.DRNumber64 SampleVariance(System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (values:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
 DRNumber.Statistics64 static System.ValueTuple`2[DRNumber.DRNumber64,DRNumber.DRNumber64] FitLine(System.ReadOnlySpan`1[DRNumber.DRNumber64], System.ReadOnlySpan`1[DRNumber.DRNumber64], DRNumber.Rounding) (x:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, y:System.ReadOnlySpan`1[DRNumber.DRNumber64]:False:, rounding:DRNumber.Rounding:False:BestFraction)
 type DRNumber.BatchStatistics`1 : System.ValueType
+type DRNumber.ControlledExactAccumulator : System.Object
+type DRNumber.ControlledExactMoments : System.Object
 type DRNumber.DRNumber128 : System.ValueType
 type DRNumber.DRNumber128JsonConverter : System.Text.Json.Serialization.JsonConverter`1[DRNumber.DRNumber128]
 type DRNumber.DRNumber64 : System.ValueType
 type DRNumber.DRNumber64JsonConverter : System.Text.Json.Serialization.JsonConverter`1[DRNumber.DRNumber64]
+type DRNumber.DRNumberOperationStatus : System.Enum
+type DRNumber.DRNumberParseLimits : System.Object
 type DRNumber.ExactAccumulator : System.Object
+type DRNumber.ExactBatchResult : System.ValueType
 type DRNumber.ExactMoments : System.Object
 type DRNumber.ExactMomentsSnapshot : System.Object
+type DRNumber.ExactResourceLimits : System.Object
 type DRNumber.InexactResultException : System.ArithmeticException
 type DRNumber.Predicates : System.Object
 type DRNumber.Rounding : System.Enum

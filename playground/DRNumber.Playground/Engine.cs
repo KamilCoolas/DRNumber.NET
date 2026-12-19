@@ -23,9 +23,67 @@ internal static class Engine
             "arithmetic" => Arithmetic(policy, operation, SourceText.Parse(first), SourceText.Parse(second)),
             "rounding" => ComparePolicies(width, SourceText.Parse(first)),
             "reduction" => Reduce(width, policy, operation, first, second),
+            "resource" => Resource(width, policy, operation, first, second),
             "guided" => Guided.Run(width, policy, operation, first, second),
             _ => throw new ArgumentException("Choose a supported module.")
         };
+    }
+
+    private static Dictionary<string, string> Resource(int width, Rounding policy, string operation, string input, string settings)
+    {
+        if (input.Length > 3088 || settings.Length > 192) throw new FormatException("Lab input is too long.");
+        var parts = settings.Split(',');
+        if (parts.Length != 12) throw new FormatException("Provide twelve comma-separated integer limits.");
+        var limits = Array.ConvertAll(parts, part => int.Parse(part, NumberStyles.None, Culture));
+        if (limits.Any(value => value > 100_000_000)) throw new FormatException("Lab limit exceeds the browser ceiling.");
+        var parse = new DRNumberParseLimits(limits[0], limits[1], limits[2], limits[3], limits[4], limits[5], limits[6]);
+        var exact = new ExactResourceLimits(limits[7], limits[8], limits[9], limits[10], limits[11]);
+        var operands = operation == "parse" ? new[] { input } : input.Split(',');
+        if (operands.Length > 256) throw new FormatException("The Lab accepts up to 256 operands.");
+        var state = new ControlledExactAccumulator(exact);
+        var status = DRNumberOperationStatus.Success;
+        int accepted = 0;
+        string? word = null;
+        long start = System.Diagnostics.Stopwatch.GetTimestamp();
+        foreach (var operand in operands)
+        {
+            if (width == 64)
+            {
+                status = DRNumber64.TryParseBounded(operand, parse, policy, out var value);
+                if (status == DRNumberOperationStatus.Success)
+                {
+                    if (operation == "parse") word = value.ToString("R");
+                    else status = state.TryAdd(value);
+                }
+            }
+            else
+            {
+                status = DRNumber128.TryParseBounded(operand, parse, policy, out var value);
+                if (status == DRNumberOperationStatus.Success)
+                {
+                    if (operation == "parse") word = value.ToString("R");
+                    else status = state.TryAdd(value);
+                }
+            }
+            if (status != DRNumberOperationStatus.Success) break;
+            accepted++;
+        }
+        var result = new Dictionary<string, string>
+        {
+            ["Status"] = status.ToString(), ["Processed"] = accepted.ToString(Culture),
+            ["Elapsed milliseconds"] = System.Diagnostics.Stopwatch.GetElapsedTime(start).TotalMilliseconds.ToString("F3", Culture)
+        };
+        if (operation != "parse")
+        {
+            var (n, d) = state.ToFraction();
+            result["Accepted state numerator bits"] = BigInteger.Abs(n).GetBitLength().ToString(Culture);
+            result["Accepted state denominator bits"] = d.GetBitLength().ToString(Culture);
+            result["Accepted state bits"] = state.StateBits.ToString(Culture);
+            if (status == DRNumberOperationStatus.Success)
+                word = width == 64 ? state.ToDRNumber64(policy).ToString("R") : state.ToDRNumber128(policy).ToString("R");
+        }
+        if (word is not null) result["Result word"] = word;
+        return result;
     }
 
     private static Dictionary<string, string> Number(int width, Rounding policy, string kind, string text)

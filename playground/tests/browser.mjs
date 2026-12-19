@@ -150,6 +150,16 @@ try {
     assert.equal((await run({ first: '1/3, 2/3', second: '3, 6', operation: 'dot' }))
         ['Exact-intermediate result after encoding'], '5');
 
+    await go('playground/resource', 'Resource & Reliability Lab');
+    const lab = await run();
+    assert.equal(lab.Status, 'Success');
+    assert.equal(lab.Processed, '3');
+    const rejection = await run({ second: '128,40,40,40,100,1024,2000000,2,128,128,256,256' });
+    assert.equal(rejection.Status, 'BudgetExceeded');
+    assert.equal(rejection.Processed, '2');
+    assert.equal(Object.hasOwn(rejection, 'Result word'), false);
+    assert.equal((await run({ first: '1/7', operation: 'parse', width: '64' })).Status, 'Success');
+
     await go('applications/finance', 'Finance');
     const invoice = await run();
     assert.equal(invoice['Rounded individual cents × 3'], '6');
@@ -157,7 +167,7 @@ try {
     await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2,
         mobile: true, screenWidth: 390, screenHeight: 844 });
     for (const [hash, name] of [['overview', 'DRNumber64'], ['playground', 'Number explorer'],
-        ['benchmarks', 'Published measurements'], ['applications', 'Engineering']]) {
+        ['playground/resource', 'Resource & Reliability Lab'], ['benchmarks', 'Published measurements'], ['applications', 'Engineering']]) {
         await go(hash, name);
         assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, hash + ' overflows');
     }

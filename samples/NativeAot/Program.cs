@@ -69,6 +69,14 @@ bool performancePaths = (separated + DRNumber128.Parse("1/3")).Bits == separated
         DRNumber128.FromInt64(4);
 if (!performancePaths) throw new InvalidOperationException("Native AOT consolidated arithmetic mismatch.");
 
+var parseLimits = new DRNumberParseLimits(32, 12, 12, 12, 20, 128, 20000);
+if (DRNumber64.TryParseBounded("1/7"u8, parseLimits, Rounding.Binary, out var seventh) != DRNumberOperationStatus.Success ||
+    seventh.AsFraction() != (1, 7) || DRNumber128.TryParseBounded("1e2000", parseLimits, Rounding.BestFraction, out _) != DRNumberOperationStatus.BudgetExceeded)
+    throw new InvalidOperationException("Native AOT bounded parse mismatch.");
+var controlled = new ControlledExactAccumulator(new(1, 64, 64, 128, 128));
+if (controlled.TryAddRange(xs).Processed != 1 || controlled.TryToDRNumber128(Rounding.Binary, out var controlledResult) != DRNumberOperationStatus.Success ||
+    controlledResult != DRNumber128.One) throw new InvalidOperationException("Native AOT controlled state mismatch.");
+
 Console.WriteLine("PASS reflection-free JSON, arithmetic, binary wire, Generic Math, UTF-8 and exact batches");
 
 static bool CheckGenericMath<T>() where T : INumber<T>, ISignedNumber<T>, IMinMaxValue<T>

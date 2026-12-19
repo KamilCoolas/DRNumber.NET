@@ -1,0 +1,17 @@
+# Reliability & Resource Control implementation plan
+
+Baseline: public `main` 7e41788e7450d6307bbfb310142a988fe9f3153b, beta.2 tag commit 6458808a0371baa930ca956ca2d0c009e049b509. SDK 10.0.405, runtime 10.0.16, Linux x64 (Ubuntu 26.04, Ryzen 7 9800X3D). Baseline smoke and basic panel are run before source edits.
+
+1. Add opt-in bounded invariant text parsing for both widths and both policies. Verify exact agreement with existing parsing/encoders when admitted, input and structural limits before expensive materialization, strict UTF-8, and cancellation before publishing output.
+2. Add controlled exact state with deterministic count and fraction bit bounds, preflight product/addition estimates, atomic individual updates, accepted-prefix batches, exact merge and immutable snapshots. Keep the existing fast builders unchanged for unrestricted workloads. Verify rejection, cancellation, self-merge, reuse and independent partition results.
+3. Exercise the new APIs in applications and the existing Playground, retaining worker isolation.
+4. Extend adversarial, compatibility and resource measurements. Preserve beta.2 wire digest and all 584 reflected entries. Compare matched workloads and report unavailable metrics explicitly.
+5. Document limits, cooperative cancellation and compatibility. Build and inspect a beta.3 candidate, verify independent package builds, local consumers and AOT, and record each gate before recommending release.
+
+## Resource audit observations
+
+- TextCodec allocates a coefficient buffer at input length, parses BigInteger and materializes powers of ten. Its decimal order check is after scanning; rational input has direct BigInteger materialization. UTF-8 decode and long JSON strings can allocate before numeric validation. Legacy JSON objects build a JsonDocument. These are input-dependent. Bound raw bytes before JSON decoding.
+- Constructors from BigInteger and fractions inherit caller operand size and reduction cost. Format bounds constrain stored data, but arithmetic and conversion intermediates can be substantially larger. Alignment, remainder, comparisons, fallback rounding and predicates depend on both widths, scale distance and algorithm. Raw formatting and wire writes have fixed-size output; expanded formatting and BigInteger extraction are format-bounded.
+- ExactAccumulator has a fixed UInt128 fast path and reusable WideSum limb arrays. Different denominator factors expand the common denominator; order affects intermediate size, cost of reduction and retained capacity. Merge and snapshots materialize BigIntegers for wide state. Clear retains buffers. ExactMoments owns five accumulators and a first coordinate; unrestricted updates are mutable and may allocate during multiple component updates.
+- Batch reductions use a grid prefix and exact tail; standalone statistics may widen 64-bit spans into allocated 128-bit arrays. Snapshot encoding performs multiple exact products and reductions. These are dependent on count, denominator diversity and the shape of the reduction. Cancellation is most useful between operand updates and before publishing an output. Individual BCL arithmetic calls are synchronous.
+- The controlled path will use reduced immutable integer fractions with conservative preflight bounds. It trades some fast-path throughput for a straightforward commit boundary. This is a separate opt-in API, so legacy semantics and throughput remain independently measurable.

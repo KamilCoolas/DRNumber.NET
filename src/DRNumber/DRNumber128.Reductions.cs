@@ -25,6 +25,45 @@ public readonly partial struct DRNumber128
         return state.ToDRNumber128(rounding);
     }
 
+
+    /// <summary>Sums exact stored values with cooperative cancellation and rounds the complete result once.</summary>
+    public static DRNumber128 Sum(ReadOnlySpan<DRNumber128> values, Rounding rounding, CancellationToken cancellationToken)
+    {
+        if (!cancellationToken.CanBeCanceled) return Sum(values, rounding);
+        var state = new ExactAccumulator();
+        for (int offset = 0; offset < values.Length;)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            int length = Math.Min(64, values.Length - offset);
+            state.AddRange(values.Slice(offset, length));
+            offset += length;
+        }
+        cancellationToken.ThrowIfCancellationRequested();
+        var result = state.ToDRNumber128(rounding);
+        cancellationToken.ThrowIfCancellationRequested();
+        return result;
+    }
+
+    /// <summary>Accumulates exact products with cooperative cancellation and rounds the complete result once.</summary>
+    public static DRNumber128 DotProduct(ReadOnlySpan<DRNumber128> x, ReadOnlySpan<DRNumber128> y,
+        Rounding rounding, CancellationToken cancellationToken)
+    {
+        if (!cancellationToken.CanBeCanceled) return DotProduct(x, y, rounding);
+        ExactBatch.EqualLengths(x.Length, y.Length);
+        var state = new ExactAccumulator();
+        for (int offset = 0; offset < x.Length;)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            int length = Math.Min(64, x.Length - offset);
+            state.AddProducts(x.Slice(offset, length), y.Slice(offset, length));
+            offset += length;
+        }
+        cancellationToken.ThrowIfCancellationRequested();
+        var result = state.ToDRNumber128(rounding);
+        cancellationToken.ThrowIfCancellationRequested();
+        return result;
+    }
+
     /// <summary>Returns the exact sum when it is representable.</summary>
     public static bool TrySumExact(ReadOnlySpan<DRNumber128> values, out DRNumber128 result)
     {

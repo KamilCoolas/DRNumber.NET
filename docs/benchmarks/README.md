@@ -24,3 +24,7 @@ Managed allocation traffic is bytes per invocation from MemoryDiagnoser. Native 
 ## Recorded run
 
 Local Linux x64, Ubuntu 26.04.1 LTS, AMD Ryzen 7 9800X3D (8 cores, 16 logical CPUs), .NET SDK 10.0.405, .NET runtime 10.0.16, x64 RyuJIT, BenchmarkDotNet 0.15.8, GCC 15.2.0, GMP 6.3.0, Ubuntu libquadmath0 16-20260322-1ubuntu1.1. Binary128 uses GCC `__float128`. Double, decimal and BigInteger use the specified .NET runtime. One launch, three warmups, five measurement iterations at a target of 40 ms, with the harness pinned to logical CPU 6. Other local validation ran concurrently. Short runs and host load limit timing precision. CSVs report medians, means, standard deviations, BenchmarkDotNet confidence-interval half-widths and retained iteration counts.
+
+## Beta.3 candidate
+
+See [reliability and resource measurements](beta3/README.md) for the paired beta.2/beta.3 panel, new controlled-path experiment, parsing and cancellation probes, and fresh competitive audit data.

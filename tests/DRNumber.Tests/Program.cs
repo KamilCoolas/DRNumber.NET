@@ -4,141 +4,162 @@ using DRNumber;
 using Rationals;
 
 const int RandomCases = 1_000_000;
-AppContext.SetSwitch("DRNumber.BigIntegerOnly", args.Contains("--baseline"));
-int fuzz = Array.IndexOf(args, "--fuzz");
-if (fuzz >= 0)
+// A failed assertion must fail the executable without triggering a native crash report.
+try
 {
-    BetaFuzzChecks.Run(int.Parse(args[fuzz + 1]), int.Parse(args[fuzz + 2]));
-    return;
+    RunTests(args);
 }
-int stress = Array.IndexOf(args, "--resource-stress");
-if (stress >= 0)
+catch (Exception exception)
 {
-    BetaFuzzChecks.Stress(args[stress + 1]);
-    return;
+    Console.Error.WriteLine(exception);
+    Environment.ExitCode = 1;
 }
-if (args.Contains("--certified-ties"))
+
+static void RunTests(string[] args)
 {
-    CertifiedTieChecks.Run();
-    return;
-}
-if (args.Contains("--division-only") || args.Contains("--division-paths"))
-{
-    DivisionChecks.Run(!args.Contains("--quick"), args.Contains("--division-paths"));
-    return;
-}
-if (args.Contains("--rational-only") || args.Contains("--rational-paths"))
-{
-    RationalArithmeticChecks.Run(!args.Contains("--quick"), args.Contains("--rational-paths"));
-    return;
-}
-if (args.Contains("--wide-rounding-only") || args.Contains("--wide-rounding-paths"))
-{
-    WideRoundingChecks.Run(args.Contains("--wide-rounding-paths"));
-    return;
-}
-if (args.Contains("--conversion-text-only"))
-{
-    ConversionTextChecks.Run();
-    return;
-}
-if (args.Contains("--generic-math-only"))
-{
-    GenericMathChecks.Run();
-    return;
-}
-if (args.Contains("--exact-batch-only"))
-{
-    ExactBatchChecks.Run();
-    return;
-}
-if (args.Contains("--consolidation-only"))
-{
-    ConsolidationChecks.Run();
-    return;
-}
-if (args.Contains("--smoke"))
-{
+    AppContext.SetSwitch("DRNumber.BigIntegerOnly", args.Contains("--baseline"));
+    int fuzz = Array.IndexOf(args, "--fuzz");
+    if (fuzz >= 0)
+    {
+        BetaFuzzChecks.Run(int.Parse(args[fuzz + 1]), int.Parse(args[fuzz + 2]));
+        return;
+    }
+    int stress = Array.IndexOf(args, "--resource-stress");
+    if (stress >= 0)
+    {
+        BetaFuzzChecks.Stress(args[stress + 1]);
+        return;
+    }
+    if (args.Contains("--certified-ties"))
+    {
+        CertifiedTieChecks.Run();
+        return;
+    }
+    if (args.Contains("--division-only") || args.Contains("--division-paths"))
+    {
+        DivisionChecks.Run(!args.Contains("--quick"), args.Contains("--division-paths"));
+        return;
+    }
+    if (args.Contains("--rational-only") || args.Contains("--rational-paths"))
+    {
+        RationalArithmeticChecks.Run(!args.Contains("--quick"), args.Contains("--rational-paths"));
+        return;
+    }
+    if (args.Contains("--wide-rounding-only") || args.Contains("--wide-rounding-paths"))
+    {
+        WideRoundingChecks.Run(args.Contains("--wide-rounding-paths"));
+        return;
+    }
+    if (args.Contains("--conversion-text-only"))
+    {
+        ConversionTextChecks.Run();
+        return;
+    }
+    if (args.Contains("--generic-math-only"))
+    {
+        GenericMathChecks.Run();
+        return;
+    }
+    if (args.Contains("--resource-control-only"))
+    {
+        ResourceControlChecks.Run();
+        return;
+    }
+    if (args.Contains("--exact-batch-only"))
+    {
+        ExactBatchChecks.Run();
+        return;
+    }
+    if (args.Contains("--consolidation-only"))
+    {
+        ConsolidationChecks.Run();
+        return;
+    }
+    if (args.Contains("--smoke"))
+    {
+        Check(Unsafe.SizeOf<DRNumber64>() == 8 && Unsafe.SizeOf<DRNumber128>() == 16, "struct size");
+        ApiChecks.Run();
+        GenericMathChecks.Run();
+        ExactBatchChecks.Run();
+        ResourceControlChecks.Run();
+        ConsolidationChecks.Run();
+        FractionChecks.Run();
+        MiniFormatChecks.Run();
+        CertifiedTieChecks.Run();
+        DivisionChecks.Run(extended: false);
+        RationalArithmeticChecks.Run(extended: false, trace: false);
+        WideRoundingChecks.Run(trace: false);
+        ConversionTextChecks.Run();
+        return;
+    }
+
+    if (args.Contains("--fraction-only"))
+    {
+        FractionChecks.Run();
+        return;
+    }
+
+    if (args.Contains("--rounding-audit-only"))
+    {
+        RoundingAudit.Run();
+        CertifiedTieChecks.Run();
+        return;
+    }
+
+    if (args.Contains("--acc-only"))
+    {
+        WideChecks.Accumulators(new Random(7));
+        WideChecks.Statistics(new Random(8));
+        WideChecks.Geometry(new Random(9));
+        WideChecks.MathApi(new Random(10));
+        return;
+    }
+    if (args.Contains("--wide-only"))
+    {
+        WideChecks.Run();
+        return;
+    }
+
+    var f64 = new Layout(51,1023,28,6);
+    var f128 = new Layout(111,16383,58,10);
     Check(Unsafe.SizeOf<DRNumber64>() == 8 && Unsafe.SizeOf<DRNumber128>() == 16, "struct size");
     ApiChecks.Run();
     GenericMathChecks.Run();
     ExactBatchChecks.Run();
+    ResourceControlChecks.Run();
     ConsolidationChecks.Run();
     FractionChecks.Run();
-    MiniFormatChecks.Run();
-    CertifiedTieChecks.Run();
-    DivisionChecks.Run(extended: false);
-    RationalArithmeticChecks.Run(extended: false, trace: false);
-    WideRoundingChecks.Run(trace: false);
-    ConversionTextChecks.Run();
-    return;
-}
-
-if (args.Contains("--fraction-only"))
-{
-    FractionChecks.Run();
-    return;
-}
-
-if (args.Contains("--rounding-audit-only"))
-{
-    RoundingAudit.Run();
-    CertifiedTieChecks.Run();
-    return;
-}
-
-if (args.Contains("--acc-only"))
-{
-    WideChecks.Accumulators(new Random(7));
-    WideChecks.Statistics(new Random(8));
-    WideChecks.Geometry(new Random(9));
-    WideChecks.MathApi(new Random(10));
-    return;
-}
-if (args.Contains("--wide-only"))
-{
     WideChecks.Run();
-    return;
-}
+    OptimizationChecks.Run();
 
-var f64 = new Layout(51,1023,28,6);
-var f128 = new Layout(111,16383,58,10);
-Check(Unsafe.SizeOf<DRNumber64>() == 8 && Unsafe.SizeOf<DRNumber128>() == 16, "struct size");
-ApiChecks.Run();
-GenericMathChecks.Run();
-ExactBatchChecks.Run();
-ConsolidationChecks.Run();
-FractionChecks.Run();
-WideChecks.Run();
-OptimizationChecks.Run();
+    Validate(f64, DRNumber64.FromFraction, x => x.Bits, x => DRNumber64.FromBits((ulong)x),
+        x => x.AsFraction(), x => x.ToBytes(), x => DRNumber64.FromBytes(x),
+        DRNumber64.FromDouble, x => x.ToDouble(), (a,b) => a+b,(a,b) => a-b,(a,b) => a*b,(a,b) => a/b,x=>x.Sqrt());
+    Validate(f128, DRNumber128.FromFraction, x => x.Bits, DRNumber128.FromBits,
+        x => x.AsFraction(), x => x.ToBytes(), x => DRNumber128.FromBytes(x),
+        DRNumber128.FromDouble, x => x.ToDouble(), (a,b) => a+b,(a,b) => a-b,(a,b) => a*b,(a,b) => a/b,x=>x.Sqrt());
 
-Validate(f64, DRNumber64.FromFraction, x => x.Bits, x => DRNumber64.FromBits((ulong)x),
-    x => x.AsFraction(), x => x.ToBytes(), x => DRNumber64.FromBytes(x),
-    DRNumber64.FromDouble, x => x.ToDouble(), (a,b) => a+b,(a,b) => a-b,(a,b) => a*b,(a,b) => a/b,x=>x.Sqrt());
-Validate(f128, DRNumber128.FromFraction, x => x.Bits, DRNumber128.FromBits,
-    x => x.AsFraction(), x => x.ToBytes(), x => DRNumber128.FromBytes(x),
-    DRNumber128.FromDouble, x => x.ToDouble(), (a,b) => a+b,(a,b) => a-b,(a,b) => a*b,(a,b) => a/b,x=>x.Sqrt());
-
-int enumerated=0;
-for (int limit=1; limit<=12; limit++)
-for (int n=1; n<=31; n++)
-for (int d=1; d<=31; d++)
-{
-    var neighbors=Oracle.Neighbors(n,d,limit);
-    for (int p=0; p<=limit; p++)
-    for (int q=1; q<=limit; q++)
+    int enumerated=0;
+    for (int limit=1; limit<=12; limit++)
+    for (int n=1; n<=31; n++)
+    for (int d=1; d<=31; d++)
     {
-        if (p*d<=n*q) Check(p*neighbors.LD<=neighbors.LN*q,"enumerated lower bound");
-        if (p*d>=n*q) Check(neighbors.HD!=0 && p*neighbors.HD>=neighbors.HN*q,"enumerated upper bound");
+        var neighbors=Oracle.Neighbors(n,d,limit);
+        for (int p=0; p<=limit; p++)
+        for (int q=1; q<=limit; q++)
+        {
+            if (p*d<=n*q) Check(p*neighbors.LD<=neighbors.LN*q,"enumerated lower bound");
+            if (p*d>=n*q) Check(neighbors.HD!=0 && p*neighbors.HD>=neighbors.HN*q,"enumerated upper bound");
+        }
+        enumerated++;
     }
-    enumerated++;
+    Console.WriteLine($"PASS exhaustive small-field oracle grids: {enumerated:N0} queries");
+    MiniFormatChecks.Run();
+    ExtraChecks.Run();
+    SearchHash.Run();
+    PredicateChecks.Run();
+    Int64Checks.Run();
 }
-Console.WriteLine($"PASS exhaustive small-field oracle grids: {enumerated:N0} queries");
-MiniFormatChecks.Run();
-ExtraChecks.Run();
-SearchHash.Run();
-PredicateChecks.Run();
-Int64Checks.Run();
 
 static void Check(bool pass, string caseName)
 {

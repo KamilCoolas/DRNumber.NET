@@ -1,0 +1,10 @@
+CASE covariance,Encode64
+big-integer-fallback
+big-integer-exponent-sweep
+CASE covariance,Encode128
+fixed-exact
+CASE variance,Encode64
+big-integer-fallback
+big-integer-exponent-sweep
+CASE variance,Encode128
+fixed-exact

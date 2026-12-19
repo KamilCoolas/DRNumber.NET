@@ -64,3 +64,11 @@ Examples of input include `1/7`, `2^-900`, `1/7@568` and `0.1`. Select **System.
 ## Hosting
 
 [The Playground workflow](../.github/workflows/playground.yml) validates published static assets. It deploys only on a manual run with deployment selected on `main` and an exact approved commit SHA matching the workflow revision. Configure Pages to use GitHub Actions and set a required reviewer on the `github-pages` environment before an authorized first deployment. The build uses repository-relative paths, a hash route, and runtime-fingerprinted assets. Reloading revalidates the entry assets according to the host's HTTP cache policy. The workflow publishes a build artifact rather than committing generated assets.
+
+The beta.3 Resource & Reliability Lab uses the existing WASM worker and the
+library's bounded parser and controlled exact accumulator. It accepts both widths
+and policies, invariant text, an editable comma-separated list of twelve limits,
+and either a bounded parse or a controlled sum. The result distinguishes a
+rejected prefix from a complete result. State bits are logical fraction bit
+lengths. Cancellation stops and restarts the isolated worker, as in the other
+modules. The default browser input and worker deadlines still apply.

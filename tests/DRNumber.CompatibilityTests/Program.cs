@@ -17,10 +17,15 @@ var wire = WireContract();
 var expected = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "public-contract.txt"))
     .ReplaceLineEndings("\n");
 var transcript = api + $"WIRE {wire}\n";
-Require(transcript == expected, "Public API or wire contract differs");
 if (args.Contains("--emit-full"))
+{
+    var current = transcript.Split('\n').ToHashSet(StringComparer.Ordinal);
+    Require(expected.Split('\n').All(current.Contains), "Existing API or wire contract differs");
     Console.Write(transcript);
+}
 else
+    Require(transcript == expected, "Public API or wire contract differs");
+if (!args.Contains("--emit-full"))
     Console.WriteLine($"PASS API, layout and wire contract ({api.Count(c => c == '\n')} entries, {wire})");
 
 static string PublicApi()

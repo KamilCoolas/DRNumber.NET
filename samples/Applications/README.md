@@ -37,3 +37,12 @@ from the isolated build feed and obtains the two application-only comparators fr
 - **Rationals** for managed exact fractions beyond the fixed-width envelopes. It was faster than both DR widths in the two measured summation profiles.
 - **ERational** for exact managed fractions when integrating with the wider PeterO.Numbers ecosystem. Account for heap allocation and denominator growth.
 - **GMP** for exact workloads that can take a native dependency. Include setup and complete result export when comparing end-to-end costs.
+
+## Beta.3 reliability examples
+
+Run `dotnet run --project samples/Applications -c Release -- SafeNumericalApi MemoryBoundedBatch ParallelExactStatistics PrecisionAndMemory`.
+The scenarios demonstrate bounded API ingress, an accepted-prefix exact batch,
+independent paired statistics with atomic merges, and a six-type comparison of
+stored operand payload and prepared reduction error/allocation. The fixed payload
+figures exclude array headers and working state. Rational libraries carry
+variable-size integer storage. The existing six applications remain available.

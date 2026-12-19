@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>0.9.0-beta.2</Version>
+    <Version>0.9.0-beta.3</Version>
     <PackageId>DRNumber.NET</PackageId>
     <PackageProjectUrl>https://github.com/KamilCoolas/DRNumber.NET</PackageProjectUrl>
     <RepositoryUrl>https://github.com/KamilCoolas/DRNumber.NET.git</RepositoryUrl>
@@ -11,14 +11,14 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Description>Fixed-width binary and scaled rational numbers, exact accumulation, statistics, and predicates.</Description>
-    <PackageReleaseNotes>Adds executable applications, direct rational-library comparisons and a browser-local numerical Playground.</PackageReleaseNotes>
+    <PackageReleaseNotes>Adds opt-in parsing and exact-state resource controls, cooperative cancellation and reliability examples.</PackageReleaseNotes>
     <PackageTags>numerics;rational;floating-point;exact-arithmetic</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <DebugType>portable</DebugType>
     <EmbedAllSources>true</EmbedAllSources>
     <PathMap>$(MSBuildProjectDirectory)=/_/src/DRNumber</PathMap>
     <IsAotCompatible>true</IsAotCompatible>
-    <DeterministicTimestamp>2026-12-12T00:00:00Z</DeterministicTimestamp>
+    <DeterministicTimestamp>2026-12-18T00:00:00Z</DeterministicTimestamp>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>

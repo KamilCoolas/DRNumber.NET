@@ -25,6 +25,28 @@ public static class Statistics128
         return ExactMoments.Capture(x, y).ToStatistics128(rounding);
     }
 
+
+    /// <summary>Computes complete paired statistics with cooperative cancellation between batches.</summary>
+    public static BatchStatistics<DRNumber128> Summarize(ReadOnlySpan<DRNumber128> x, ReadOnlySpan<DRNumber128> y,
+        Rounding rounding, CancellationToken cancellationToken)
+    {
+        if (!cancellationToken.CanBeCanceled) return Summarize(x, y, rounding);
+        ExactBatch.EqualLengths(x.Length, y.Length);
+        if (x.IsEmpty) throw new ArgumentException("At least one pair is required.", nameof(x));
+        var state = new ExactMoments();
+        for (int offset = 0; offset < x.Length;)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            int length = Math.Min(64, x.Length - offset);
+            state.AddRange(x.Slice(offset, length), y.Slice(offset, length));
+            offset += length;
+        }
+        cancellationToken.ThrowIfCancellationRequested();
+        var result = state.Snapshot().ToStatistics128(rounding);
+        cancellationToken.ThrowIfCancellationRequested();
+        return result;
+    }
+
     /// <summary>Arithmetic mean with one rounding.</summary>
     public static DRNumber128 Mean(ReadOnlySpan<DRNumber128> values, Rounding rounding = Rounding.BestFraction)
     {

@@ -39,6 +39,16 @@ Throws<FormatException>(() => SourceText.Parse("1,000"));
 Throws<FormatException>(() => SourceText.List("2^16400, 2^16400"));
 Throws<DivideByZeroException>(() => SourceText.Parse("1/0"));
 
+const string labLimits = "128,40,40,40,100,1024,2000000,2,128,128,256,256";
+foreach (int width in new[] { 64, 128 })
+{
+    var lab = Engine.Calculate("resource", width, false, "sum", "1/7,1/3,1/11", labLimits);
+    Equal(lab["Status"], "BudgetExceeded");
+    Equal(lab["Processed"], "2");
+    Equal(lab.ContainsKey("Result word"), false);
+    Equal(Engine.Calculate("resource", width, true, "parse", "1/7", labLimits)["Status"], "Success");
+}
+
 foreach (int width in new[] { 64, 128 })
 {
     string raw = "0x" + "4".PadRight(width / 4, '0');

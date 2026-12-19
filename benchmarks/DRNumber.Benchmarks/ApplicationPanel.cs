@@ -8,6 +8,7 @@ using Rationals;
 public class ApplicationPanel
 {
     internal static readonly string[] Workloads = ["shared-sum", "changing-sum"];
+    internal static readonly string[] ExpandedWorkloads = ["shared-1024", "repeated-64", "changing-64", "binary-256", "mixed-64", "integer-1024"];
     private const CompetitiveOperation Sum = CompetitiveOperation.Sum;
     private CompetitiveOperand[] source = [];
     private double[] binary = [];
@@ -25,7 +26,22 @@ public class ApplicationPanel
     [GlobalSetup]
     public void Setup()
     {
-        (_, source, _) = CompetitiveCases.Get(Scenario);
+        if (ExpandedWorkloads.Contains(Scenario))
+        {
+            var parts = Scenario.Split('-');
+            int count = int.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture);
+            source = Enumerable.Range(0, count).Select(i => new CompetitiveOperand(i % 11 - 5, parts[0] switch
+            {
+                "shared" => 1009,
+                "repeated" => 3 + 2 * (i % 7),
+                "changing" => 1009 + i * 6,
+                "binary" => 256,
+                "mixed" => i % 2 == 0 ? 256 : 1009,
+                "integer" => 1,
+                _ => throw new ArgumentException("Unknown shape.")
+            })).ToArray();
+        }
+        else (_, source, _) = CompetitiveCases.Get(Scenario);
         binary = CompetitiveMath.Load<double>(source);
         dec = CompetitiveMath.Load<decimal>(source);
         narrow = CompetitiveMath.Load<DRNumber64>(source);
@@ -68,14 +84,14 @@ public class ApplicationPanel
         return sum.ToLowestTerms();
     }
 
-    private static unsafe (BigInteger N, BigInteger D) GmpExport(nint context)
+    private unsafe (BigInteger N, BigInteger D) GmpExport(nint context)
     {
-        // The product of all source denominators bounds the denominator. The two
-        // admitted datasets fit in 32 bytes including the numerator.
-        const int capacity = 32;
+        // The product of all source denominators bounds the denominator. The original and common-grid datasets fit in 32 bytes.
+        // The larger changing-denominator fixture has a separate conservative bound.
+        int capacity = Scenario == "changing-64" ? 1024 : 32;
         byte* n = stackalloc byte[capacity];
         byte* d = stackalloc byte[capacity];
-        if (CompetitiveNative.SumExport(context, n, d, capacity, out nuint nBytes, out nuint dBytes, out int sign) == 0)
+        if (CompetitiveNative.SumExport(context, n, d, (nuint)capacity, out nuint nBytes, out nuint dBytes, out int sign) == 0)
             throw new InvalidOperationException("The canonical GMP result exceeds its bounded output buffer.");
         return (sign * new BigInteger(new ReadOnlySpan<byte>(n, (int)nBytes), isUnsigned: true),
             new BigInteger(new ReadOnlySpan<byte>(d, (int)dBytes), isUnsigned: true));

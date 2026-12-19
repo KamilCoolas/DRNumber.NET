@@ -6,71 +6,127 @@ using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
 using DRNumber;
 
-CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
-CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
-if (args is ["--retained-operands", var method, var shape, var count])
+// A managed benchmark failure is a normal nonzero exit, not a native crash.
+try { Run(args); }
+catch (Exception exception)
 {
-    RetainedOperands.Run(method, shape, int.Parse(count, CultureInfo.InvariantCulture));
-    return;
+    Console.Error.WriteLine(exception);
+    Environment.ExitCode = 1;
 }
 
-if (args.Contains("--competitive-audit") || args.Contains("--competitive-memory"))
+static void Run(string[] args)
 {
-    bool memory = args.Contains("--competitive-memory");
-    Console.WriteLine(memory
-        ? "task,method,prepared_native_allocation_bytes,prepared_native_peak_extra_bytes,complete_native_allocation_bytes,complete_native_peak_extra_bytes"
-        : "task,method,input_count,preserved_inputs,exact_result,correctly_rounded_DR,relative_tolerance_1e_12,normalized_error,normalized_error_log2,retained_operand_payload_bytes,status");
-    foreach (string scenario in CompetitiveCases.Names)
+    if (args is ["--isolated-timing", var timingPanel, var timingScenario, var timingMethod])
     {
-        var panel = new WidthCompetitivePanel { Scenario = scenario };
-        panel.Setup();
-        try
-        {
-            if (memory) panel.AuditNativeMemory();
-            else panel.Audit();
-        }
-        finally { panel.Cleanup(); }
+        IsolatedTiming.Run(timingPanel, timingScenario, timingMethod);
+        return;
     }
-    return;
-}
-
-if (args.Contains("--application-audit") || args.Contains("--application-memory"))
-{
-    bool memory = args.Contains("--application-memory");
-    Console.WriteLine(memory
-        ? "task,method,retained_native_operand_bytes,prepared_native_allocation_bytes,prepared_native_peak_extra_bytes,complete_native_allocation_bytes,complete_native_peak_extra_bytes"
-        : "task,method,active_operands,exact_operands,rounded_operands,unsupported_operands,reference,observed,exact_result,tolerance_1e_12,matches_encoder_for_source,absolute_error,relative_error,normalized_error,input_error,stored_to_result_error,operand_payload_bytes,status");
-    foreach (string scenario in ApplicationPanel.Workloads)
+    if (args is ["--application-expanded-audit"] or ["--application-expanded-memory"])
     {
-        var panel = new ApplicationPanel { Scenario = scenario };
-        panel.Setup();
-        try
+        bool expandedMemory = args[0] == "--application-expanded-memory";
+        Console.WriteLine(expandedMemory ? "task,method,retained_native_operand_bytes,prepared_native_allocation_bytes,prepared_native_peak_extra_bytes,complete_native_allocation_bytes,complete_native_peak_extra_bytes" :
+            "task,method,active_operands,exact_operands,rounded_operands,unsupported_operands,reference,observed,exact_result,tolerance_1e_12,matches_encoder_for_source,absolute_error,relative_error,normalized_error,input_error,stored_to_result_error,operand_payload_bytes,status");
+        foreach (string scenario in ApplicationPanel.ExpandedWorkloads)
         {
-            if (memory) panel.NativeMemory();
-            else panel.Audit();
+            var panel = new ApplicationPanel { Scenario = scenario };
+            panel.Setup();
+            try { if (expandedMemory) panel.NativeMemory(); else panel.Audit(); }
+            finally { panel.CleanUp(); }
         }
-        finally { panel.CleanUp(); }
+        return;
     }
-    return;
-}
+    if (args is ["--resource-heap", var heapWidth, var heapCount, var heapShape, var heapMode])
+    {
+        ResourceDiagnostics.RunHeap(int.Parse(heapWidth), int.Parse(heapCount), heapShape, heapMode);
+        return;
+    }
+    if (args is ["--resource-diagnostics", var diagnosticWidth, var diagnosticCount, var diagnosticShape])
+    {
+        ResourceDiagnostics.Run(int.Parse(diagnosticWidth), int.Parse(diagnosticCount), diagnosticShape);
+        return;
+    }
+    CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+    CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
+    if (args is ["--resource-parse", var parseWidth, var parseScenario, var parseMode])
+    {
+        ResourceParsingPanel.Run(int.Parse(parseWidth), parseScenario, parseMode);
+        return;
+    }
+    if (args is ["--resource-cancel", var cancelWidth])
+    {
+        ResourceParsingPanel.Cancellation(int.Parse(cancelWidth));
+        return;
+    }
+    if (args is ["--resource-control", var resourceWidth, var resourceCount, var resourceShape, var resourceMode])
+    {
+        ResourceControlPanel.Run(int.Parse(resourceWidth), int.Parse(resourceCount), resourceShape, resourceMode);
+        return;
+    }
 
-if (args.Contains("--identity"))
-{
-    var library = typeof(DRNumber64).Assembly;
-    string version = library.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
-    Console.WriteLine($"{Environment.Version},{version}");
-    return;
-}
+    if (args is ["--retained-operands", var method, var shape, var count])
+    {
+        RetainedOperands.Run(method, shape, int.Parse(count, CultureInfo.InvariantCulture));
+        return;
+    }
 
-if (args.Contains("--panel") || args.Contains("--verify") || args.Contains("--paths") || args.Contains("--profile"))
-{
-    AppContext.SetSwitch("DRNumber.BigIntegerOnly", args.Contains("--big-integer-only"));
-    RunPanel<DRNumber64, Ops64>(new Width64(), 64, args);
-    RunPanel<DRNumber128, Ops128>(new Width128(), 128, args);
-    return;
-}
+    if (args.Contains("--competitive-audit") || args.Contains("--competitive-memory"))
+    {
+        bool memory = args.Contains("--competitive-memory");
+        Console.WriteLine(memory
+            ? "task,method,prepared_native_allocation_bytes,prepared_native_peak_extra_bytes,complete_native_allocation_bytes,complete_native_peak_extra_bytes"
+            : "task,method,input_count,preserved_inputs,exact_result,correctly_rounded_DR,relative_tolerance_1e_12,normalized_error,normalized_error_log2,retained_operand_payload_bytes,status");
+        foreach (string scenario in CompetitiveCases.Names)
+        {
+            var panel = new WidthCompetitivePanel { Scenario = scenario };
+            panel.Setup();
+            try
+            {
+                if (memory) panel.AuditNativeMemory();
+                else panel.Audit();
+            }
+            finally { panel.Cleanup(); }
+        }
+        return;
+    }
 
-BenchmarkSwitcher.FromAssembly(typeof(Width64).Assembly).Run(args);
+    if (args.Contains("--application-audit") || args.Contains("--application-memory"))
+    {
+        bool memory = args.Contains("--application-memory");
+        Console.WriteLine(memory
+            ? "task,method,retained_native_operand_bytes,prepared_native_allocation_bytes,prepared_native_peak_extra_bytes,complete_native_allocation_bytes,complete_native_peak_extra_bytes"
+            : "task,method,active_operands,exact_operands,rounded_operands,unsupported_operands,reference,observed,exact_result,tolerance_1e_12,matches_encoder_for_source,absolute_error,relative_error,normalized_error,input_error,stored_to_result_error,operand_payload_bytes,status");
+        foreach (string scenario in ApplicationPanel.Workloads)
+        {
+            var panel = new ApplicationPanel { Scenario = scenario };
+            panel.Setup();
+            try
+            {
+                if (memory) panel.NativeMemory();
+                else panel.Audit();
+            }
+            finally { panel.CleanUp(); }
+        }
+        return;
+    }
+
+    if (args.Contains("--identity"))
+    {
+        var library = typeof(DRNumber64).Assembly;
+        string version = library.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
+        Console.WriteLine($"{Environment.Version},{version}");
+        return;
+    }
+
+    if (args.Contains("--panel") || args.Contains("--verify") || args.Contains("--paths") || args.Contains("--profile"))
+    {
+        AppContext.SetSwitch("DRNumber.BigIntegerOnly", args.Contains("--big-integer-only"));
+        RunPanel<DRNumber64, Ops64>(new Width64(), 64, args);
+        RunPanel<DRNumber128, Ops128>(new Width128(), 128, args);
+        return;
+    }
+
+    BenchmarkSwitcher.FromAssembly(typeof(Width64).Assembly).Run(args);
+}
 
 static void RunPanel<T, TOps>(Workloads<T, TOps> workload, int width, string[] arguments)
     where T : struct, ISpanFormattable, IEquatable<T>, IComparable<T>

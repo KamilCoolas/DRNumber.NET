@@ -60,6 +60,12 @@ async function exercise(browser, engine) {
         assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
         assert.deepEqual(errors, []);
 
+        await page.goto(site.url + '#playground/resource');
+        await calculate(page, 'Success');
+        await page.getByLabel(/Limits: input length/).fill('128,40,40,40,100,1024,2000000,2,128,128,256,256');
+        await calculate(page, 'BudgetExceeded');
+        assert.equal(await page.getByRole('table').getByText('2', { exact: true }).count() >= 1, true);
+
         await page.goto(site.url + '#applications/engineering');
         await page.getByText('C# example with the default inputs').click();
         if (engine === 'chromium') {

@@ -23,6 +23,11 @@ const modules = {
         first: 'Exact source', value: '1/7', presets: ['1/7', ['Closer rational · 64', '1000000000000000000000000000007/7000000000000000000000000000000', '', '64'],
             ['Even midpoint · 64', '3@-1074', '', '64'], ['Even midpoint · 128', '3@-16494', '', '128'],
             ['Rational boundary · 64', '1/7@58', '', '64'], ['Beyond boundary · 128', '1/7@569', '', '128']] },
+    resource: { title: 'Resource & Reliability Lab', intro: 'Try explicit parsing and exact-state budgets. A rejected element leaves the previously accepted sum intact.',
+        first: 'Invariant value or comma-separated operands', value: '1/7, 1/3, 1/11',
+        second: 'Limits: input length, coefficient digits, numerator digits, denominator digits, exponent, parse bits, work, count, state numerator bits, state denominator bits, update bits, total state bits',
+        other: '128,40,40,40,100,1024,2000000,16,128,128,256,256',
+        options: [['sum', 'Controlled sum'], ['parse', 'Bounded parse']] },
     reduction: { title: 'Exact accumulation', intro: 'Compare sequential operators, exact accumulation on stored inputs and final fixed-width encoding.',
         first: 'Values, separated by commas', second: 'Dot-product factors, separated by commas', value: '2^900, 1/3, -1@900', other: '1, 1, 1',
         options: [['sum', 'Sum'], ['dot', 'Dot product']], presets: [['Cancellation', '2^900, 1/3, -1@900'],
@@ -97,7 +102,7 @@ function tool(container, id, guide) {
     form.append(controls);
     const [operationLabel, operation] = optionField(id === 'number' ? 'Source type' : 'Operation', definition.options ?? []);
     if (definition.options) form.append(operationLabel);
-    const [firstLabel, first] = inputField(definition.first, definition.value, ['reduction', 'statistics', 'geometry', 'data'].includes(id));
+    const [firstLabel, first] = inputField(definition.first, definition.value, ['reduction', 'resource', 'statistics', 'geometry', 'data'].includes(id));
     form.append(firstLabel);
     let second;
     let scale;
@@ -164,6 +169,32 @@ function tool(container, id, guide) {
         link.href = 'https://github.com/KamilCoolas/DRNumber.NET/tree/main/samples/Applications/' + definition.folder;
         details.append(copy, node('p'));
         details.lastChild.append(link);
+        result.append(details);
+    }
+    if (id === 'resource') {
+        const details = node('details');
+        const code = node('pre');
+        const copy = node('button', 'Copy C#');
+        copy.type = 'button';
+        const generate = () => {
+            const limits = second.value.split(',').map(x => x.trim());
+            if (limits.length !== 12 || limits.some(x => !/^\d+$/.test(x) || Number(x) > 100000000)) return 'Enter twelve valid integer limits.';
+            const type = 'DRNumber' + width.value;
+            const rounding = 'Rounding.' + (policy.value === 'binary' ? 'Binary' : 'BestFraction');
+            const text = JSON.stringify(first.value);
+            const header = 'using System;\nusing DRNumber;\n\nvar parse = new DRNumberParseLimits(' + limits.slice(0, 7).join(', ') + ');\n';
+            if (operation.value === 'parse') return header + 'var status = ' + type + '.TryParseBounded(' + text + ', parse, ' + rounding + ', out var value);\nConsole.WriteLine(status);';
+            return header + 'var state = new ControlledExactAccumulator(new(' + limits.slice(7).join(', ') + '));\nint processed = 0;\nforeach (var text in ' + text + '.Split(\',\')) {\n    var status = ' + type + '.TryParseBounded(text, parse, ' + rounding + ', out var value);\n    if (status == DRNumberOperationStatus.Success) status = state.TryAdd(value);\n    if (status != DRNumberOperationStatus.Success) { Console.WriteLine(status); break; }\n    processed++;\n}\nConsole.WriteLine(processed);';
+        };
+        const refresh = () => { code.textContent = generate(); };
+        form.addEventListener('input', refresh);
+        form.addEventListener('change', refresh);
+        copy.addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(generate()); status.textContent = 'C# copied.'; }
+            catch { status.textContent = 'Clipboard unavailable. Select the code to copy it.'; }
+        });
+        refresh();
+        details.append(node('summary', 'Equivalent C#'), code, copy);
         result.append(details);
     }
     layout.append(form, result);
