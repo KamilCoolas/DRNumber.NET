@@ -2,11 +2,11 @@
 
 [Offline English dashboard](index.html) · [Polish assessment](../RAPORT-FAZA-2.md) · [Frozen gates](GATES.md) · [Phase 1](../DRNumber-benchmark.en.html)
 
-The product baseline is ebd8dbf8718da282450f14adfe74437face9ac80. The phase-one tip ee74c107c7ffcd90cab072e4073a3333c2d3fbd3 has identical production sources. The beta.4 package sources are ea6fbd473ba0b0a857384eea04db89108d578142. No publication is implied. The production library has no benchmark or external package references.
+The public beta.3 baseline is ebd8dbf8718da282450f14adfe74437face9ac80. Check out the reviewed beta.4 revision before replay. The [public source map](../PUBLIC.md) explains the original local identifiers. The production library has no benchmark or external package references.
 
 ## Inspect without measuring
 
-Run inside this directory, with Python 3.13 and assertions enabled. Nothing requires a web server.
+Run in a disposable copy of this directory and its parent tree (generators replace files), with Python 3.13 and assertions enabled. Nothing requires a web server.
 
 ```bash
 sha256sum -c manifest.sha256
@@ -29,10 +29,7 @@ export W=$(mktemp -d)
 export BuildInParallel=false
 unset DOTNET_TieredCompilation DOTNET_TieredPGO COMPlus_TieredCompilation COMPlus_TieredPGO
 for v in 3 4; do
-  rev=ee74c10
-  if [[ $v == 4 ]]; then rev=ea6fbd4; fi
-  mkdir "$W/src$v"
-  git archive "$rev" | tar -x -C "$W/src$v"
+  bash "$V/export.sh" "b$v" "$W/src$v"
   bash "$V/build.sh" "$W/src$v" "$W/b$v" aot
 done
 gcc -O3 -fPIC -shared benchmarks/DRNumber.Benchmarks/native/competitive.c -o "$W/libdrn_competitive.so" -lgmp -lquadmath
@@ -78,7 +75,7 @@ done
 
 The last two scripts generate a timing variant adding at least 800 ms of warmup per cell and a fixed set of suspects from the archived basic and controls pairs. The latter includes two ordinary controls. For a new report copy the completed named measurement directories into the fresh checkout's v3/data before running tables.py. Do not mix checkpoints. The runtime control panel uses 6 shapes × 4 operators × 8 methods. The key panel measures ten full sums and two final encodes. The timing harness returns its actual last result and stops allocation accounting before KeepAlive. Positions alternate AB, BA, AB between launches. Each process runs the same case order. Five intervals per launch contribute to descriptive statistics. For the ratio take one median per launch, log the three matched speedups and exponentiate mean ± 4.302653 × sample SD / √3. These exploratory intervals assume independent pairs and approximately normal log ratios. They have two degrees of freedom and no multiple-comparison correction.
 
-The original window trial uses d9f3be4, the odd-GCD prototype applies stein.patch to it, and reduce uses 0651974. Run paired.py in key mode for b3/window at 20 ms, window/stein at 16 ms, and batch mode for window/reduce at 3 ms. Sources used to produce post-trial binaries are separate archives. The one-off grid change is reproduced by grid.sh in its own scratch tree. Trial output is diagnostic. The product version bump and README entered before packaging, without altering the benchmark algorithms.
+The window-only production tree is available in public history at 452ff9f. The odd-GCD prototype applies stein.patch to it. The reduce trial uses the final arithmetic before the project version change. Run paired.py in key mode for b3/window at 20 ms, window/stein at 16 ms, and batch mode for window/reduce at 3 ms. Sources used to produce post-trial binaries are separate archives. The one-off grid change is reproduced by grid.sh in its own scratch tree. Trial output is diagnostic. The product version bump and README entered before packaging, without altering the benchmark algorithms.
 
 ## Scale and accuracy
 

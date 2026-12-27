@@ -2,7 +2,7 @@
 # W is a dedicated scratch directory. V is the absolute v3 directory.
 set -euo pipefail
 mkdir -p "$W/grid"
-git archive ea6fbd4 src Directory.Build.props global.json |tar -x -C "$W/grid"
+git archive HEAD src Directory.Build.props global.json |tar -x -C "$W/grid"
 sed -i 's/Exponent = e + (int)UInt128.TrailingZeroCount(n);/Exponent = Math.Min(0, e + (int)UInt128.TrailingZeroCount(n));/' "$W/grid/src/DRNumber/ExactBatch.cs"
 for build in original trial; do
     root=$PWD

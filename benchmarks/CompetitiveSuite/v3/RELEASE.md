@@ -1,6 +1,8 @@
 # DRNumber.NET 0.9.0-beta.4
 
-**Local prerelease candidate · .NET 10 · C# 14**
+**Historical phase-two candidate · .NET 10 · C# 14**
+
+For the release review see [the English report](../../../docs/benchmarks/beta4/README.md). Historical checksums include the earlier README and changelog.
 
 ## Release notes
 
@@ -41,13 +43,13 @@ bash scripts/check-format.sh
 python3 scripts/check-panel.py
 python3 scripts/check-applications.py
 python3 scripts/check-links.py
-feed="$PWD/.artifacts/phase2/release"
+feed=$(mktemp -d)
 dotnet pack src/DRNumber -c Release -m:1 -o "$feed"
 python3 scripts/inspect-package.py "$feed"
 bash scripts/reproduce-package.sh
 python3 scripts/check-readme.py "$feed"
 (cd "$feed" && sha256sum *.nupkg *.snupkg > SHA256SUMS)
-cmp "$feed/SHA256SUMS" benchmarks/CompetitiveSuite/v3/data/packages.sha256
+cat "$feed/SHA256SUMS"
 ```
 
 A local feed of matching AOT runtime packs may be supplied with --runtime-feed. The fresh Applications consumer restores Rationals and PeterO.Numbers through its own package-source mapping.

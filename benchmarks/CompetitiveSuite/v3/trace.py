@@ -5,10 +5,9 @@ from collections import Counter
 out=Path(__file__).parent/'data'
 w=Path(sys.argv[1])
 rows=[]
-for version,commit in [('b3','ee74c10'),('b4','ea6fbd4')]:
+for version in ('b3','b4'):
     folder=w/('probe'+version)
-    folder.mkdir(exist_ok=True)
-    subprocess.run(['tar','-x','-C',folder],input=subprocess.check_output(['git','archive',commit,'src','tests','benchmarks/CompetitiveSuite','benchmarks/DRNumber.Benchmarks','global.json','Directory.Build.props']),check=True)
+    subprocess.run(['bash',out.parent/'export.sh',version,folder],check=True)
     source=folder/'benchmarks/CompetitiveSuite/Program.cs'
     code=source.read_text().replace('if (args is ["check-scalar"])','if(args is ["paths"]){Operators.Probe();return;}\nif (args is ["check-scalar"])')
     code=code.replace('    private const int N = 256;', '''    internal static void Probe()
