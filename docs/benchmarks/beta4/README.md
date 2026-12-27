@@ -65,3 +65,21 @@ The recorded machine ran Linux x64 on an AMD Ryzen 7 9800X3D, SDK 10.0.405, .NET
 1. [Validate the public sources and manifests](../../../benchmarks/CompetitiveSuite/PUBLIC.md). Run generators in a disposable checkout. [Phase one](../../../benchmarks/CompetitiveSuite/v2/README.md) and [phase two](../../../benchmarks/CompetitiveSuite/v3/README.md) provide collection commands and raw intervals.
 2. Open [phase one HTML](../../../benchmarks/CompetitiveSuite/DRNumber-benchmark.en.html) and [phase two HTML](../../../benchmarks/CompetitiveSuite/v3/index.html) locally from the checkout. Both contain their data and work offline.
 3. Review the [original basic panel](../../../benchmarks/CompetitiveSuite/v3/data/basic/pairs.csv), [runtime controls](../../../benchmarks/CompetitiveSuite/v3/data/runtime/metrics.csv), [rejected grid change](../../../benchmarks/CompetitiveSuite/v3/grid.sh) and [differential replay](../../../benchmarks/CompetitiveSuite/v3/data/replay.csv). The release review reproduced the historical replay and witness files byte for byte, covering 24,028,800 observations with 59,799 independent BestFraction checks. [Release digests](SHA256SUMS) cover the updated package documentation.
+
+## Release review of DR128 Binary division
+
+**PASS within the reviewed warmed cases.** The [one-CPU](../../../benchmarks/CompetitiveSuite/v3/data/operators.csv) and [two-CPU](../../../benchmarks/CompetitiveSuite/v3/data/operators2.csv) short phase-two runs showed 226.68 → 260.42 ns (+14.89%) and 226.99 → 319.75 ns (+40.87%) for Dyadic/Divide. The [earlier long run](../../../benchmarks/CompetitiveSuite/v3/data/long.csv) did not include that cell. Both [traces](../../../benchmarks/CompetitiveSuite/v3/data/scalar-trace.csv) show 256 exact divisions, zero fallback and no CertifiedWindow entry.
+
+Here **r is beta.4 time divided by beta.3 time**. The cells show the median of process medians, in ns per prepared division. Each pair alternates version order across launches. The review uses approximate 95% Student intervals on log ratios. The new primary criterion requires the upper bound ≤1.05 on both affinities, identical output words and preserved allocations.
+
+| Default runtime | Process pairs | beta.3 | beta.4 | r [95%] | Speedup 1/r | Decision |
+| --- | ---: | ---: | ---: | --- | ---: | --- |
+| CPU 4, initial | 5 | 228.150 | 227.874 | 1.019 [0.962, 1.079] | 0.982× | Inconclusive |
+| CPU 4, confirmation | 10 | 18.878 | 18.883 | 0.999 [0.991, 1.007] | 1.001× | Pass |
+| CPUs 4 and 12, initial | 5 | 18.650 | 18.653 | 1.001 [0.990, 1.012] | 0.999× | Pass |
+
+A single CPU sometimes stayed in slower JIT tiers through calibration and several measured iterations, even after 1.2 seconds of setup work. The initial interval crossed 1.05. We retained that block and used the one planned confirmation with six seconds of work and a scheduling gap. Both versions allocated 0 B/op and returned identical words. In a separate [startup probe](../../../benchmarks/CompetitiveSuite/beta4-review/startup.csv), the first batch took about 1.2 ms in both versions. Sustained throughput arrived after roughly two seconds on one CPU and 0.22 seconds on two. A short command can finish before that transition. No production change was made during review.
+
+All seven warmed controls on two CPUs met their 1.10 limit. On one CPU after extended setup, three intervals still crossed 1.10 (DR64Binary Dyadic/Divide, DR128Binary Repeated/Add and DR128Binary Small/Divide). Their point estimates were 1.004, 1.004 and 0.865. These results leave uncertainty about secondary cases. The original 96-case basic panel had median r = 1.0548 at 7 ms, above 1.03. Longer [15 ms](../../../benchmarks/CompetitiveSuite/v3/data/controls/pairs.csv) and [27 ms](../../../benchmarks/CompetitiveSuite/v3/data/control2/pairs.csv) panels yielded 1.0075 and 0.9993. No new allocations appeared on zero-byte paths.
+
+[Protocol and exclusions](../../../benchmarks/CompetitiveSuite/beta4-review/README.md) · [Results and controls](../../../benchmarks/CompetitiveSuite/beta4-review/summary.csv) · [Process statistics](../../../benchmarks/CompetitiveSuite/beta4-review/processes.csv) · [All intervals](../../../benchmarks/CompetitiveSuite/beta4-review/samples.csv)

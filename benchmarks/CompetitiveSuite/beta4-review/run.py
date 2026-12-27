@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import os
+import re
 from pathlib import Path
 import statistics as st
 import subprocess as sp
@@ -218,3 +219,13 @@ for mask in masks:
                 startup.append([mask, jit, v, i, ops, ns, float(ns)/int(ops)])
             run(cmd, roots[v], folder/"code.log", DOTNET_JitDisasm="DRNumber.DRNumber128:*Divide* Operators:Run", **options)
 save("startup", "mask jit version interval operations ns ns_op", startup)
+
+code_sizes = []
+for folder in sorted(dest.glob("startup-*-b?")):
+    _, mask, jit, version = folder.name.split("-")
+    listing = (folder/"code.log").read_text()
+    pattern = (r"; Assembly listing for method ([^\n]+) \(([^()\n]+)\)\n"
+               r"(?:(?!; Assembly listing).)*?; Total bytes of code (\d+)")
+    for method, tier, size in re.findall(pattern, listing, re.S):
+        code_sizes.append([mask, jit, version, method, tier, size])
+save("jit", "mask jit version method tier bytes", code_sizes)

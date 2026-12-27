@@ -44,3 +44,22 @@ The independent [scalar audit](../v2/ScalarCheck.cs) matched [all 320 original c
 The review reran the [differential replay](../v3/replay.py) against both exported public trees. Both [24,028,800 observations including 59,799 independent BestFraction checks](../v3/data/replay.csv) and [the witness file](../v3/data/witness.csv) reproduced the existing CSVs byte for byte. The optimized and BigIntegerOnly audits covered both policies, 688 contract entries, 8/16-byte layouts, wire, JSON, Generic Math, resource budgets and cancellation. All 79 mutation checks detected their targets. A fresh package consumer and the Linux x64 Native AOT example passed.
 
 The [release digests](../../../docs/benchmarks/beta4/SHA256SUMS) cover two independent clean builds. Compared with [phase two](../v3/data/packages.sha256), only the packaged README and changelog changed. DLL, portable PDB and symbol package reproduced byte for byte. The library has no runtime NuGet dependencies.
+
+## Results
+
+**PASS for the warmed primary case on this host.** The [release report](../../../docs/benchmarks/beta4/README.md) includes the full basic-panel context, effect sizes and limitations. The [summary](summary.csv) separates all blocks and CPU masks. The [pairs](pairs.csv) use beta.4 / beta.3. Single-pair diagnostics have no interval. [Process statistics](processes.csv) include p95 of iteration means, allocation and collection counts. [Workload samples](samples.csv) retain Jitting, Pilot, Warmup, Actual and Result stages as emitted by BDN. Use Actual once for the timed data. The BDN targets were 12 and 160 ms. Actual durations vary, particularly across tier changes.
+
+The A1 short runs gave r = 1.004 [0.951, 1.059] on CPU 4 and 0.913 [0.521, 1.599] on CPUs 4 and 12. Neither supports a precise conclusion for short processes. The original single-CPU setup left tier transitions in the timed data. Its five-pair interval crossed 1.05. Ten confirmation pairs gave r = 0.999 [0.991, 1.007]. The two-CPU warm block gave r = 1.001 [0.990, 1.012] over five pairs.
+
+### Startup
+
+[Separate probes](startup.csv) run the same method once (256 divisions), then in 350 windows of about 20 ms. Times exclude process launch and input setup. The first call includes JIT work. The transition estimate is the start of the first five consecutive windows below 40 ns/op, rounded to the nearest window. This descriptive marker has no role in the release threshold.
+
+| A1 | First batch beta.3 / beta.4, ms | First five windows, median ns/op | Transition, seconds | Last 50 windows, median ns/op |
+| --- | ---: | ---: | ---: | ---: |
+| 4 | 1.164 / 1.174 | 228.73 / 229.15 | 2.02 / 2.04 | 18.91 / 18.88 |
+| 4,12 | 1.200 / 1.169 | 230.63 / 231.24 | 0.22 / 0.22 | 18.89 / 19.35 |
+
+[Separate JIT listings summarized by method](jit.csv) show Tier 0, instrumented Tier 0 and Tier 1 on A1. On CPU 4 the Boolean Divide body sizes were 1,069, 1,176 and 644 bytes in both versions. Size alone cannot establish instruction identity. A3 retained the delayed transition on one CPU. With tiering off (A4), the first batch there cost 4.275 / 4.354 ms, followed immediately by approximately 22 ns/op. The two-CPU A4 beta.4 startup trace was noisy, reaching 39.22 ns/op over its last 50 windows versus 22.09 for beta.3, even though its separate warm BDN pair was 22.08 versus 21.96. This isolated diagnostic cannot establish a repeatable effect. These diagnostics are consistent with a warmup effect. They cannot reconstruct the exact JIT events of the original runs. A short command can finish before reaching steady throughput. We found no repeatable version-specific startup penalty in these samples. Measure startup separately from a long-lived service.
+
+Run `python3 benchmarks/CompetitiveSuite/beta4-review/verify.py` from the repository root with Python 3.11+ and assertions enabled to recompute the comparisons. A successful integrity check means the reported decisions match the data.
