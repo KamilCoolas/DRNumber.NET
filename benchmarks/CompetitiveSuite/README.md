@@ -1,4 +1,10 @@
-# DRNumber.NET competitive suite • pilot 01
+# DRNumber.NET competitive suite
+
+[Choosing a numeric type](../../docs/choosing-a-number/README.md) · [Practical applications](../../docs/use-cases/README.md) · [Performance, accuracy and memory](../../docs/benchmarks/beta4/README.md)
+
+[Phase one](v2/README.md) · [Phase two](v3/README.md) · [Division protocol](beta4-review/README.md) · [Public replay and provenance](PUBLIC.md)
+
+## Original pilot 01
 
 The pilot uses [the beta.3 source revision](https://github.com/KamilCoolas/DRNumber.NET/commit/ebd8dbf8718da282450f14adfe74437face9ac80). This directory is additive. It does not change library sources, the solution, packaging or workflows. The Polish offline report is DRNumber-benchmark.html.
 

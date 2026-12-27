@@ -6,6 +6,10 @@
 - Skip approximation searches on exact-only probes and reduce large odd factors in exact sums.
 - Preserve the beta.3 public surface, encoding, rounding, budgets and cancellation behavior.
 
+### New guides and examples
+
+[Choosing a numeric type](https://github.com/KamilCoolas/DRNumber.NET/blob/main/docs/choosing-a-number/README.md) explains when to use each width. [Practical applications](https://github.com/KamilCoolas/DRNumber.NET/blob/main/docs/use-cases/README.md) walks through the [executable examples](https://github.com/KamilCoolas/DRNumber.NET/blob/main/samples/Applications/README.md), including two independently checked 64-term sums. [Performance, accuracy and memory](https://github.com/KamilCoolas/DRNumber.NET/blob/main/docs/benchmarks/beta4/README.md) includes the division review and cases where other types win.
+
 ## 0.9.0-beta.3 — reliability and resource control
 
 - Add bounded invariant UTF-16 and UTF-8 parsing for both widths and rounding policies with explicit outcomes.
