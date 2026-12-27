@@ -414,9 +414,10 @@ public readonly partial struct DRNumber128 : IEquatable<DRNumber128>, IComparabl
         if (!gcd.IsOne) { n /= gcd; d /= gcd; }
         if (n.GetBitLength() <= 128 && d.GetBitLength() <= 128)
             return TryExact128((UInt128)n,(UInt128)d,sign,out result);
-        // Wider than 128 bits: round once and compare with the exact value.
+        // Both policies return every exact representation before searching
+        // for approximations. Only equality can succeed here.
         DRNumber128 rounded;
-        try { rounded = EncodeReduced(n,d,sign,false); }
+        try { rounded = EncodeReduced(n,d,sign,!Baseline); }
         catch (OverflowException) { return false; }
         var (rn,rd) = rounded.AsFraction();
         if (rd != d || BigInteger.Abs(rn) != n) return false;

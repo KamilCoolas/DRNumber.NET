@@ -338,9 +338,10 @@ public readonly partial struct DRNumber64 : IEquatable<DRNumber64>, IComparable<
         if (!gcd.IsOne) { n /= gcd; d /= gcd; }
         if (n.GetBitLength() <= 128 && d.GetBitLength() <= 128)
             return TryExact128((UInt128)n,(UInt128)d,sign,out result);
-        // Wider than 128 bits: round once and compare with the exact value.
+        // Both policies return every exact representation before searching
+        // for approximations. Only equality can succeed here.
         DRNumber64 rounded;
-        try { rounded = EncodeReduced(n,d,sign,false); }
+        try { rounded = EncodeReduced(n,d,sign,!Baseline); }
         catch (OverflowException) { return false; }
         var (rn,rd) = rounded.AsFraction();
         if (rd != d || BigInteger.Abs(rn) != n) return false;
@@ -492,7 +493,8 @@ public readonly partial struct DRNumber64 : IEquatable<DRNumber64>, IComparable<
     static DRNumber64 EncodeReduced(BigInteger n, BigInteger d, ulong sign, bool fast)
     {
         ResearchTrace.Mark(Baseline ? "big-integer-only" : "big-integer-fallback");
-        int e = Math.Max(Log2(n,d),-1022);
+        int log = Log2(n,d);
+        int e = Math.Max(log,-1022);
         int shift = e-51;
         int up=Math.Max(0,-shift);
         BigInteger unitD=BigInteger.One << up;
@@ -524,7 +526,7 @@ public readonly partial struct DRNumber64 : IEquatable<DRNumber64>, IComparable<
             return Pack(sign,exact,(ulong)oddN << Math.Max(0,power-exact),(ulong)oddD << Math.Max(0,exact-power));
         if (fast) return FromValidBits(bits);
 
-        if (!Baseline && CertifiedWindow.TryNearest(n, d, Log2(n,d), 28, -32, error, unitD, out var selected))
+        if (!Baseline && CertifiedWindow.TryNearest(n, d, log, 28, -32, error, unitD, out var selected))
         {
             ResearchTrace.Mark("certified-window");
             return selected.N == 0 ? FromValidBits(bits) : Pack(sign, selected.E, selected.N, selected.D);

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-beta.4 — arithmetic performance
+
+- Certify bounded rational neighbors with full integer residuals and retain the prior fallback.
+- Skip approximation searches on exact-only probes and reduce large odd factors in exact sums.
+- Preserve the beta.3 public surface, encoding, rounding, budgets and cancellation behavior.
+
 ## 0.9.0-beta.3 — reliability and resource control
 
 - Add bounded invariant UTF-16 and UTF-8 parsing for both widths and rounding policies with explicit outcomes.

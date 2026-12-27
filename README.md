@@ -25,23 +25,25 @@ All three operands of the sum fit exactly. Adding the first two with an ordinary
 
 ## Installation
 
-The package ID is **DRNumber.NET**, the namespace is **DRNumber**, and the target framework is **net10.0**. Check the [NuGet version list](https://www.nuget.org/packages/DRNumber.NET#versions-body-tab). Once 0.9.0-beta.3 is listed, install it in your .NET 10 project with the command below. If indexing is still pending, use 0.9.0-beta.2 or build beta.3 from source.
+The package ID is **DRNumber.NET**, the namespace is **DRNumber**, and the target framework is **net10.0**. Check the [NuGet version list](https://www.nuget.org/packages/DRNumber.NET#versions-body-tab). Use the command below only after 0.9.0-beta.4 is listed. To evaluate the local candidate before publication, follow the source build instructions.
 
 ```bash
-dotnet add package DRNumber.NET --version 0.9.0-beta.3 --source https://api.nuget.org/v3/index.json
+dotnet add package DRNumber.NET --version 0.9.0-beta.4 --source https://api.nuget.org/v3/index.json
 ```
 
-To build and try `0.9.0-beta.3` from source, run these Bash commands from the repository root with the SDK pinned in `global.json`.
+To build and try `0.9.0-beta.4` from source, run these Bash commands from the repository root with the SDK pinned in `global.json`.
 
 ```bash
 dotnet pack src/DRNumber -c Release -o .artifacts/feed
 dotnet new console -f net10.0 -o .artifacts/demo
-dotnet add .artifacts/demo package DRNumber.NET --version 0.9.0-beta.3 --source "$PWD/.artifacts/feed"
+dotnet add .artifacts/demo package DRNumber.NET --version 0.9.0-beta.4 --source "$PWD/.artifacts/feed"
 ```
 
 Paste the opening example into `.artifacts/demo/Program.cs` and run `dotnet run --project .artifacts/demo --no-restore`. To run the included sample directly from source, use `dotnet run --project samples/Quickstart -c Release`.
 
 ## Resource-controlled operations
+
+**New in beta.4** — Faster rounding for difficult exact totals and faster exact-only checks for large fractions. The API, binary and JSON formats and default rounding policy are unchanged.
 
 **New in beta.3** — Set limits on UTF-8 or UTF-16 input with `TryParseBounded`. For streaming sums and paired statistics, use `ControlledExactAccumulator` or `ControlledExactMoments` to cap the number of items and the size of the exact state. If an update exceeds a limit, the batch reports how many items were accepted and the previous exact total remains available.
 
