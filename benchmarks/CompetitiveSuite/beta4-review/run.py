@@ -45,11 +45,13 @@ def save(name, fields, rows):
 
 
 def prepare(v):
+    env["RestoreSources"] = os.getenv("RestoreSources", "https://api.nuget.org/v3/index.json")
+    env["NUGET_PACKAGES"] = str(dest/v/"cache")
     root = dest / v
     root.mkdir()
     for ref, paths in [("HEAD", [str(suite), "benchmarks/DRNumber.Benchmarks", "tests",
                                  "global.json", "Directory.Build.props", "DRNumber.NET.slnx"]),
-                       (base if v == "b3" else "HEAD", ["src"])]:
+                       (base if v == "b3" else "HEAD", ["src", "LICENSE", "CHANGELOG.md", "README.md"])]:
         sp.run(["tar", "-x", "-C", root], check=True,
                input=sp.check_output(["git", "archive", ref, *paths]))
     work = roots[v] = root / suite
@@ -63,6 +65,19 @@ def prepare(v):
     source.write_text(code + "}\n")
     run(["dotnet", "build", "-c", "Release", "-m:1"], work, root / "build.log")
     dll = work / exe.parent / "DRNumber.dll"
+    # BDN overrides ArtifactsPath on its generated build. Reference the exact
+    # Release DLL so the child cannot rebuild the library with different PDB paths.
+    project = work / "CompetitiveSuite.csproj"
+    product = root / "src/DRNumber/bin/Release/net10.0/DRNumber.dll"
+    assert product.read_bytes() == dll.read_bytes()
+    run(["dotnet", "pack", "src/DRNumber", "--no-build", "-c", "Release", "-o", root/"feed"], root, root/"pack.log")
+    # Use a private, initially empty package directory for each build.
+    env["NUGET_PACKAGES"] = str(root/"cache")
+    env["RestoreSources"] = str(root/"feed") + ";" + os.getenv("RestoreSources", "https://api.nuget.org/v3/index.json")
+    project.write_text(project.read_text().replace(
+        '<ProjectReference Include="../../src/DRNumber/DRNumber.csproj" />',
+        f'<PackageReference Include="DRNumber.NET" Version="[0.9.0-beta.{v[-1]}]" />'))
+    run(["dotnet", "build", "-c", "Release", "-m:1"], work, root / "pinned.log")
     hashes[v] = hashlib.sha256(dll.read_bytes()).hexdigest().upper()
     run(["dotnet", exe, "check-scalar"], work, root / "accuracy.csv")
     run(["dotnet", exe, "--list", "flat"], work, root / "list.txt")
@@ -90,6 +105,8 @@ def launch(block, mask, jit, pair, v, selected):
     folder.mkdir()
     filters = ["*Operators." + "*".join(c.split()) + "*" for c in selected]
     print(folder.name, flush=True)
+    env["NUGET_PACKAGES"] = str(dest/v/"cache")
+    env["RestoreSources"] = str(dest/v/"feed") + ";" + os.getenv("RestoreSources", "https://api.nuget.org/v3/index.json")
     run(["taskset", "-c", mask, "dotnet", exe, "--filter", *filters,
          "--iterationTime", "160" if warm else "12", "--iterationCount", "12" if warm else "5",
          "--warmupCount", "6" if warm else "4", "--launchCount", "1", "--unrollFactor", "1",
