@@ -1,0 +1,18 @@
+PASS DRNumber.NET.0.9.0-beta.4.nupkg bytes=92270, XML member records=535
+PASS DRNumber.NET.0.9.0-beta.4.snupkg bytes=132193
+PASS portable PDB documents=38, verified embedded sources=38, Source Link records=0
+DLL: identical 305f8b480359db66ab3da1be7d92ac354a8daf0a4f2162118a0d185472809385
+PDB: identical 97250dea1a65697a92b0d798df66cdc6292cf7be51c79049b717ae564f689edd
+nupkg: identical 9a426bdad1ca585462d86c37416cb4a778ea2575a9dfa41a3f2bf4099c0e8419
+snupkg: identical fbec07393a2f3e2e202d1968cc86877c86adf657c99e1524ab71346f595be547
+PASS example 1: 11/24, 0, 1/3
+PASS example 2: 1/10, 3602879701896397/36028797018963968
+PASS example 3: 1, 5, (5, 1), 1/2, 9/2
+PASS example 4: 2/7
+PASS Playground snippet Engineering
+PASS Playground snippet Finance
+PASS Playground snippet Statistics
+PASS Playground snippet Geometry
+PASS Playground snippet ScientificComputing
+PASS Playground snippet DataProcessing
+PASS 89 local and public-tree links across 29 Markdown files

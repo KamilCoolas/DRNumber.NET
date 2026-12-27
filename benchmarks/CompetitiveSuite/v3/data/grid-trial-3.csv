@@ -1,0 +1,8 @@
+common-even,4096,DR64,Sum,1,128,27415.625,0,0,OK
+common-even,4096,DR128,Sum,1,96,40612.5,0,0,OK
+large-dyadic,4096,DR64,Sum,1,32,176550,64,0,OK
+large-dyadic,4096,DR128,Sum,1,32,183418.75,64,0,OK
+large-shift,4096,DR64,Sum,1,32,97143.75,288,0,OK
+large-shift,4096,DR128,Sum,1,32,111509.375,64,0,OK
+stride,4096,DR64,Sum,1,128,25188.28125,0,0,OK
+stride,4096,DR128,Sum,1,96,38412.5,0,0,OK

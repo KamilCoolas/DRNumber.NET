@@ -1,0 +1,3 @@
+| Method    | Shape | Operation | Mean     | Error    | StdDev  | Code Size | Allocated |
+| DR128Best | Large | Divide    | 385.7 ns | 17.62 ns | 2.73 ns |   1,988 B |         - |
+| DR64Best  | Small | Add       | 217.1 ns |  6.25 ns | 0.34 ns |   1,515 B |         - |

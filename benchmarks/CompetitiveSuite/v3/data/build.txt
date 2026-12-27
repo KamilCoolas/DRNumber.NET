@@ -1,0 +1,18 @@
+SDK 10.0.405, BDN 0.15.8, .NET 10.0.16, Linux x64, Ryzen 7 9800X3D, offline package feed
+Generated csproj SDK Microsoft.NET.Sdk, net10.0, single ProjectReference to CompetitiveSuite, Optimize true
+No custom Directory.Build.targets. SDK workload locator probes also present on successful builds.
+restore 0
+default multi-node build in sandbox 1 (0 MSBuild errors; target _GetProjectReferenceTargetFrameworkProperties failed at nested MSBuild GetTargetFrameworks)
+-m:1 0
+BuildInParallel=false 0
+DOTNET_PROCESSOR_COUNT=1 0
+sandbox AF_UNIX socket test EPERM
+host strace during same generated project build: /nodemode:1, AF_UNIX MSBuild node connection, build exit 0
+Isolated benchmarks use BuildInParallel=false plus CPU affinity. This property does not change library arithmetic.
+A working tree containing multiple archived CompetitiveSuite.csproj files under its solution root made BDN project discovery ambiguous. Isolated git archives fixed this. No timing rows from failed builds.
+The host did not grant high priority. Both versions ran at ordinary priority.
+DisassemblyDiagnoser gave an empty sandbox export. The same local host job succeeded outside the sandbox. EventPipe also needed local diagnostic sockets.
+Release harness executable bytes for linux-x64 Native AOT, beta.3 2636472 and beta.4 2640568.
+Artifacts-path builds can carry different debug identifiers. The final replay used the release package DLL hash in pack.txt.
+First odd-gcd mutant survived the value-only check. Added an IsWide promotion witness and killed every new mutant.
+Solution Release build 0 warnings and 0 errors. Existing panel checks passed 96 accuracy cases, 184 eligible timings, 90 retained records, 20 application accuracy rows, 40 timings and 362 retained samples.

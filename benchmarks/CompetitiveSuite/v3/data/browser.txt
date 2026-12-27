@@ -1,0 +1,4 @@
+PASS chromium 145.0.7632.6 1440 900 12 views, all filters, sort, pages, reset, offline
+PASS chromium 145.0.7632.6 390 844 12 views, all filters, sort, pages, reset, offline
+PASS firefox 146.0.1 1440 900 12 views, all filters, sort, pages, reset, offline
+PASS firefox 146.0.1 390 844 12 views, all filters, sort, pages, reset, offline

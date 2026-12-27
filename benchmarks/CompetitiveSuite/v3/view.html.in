@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRNumber.NET · Performance lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#102637;font:15px/1.5 system-ui,sans-serif}
+header{background:#102637;color:white;border-top:4px solid #47d9ae}header>div,main{max-width:1510px;margin:auto;padding:21px 4vw}header>div{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:4px}header b{font-size:20px;letter-spacing:-.6px}header span{color:#8ee5cf;font:12px monospace;letter-spacing:1px;margin-left:14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #cdd7de;padding:0 0 18px}
+button,select{cursor:pointer;background:white;color:#1b3c53;border:1px solid #c7d4da;border-radius:6px;padding:8px 11px;font:inherit;font-size:13px;max-width:100%}
+button:hover,select:hover{border-color:#087761}button[aria-pressed=true]{background:#126050;border-color:#126050;color:white}
+button:disabled{opacity:.55}h1{font-size:clamp(26px,3vw,42px);letter-spacing:-1px;margin:17px 0 4px;line-height:1.2}
+p{max-width:1000px;color:#496174;margin:6px 0 17px}
+#filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-bottom:16px}
+label{font-weight:600;font-size:12px}select{display:block;width:100%;margin-top:5px;height:40px}
+.panel{background:white;border:1px solid #d4dfe3;border-radius:10px;overflow:hidden}
+.bar{display:flex;gap:9px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:13px 15px}
+.bar strong{font-weight:650}#summary{color:#0c6859;font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;max-height:68vh}table{width:100%;font-size:13px;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{border-bottom:1px solid #e6ecef;padding:11px;text-align:right}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white;box-shadow:1px 0 #e7ecee}
+th,th:first-child{position:sticky;top:0;background:#e8eff2;color:#23455b;z-index:2;cursor:pointer}th:first-child{z-index:3}
+tbody tr:hover td{background:#effaf7}td[data-k="Speedup"]{background:linear-gradient(to right,#c9f1e4 var(--bar),transparent var(--bar));font-weight:700}
+td[data-k="Status"]{color:#a3481c}small{color:#4b6473}footer{margin-top:24px;padding-bottom:24px}#legend{font-size:13px;margin:14px 0}
+#chart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px;margin:16px 0}
+#chart div{display:grid;grid-template-columns:150px 1fr 58px;align-items:center;gap:8px;font-size:13px}
+#chart i{height:10px;background:#d6e4e6;border-radius:3px;overflow:hidden}#chart b{display:block;background:#087f6b;height:100%}#chart strong{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:700px){#chart{grid-template-columns:1fr}#chart div{grid-template-columns:135px 1fr 48px;font-size:12px}nav{flex-wrap:nowrap;overflow:auto;white-space:nowrap;padding-bottom:10px}header span{display:block;margin-left:0}td,th{padding:9px}#filters{grid-template-columns:1fr 1fr}button{min-height:40px}.bar{padding:10px}h1{margin-top:15px}}
+</style>
+<header><div><b>DRNumber.NET <span>PHASE 02  /  0.9.0-BETA.4</span></b><a href="../DRNumber-benchmark.en.html">Open phase 1 ↗</a></div></header>
+<main><nav aria-label="Studies"></nav><h1></h1><p id="desc"></p>
+<div id="filters"></div><div id="chart"></div>
+<div class="panel"><div class="bar"><strong id="summary" aria-live="polite"></strong><button id="reset">Reset filters</button></div>
+<div class="scroll" tabindex="0"><table><thead></thead><tbody></tbody></table></div>
+<div class="bar"><button id="prev">Previous</button><small id="range"></small><button id="next">Next</button></div></div>
+<p id="legend"></p>
+<footer><small>Linux x64 · Ryzen 7 9800X3D · .NET 10.0.16 · 3 independent launch pairs for release comparisons. Times are interval averages. No request-latency percentiles. <a href="README.md">Methods and reproduction</a> · <a href="data/comparison.csv">Paired CSV</a></small></footer>
+</main>
+<script>
+const [tabs,all]=/*DATA*/;
+const $=q=>document.querySelector(q), el=t=>document.createElement(t)
+let active=0,base=[],filters={},page=0,sort='',dir=1,limit=40
+tabs.forEach(([title],i)=>{let b=el('button');b.textContent=title;b.onclick=()=>openTab(i);$('nav').append(b)})
+const keys=['Format','Competitor','Policy','Operation','Profile','N','Accuracy','Phase']
+function openTab(i){
+ active=i;page=0;sort='';dir=1;filters={}
+ base=all.filter(([ids])=>ids.includes(i)).map(v=>v[1])
+ $('h1').textContent=tabs[i][0];$('#desc').textContent=tabs[i][1]
+ Array.from($('nav').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ $('#filters').replaceChildren()
+ for(let k of keys){
+  let l=el('label'),s=el('select');l.textContent=k==='N'?'Operands':k;l.append(s);s.id=k
+  s.add(new Option('All',''))
+  let vals=[...new Set(base.map(r=>r[k==='Competitor'?'Format':k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
+  if(k==='Competitor')vals=vals.filter(x=>!x.startsWith('DR'))
+  if(k==='Accuracy')vals=base.some(x=>x.tol!==undefined)?[3,6,9,12,15,18,24,28,32,999]:[]
+  for(let val of vals)s.add(new Option(k==='Accuracy'?(val===999?'Exact':'≤ 1e−'+val):val,val))
+  if(i===0&&k==='Phase'&&vals.includes('steady'))s.value='steady'
+  s.disabled=!vals.length;s.onchange=()=>{page=0;render()};filters[k]=s;$('#filters').append(l)
+ }
+ render()
+}
+function render(){
+ let f=Object.fromEntries(keys.map(k=>[k,filters[k].value]))
+ let data=base.filter(r=>keys.every(k=>{
+  if(k==='Format'&&(f.Format||f.Competitor))return f.Format?r.Format===f.Format||r.Format===f.Competitor:r.Format.startsWith('DR')||r.Format===f.Competitor
+  if(k==='Competitor'||!f[k])return true
+  return k==='Accuracy'?Number(r.tol)>=Number(f[k]):r[k]===f[k]
+ }))
+ let cols=[...new Set(data.flatMap(r=>Object.keys(r)))].filter(k=>k!=='tol')
+ cols=['Profile','Format','Policy','Operation','N','Phase','ID','ns','Speedup','95% CI','Bytes','Inputs','Error',...cols.filter(k=>!['Profile','Format','Policy','Operation','N','Phase','ID','ns','Speedup','95% CI','Bytes','Inputs','Error'].includes(k))].filter(k=>cols.includes(k))
+ if(data.some(r=>r.tol!==undefined))cols.push('Pass through')
+ if(sort)data.sort((a,b)=>{let x=a[sort],y=b[sort];return dir*(isFinite(x)&&isFinite(y)?x-y:String(x).localeCompare(String(y)))})
+ let head=el('tr')
+ for(let k of cols){let h=el('th');h.textContent=(k==='ns'&&active===0?'β4 ns':k)+(sort===k?(dir===1?' ↑':' ↓'):'');h.tabIndex=0;h.onclick=()=>{dir=sort===k?-dir:1;sort=k;page=0;render()};h.onkeydown=e=>{if(e.key==='Enter')h.click()};head.append(h)}
+ $('thead').replaceChildren(head);$('tbody').replaceChildren()
+ let slice=data.slice(page*limit,(page+1)*limit)
+ for(let row of slice){
+  let tr=el('tr')
+  for(let k of cols){
+   let td=el('td'),v=row[k]
+   if(k==='Pass through'&&row.tol!==undefined)v=+row.tol===999?'Exact':+row.tol?'1e−'+row.tol:'None'
+   if(k==='Speedup'&&v){td.style.setProperty('--bar',Math.min(100,v*8)+'%');v=v+'×'}
+   td.dataset.k=k;td.textContent=v===undefined?'—':typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:4}):v;tr.append(td)
+  }
+  $('tbody').append(tr)
+ }
+ $('.scroll').scrollTop=0;$('#summary').textContent=data.length?data.length.toLocaleString('en-US')+' matching results':'No matching results · adjust filters'
+ $('#prev').disabled=!page;$('#next').disabled=(page+1)*limit>=data.length
+ $('#range').textContent=data.length?(page*limit+1)+'–'+(page*limit+slice.length)+' of '+data.length:''
+ $('#chart').replaceChildren()
+ if(active===0&&f.Phase&&data.length){
+  let max=Math.max(...data.map(x=>x.Speedup))
+  data.filter(r=>['changing16','changing64','covariance','variance'].includes(r.Profile)).forEach(r=>{
+   let d=el('div'),lab=el('span'),track=el('i'),b=el('b'),value=el('strong')
+   lab.textContent=r.Format+' · '+r.Profile;value.textContent=r.Speedup.toFixed(2)+'×';b.style.width=100*r.Speedup/max+'%';track.append(b);d.append(lab,track,value);$('#chart').append(d)
+  })
+ }
+ $('#legend').textContent='ns per task or operator · Bytes = managed allocation per task · Payload = operand storage in bytes. Blank cells have no matching measure. '+(active===0?'Steady adds 800 ms warmup on two logical CPUs. Confirm and main use one. Dual is the shorter two-CPU warmup. Native uses AOT.':'')+' Pass through shows the tightest tested normalized tolerance. Comparisons keep the selected DR format alongside a competitor.'
+}
+$('#reset').onclick=()=>openTab(active);$('#prev').onclick=()=>{page--;render()};$('#next').onclick=()=>{page++;render()};openTab(0)
+</script></html>

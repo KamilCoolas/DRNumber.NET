@@ -1,0 +1,114 @@
+PASS API, layout and wire contract (688 entries, D2EB7D990A9E1F31DB8591FEA8DC86CCEE565466469432FBA48DBAF225B1533E)
+PASS API, layout and wire contract (688 entries, D2EB7D990A9E1F31DB8591FEA8DC86CCEE565466469432FBA48DBAF225B1533E)
+PASS local DRNumber.NET NuGet consumer with Generic Math, UTF-8 and exact batches
+PASS public API: 155,713 assertions for text, conversions, binary, JSON and generic contracts
+PASS Generic Math: 889 assertions through constraints across both widths
+PASS exact batch operations: 13,065 independent assertions across both widths
+PASS deterministic resource fuzz: 640 text pairs, 5120 sum/product attempts and 1536 moment attempts (seed 0xB37A)
+PASS bounded parsing and controlled exact state, prefix rejection, cancellation, partition merge and snapshots
+PASS consolidation: 3,041 assertions, 297 bounded exact remainders
+PASS AddFraction: shared denominators, fixed and wide paths, sign, zero and mixed additions
+PASS 128-bit division 400,000, gcd 400,000, 256-by-128-bit division 400,000
+PASS wide encoder vs oracle, 100,000 fractions with 65 to 128-bit operands per type
+PASS window edges vs oracle, 60,000 fractions per type
+PASS limb-buffer accumulator vs BigInteger sums, 4,000 sequences (3,924 reached the wide state)
+PASS Mean/SampleVariance/Covariance/FitLine for both types vs BigInteger, 1,500 data sets
+PASS InCircle and SegmentsIntersect vs integer reference, 40,000 InCircle (16,814 cocircular), 40,000 segment pairs (15,119 intersecting)
+PASS Floor/Ceiling/Truncate/Round(5 modes)/Pow/Reciprocal/IsInteger/TryGetFraction, 30,000 values per type
+PASS optimized accumulator and statistics on fixed grids, wide fallbacks and boundary cases
+PASS DRNumber64: 1,000,000 randomized Rationals comparisons and edge checks
+PASS DRNumber64: 3,674 independent whole-format rounding checks
+PASS DRNumber128: 1,000,000 randomized Rationals comparisons and edge checks
+PASS DRNumber128: 3,673 independent whole-format rounding checks
+PASS exhaustive small-field oracle grids: 11,532 queries
+PASS exhaustive mini-format: 92 nonnegative encodings, 481 signed queries
+PASS exhaustive mini-format: 184 nonnegative encodings, 977 signed queries
+PASS DRNumber64: CompareTo/Equals/GetHashCode against exact cross products
+PASS DRNumber64: exact-or-fail and Rounding.Binary against the oracle (938 exact, 5,049 inexact, 2,940 where binary differs from best)
+PASS DRNumber64: accumulator sums equal exact fractions and round once (200 fixed-width, 200 wide runs)
+PASS DRNumber128: CompareTo/Equals/GetHashCode against exact cross products
+PASS DRNumber128: exact-or-fail and Rounding.Binary against the oracle (4,005 exact, 1,984 inexact, 1,563 where binary differs from best)
+PASS DRNumber128: accumulator sums equal exact fractions and round once (198 fixed-width, 202 wide runs)
+PASS Orient2D: 380,000 cases against BigInteger (negative 107,889, zero 163,793, positive 108,318)
+PASS Int64 ingress: 20,156 operand pairs on both widths, both policies, exact status and edges
+PASS DRNumber64 independent rounding audit: 822 conversions, 1,336 operations, both policies, 140 constructed local rational midpoints, 1,052 rational winners (67 exact), 4 overflow checks
+PASS DRNumber128 independent rounding audit: 3,882 conversions, 1,336 operations, both policies, 140 constructed local rational midpoints, 2,232 rational winners (1,031 exact), 4 overflow checks
+PASS 1288 signed full-width certified ties, 16 division witnesses, 14 boundary controls, both policies
+PASS DRNumber64 independent division: 771 operand pairs, both policies and exact status
+PASS DRNumber128 independent division: 769 operand pairs, both policies and exact status
+PASS DRNumber64 independent rational/mixed arithmetic: 800 operations, both policies and exact status
+PASS DRNumber128 independent rational/mixed arithmetic: 836 operations, both policies and exact status
+PASS 14 registered boundary pairs, three additional rational winners, a wide midpoint, 96 width transitions, 1,280 wide quotient/remainder cases
+PASS 290 decimal encodings, integer and binary sources, independent text and JSON witnesses
+PASS certified window 672 signed large and near-boundary inputs
+PASS public API: 155,713 assertions for text, conversions, binary, JSON and generic contracts
+PASS Generic Math: 889 assertions through constraints across both widths
+PASS exact batch operations: 13,065 independent assertions across both widths
+PASS deterministic resource fuzz: 640 text pairs, 5120 sum/product attempts and 1536 moment attempts (seed 0xB37A)
+PASS bounded parsing and controlled exact state, prefix rejection, cancellation, partition merge and snapshots
+PASS consolidation: 3,041 assertions, 297 bounded exact remainders
+PASS AddFraction: shared denominators, fixed and wide paths, sign, zero and mixed additions
+PASS 128-bit division 400,000, gcd 400,000, 256-by-128-bit division 400,000
+PASS wide encoder vs oracle, 100,000 fractions with 65 to 128-bit operands per type
+PASS window edges vs oracle, 60,000 fractions per type
+PASS limb-buffer accumulator vs BigInteger sums, 4,000 sequences (3,924 reached the wide state)
+PASS Mean/SampleVariance/Covariance/FitLine for both types vs BigInteger, 1,500 data sets
+PASS InCircle and SegmentsIntersect vs integer reference, 40,000 InCircle (16,814 cocircular), 40,000 segment pairs (15,119 intersecting)
+PASS Floor/Ceiling/Truncate/Round(5 modes)/Pow/Reciprocal/IsInteger/TryGetFraction, 30,000 values per type
+PASS optimized accumulator and statistics on fixed grids, wide fallbacks and boundary cases
+PASS DRNumber64: 1,000,000 randomized Rationals comparisons and edge checks
+PASS DRNumber64: 3,674 independent whole-format rounding checks
+PASS DRNumber128: 1,000,000 randomized Rationals comparisons and edge checks
+PASS DRNumber128: 3,673 independent whole-format rounding checks
+PASS exhaustive small-field oracle grids: 11,532 queries
+PASS exhaustive mini-format: 92 nonnegative encodings, 481 signed queries
+PASS exhaustive mini-format: 184 nonnegative encodings, 977 signed queries
+PASS DRNumber64: CompareTo/Equals/GetHashCode against exact cross products
+PASS DRNumber64: exact-or-fail and Rounding.Binary against the oracle (938 exact, 5,049 inexact, 2,940 where binary differs from best)
+PASS DRNumber64: accumulator sums equal exact fractions and round once (200 fixed-width, 200 wide runs)
+PASS DRNumber128: CompareTo/Equals/GetHashCode against exact cross products
+PASS DRNumber128: exact-or-fail and Rounding.Binary against the oracle (4,005 exact, 1,984 inexact, 1,563 where binary differs from best)
+PASS DRNumber128: accumulator sums equal exact fractions and round once (198 fixed-width, 202 wide runs)
+PASS Orient2D: 380,000 cases against BigInteger (negative 107,889, zero 163,793, positive 108,318)
+PASS Int64 ingress: 20,156 operand pairs on both widths, both policies, exact status and edges
+PASS DRNumber64 independent rounding audit: 822 conversions, 1,336 operations, both policies, 140 constructed local rational midpoints, 1,052 rational winners (67 exact), 4 overflow checks
+PASS DRNumber128 independent rounding audit: 3,882 conversions, 1,336 operations, both policies, 140 constructed local rational midpoints, 2,232 rational winners (1,031 exact), 4 overflow checks
+PASS 1288 signed full-width certified ties, 16 division witnesses, 14 boundary controls, both policies
+PASS DRNumber64 independent division: 771 operand pairs, both policies and exact status
+PASS DRNumber128 independent division: 769 operand pairs, both policies and exact status
+PASS DRNumber64 independent rational/mixed arithmetic: 800 operations, both policies and exact status
+PASS DRNumber128 independent rational/mixed arithmetic: 836 operations, both policies and exact status
+PASS 14 registered boundary pairs, three additional rational winners, a wide midpoint, 96 width transitions, 1,280 wide quotient/remainder cases
+PASS 290 decimal encodings, integer and binary sources, independent text and JSON witnesses
+PASS certified window 672 signed large and near-boundary inputs
+PASS fuzz width=DRNumber64 seed=20261212 pairs=2048 assertions=61184 baseline=False
+PASS fuzz width=DRNumber128 seed=20261212 pairs=2048 assertions=61195 baseline=False
+PASS accumulator merge/reset seed=20261212 rounds=64
+PASS fuzz width=DRNumber64 seed=7919 pairs=2048 assertions=61177 baseline=False
+PASS fuzz width=DRNumber128 seed=7919 pairs=2048 assertions=61195 baseline=False
+PASS accumulator merge/reset seed=7919 rounds=64
+PASS fuzz width=DRNumber64 seed=62501 pairs=2048 assertions=61195 baseline=False
+PASS fuzz width=DRNumber128 seed=62501 pairs=2048 assertions=61195 baseline=False
+PASS accumulator merge/reset seed=62501 rounds=64
+PASS fuzz width=DRNumber64 seed=2147483629 pairs=2048 assertions=61195 baseline=False
+PASS fuzz width=DRNumber128 seed=2147483629 pairs=2048 assertions=61195 baseline=False
+PASS accumulator merge/reset seed=2147483629 rounds=64
+PASS stress scenario=text ms=13.421 allocated=266472 peakRss=36204544
+PASS stress scenario=growth ms=13.918 allocated=499584 peakRss=35463168
+PASS stress scenario=quotient ms=4.851 allocated=17576 peakRss=33705984
+PASS fuzz width=DRNumber64 seed=20261212 pairs=2048 assertions=61184 baseline=True
+PASS fuzz width=DRNumber128 seed=20261212 pairs=2048 assertions=61195 baseline=True
+PASS accumulator merge/reset seed=20261212 rounds=64
+PASS fuzz width=DRNumber64 seed=7919 pairs=2048 assertions=61177 baseline=True
+PASS fuzz width=DRNumber128 seed=7919 pairs=2048 assertions=61195 baseline=True
+PASS accumulator merge/reset seed=7919 rounds=64
+PASS fuzz width=DRNumber64 seed=62501 pairs=2048 assertions=61195 baseline=True
+PASS fuzz width=DRNumber128 seed=62501 pairs=2048 assertions=61195 baseline=True
+PASS accumulator merge/reset seed=62501 rounds=64
+PASS fuzz width=DRNumber64 seed=2147483629 pairs=2048 assertions=61195 baseline=True
+PASS fuzz width=DRNumber128 seed=2147483629 pairs=2048 assertions=61195 baseline=True
+PASS accumulator merge/reset seed=2147483629 rounds=64
+PASS stress scenario=text ms=14.069 allocated=2021280 peakRss=37888000
+PASS stress scenario=growth ms=13.915 allocated=501024 peakRss=35393536
+PASS stress scenario=quotient ms=4.248 allocated=23808 peakRss=33779712
+PASS reflection-free JSON, arithmetic, binary wire, Generic Math, UTF-8 and exact batches
