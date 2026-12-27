@@ -111,7 +111,8 @@ def launch(block, mask, jit, pair, v, selected):
          "--iterationTime", "160" if warm else "12", "--iterationCount", "12" if warm else "5",
          "--warmupCount", "6" if warm else "4", "--launchCount", "1", "--unrollFactor", "1",
          "--noOverheadEvaluation", "--outliers", "DontRemove", "--exporters", "json",
-         "--artifacts", folder], roots[v], folder / "run.log", REVIEW_WARM=str(int(warm)), **settings[jit])
+         "--artifacts", folder], roots[v], folder / "run.log", REVIEW_WARM=str(int(warm)),
+        REVIEW_CONFIRM=str(int(block == "confirmation")), **settings[jit])
     receipts = validate(folder, v, mask, warm, selected)
     report = json.loads(next((folder / "results").glob("*.json")).read_text())
     actual = {}
@@ -130,6 +131,8 @@ def launch(block, mask, jit, pair, v, selected):
             if stage == "Actual":
                 values.append(ns / ops)
         assert len(values) == (12 if warm else 5)
+        if warm and max(values) > 2 * min(values):
+            transitions.add((block, mask, jit, key))
         med = st.median(values)
         mem = item["Memory"]
         assert mem["BytesAllocatedPerOperation"] == 0
@@ -145,7 +148,7 @@ def launch(block, mask, jit, pair, v, selected):
 def series(block, mask, jit, n):
     results = {}
     for pair in range(1, n+1):
-        selected = cases if block == "warm" and jit == "A1" and pair <= 3 else cases[:1]
+        selected = cases if block in ("warm", "confirmation") and jit == "A1" and pair <= 3 else cases[:1]
         order = ["b3", "b4"] if pair % 2 else ["b4", "b3"]
         for v in order:
             medians = launch(block, mask, jit, pair, v, selected)
@@ -173,6 +176,8 @@ def series(block, mask, jit, n):
                 main = " ".join(k) == cases[0]
                 cutoff = 1.05 if main else 1.10
                 status = "PASS" if high <= cutoff else "REGRESSION" if low > cutoff else "INCONCLUSIVE"
+                if (block, mask, jit, k) in transitions:
+                    status = "INCONCLUSIVE"
                 if main:
                     decision = status
         summaries.append([block, mask, jit, *k, count, st.median(a), st.median(b), sd3, sd4,
@@ -191,6 +196,7 @@ run(["lscpu", "-e=CPU,CORE,SOCKET,ONLINE"], Path.cwd(), dest / "topology.txt")
 assert prepare("b3") == prepare("b4")
 assert (dest/"b3/accuracy.csv").read_bytes() == (dest/"b4/accuracy.csv").read_bytes()
 identity = "block mask jit pair version method shape op"
+transitions = set()
 samples, processes, pairs, summaries, startup = [], [], [], [], []
 for mask in masks:
     series("short", mask, "A1", 3)

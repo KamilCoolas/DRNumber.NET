@@ -10,9 +10,11 @@ public partial class Operators
         method = target;
         Setup();
         if (Environment.GetEnvironmentVariable("REVIEW_WARM") != "1") return;
+        bool confirm = Environment.GetEnvironmentVariable("REVIEW_CONFIRM") == "1";
         var clock = System.Diagnostics.Stopwatch.StartNew();
-        do { GC.KeepAlive(invoke()); } while (clock.ElapsedMilliseconds < 1200);
+        do { GC.KeepAlive(invoke()); } while (clock.ElapsedMilliseconds < (confirm ? 6000 : 1200));
         warmMs = clock.ElapsedMilliseconds;
+        if (confirm) Thread.Sleep(250);
     }
 
     [GlobalCleanup]
@@ -34,7 +36,7 @@ public partial class Operators
         var o = new Operators { Shape = "Dyadic", Operation = "Divide", method = "DR128Binary" };
         o.Setup();
         var clock = System.Diagnostics.Stopwatch.StartNew();
-        for (int i = 0; i < 80; i++)
+        for (int i = 0; i < 351; i++)
         {
             long start = clock.ElapsedTicks;
             int n = 0;

@@ -21,3 +21,7 @@ python3 benchmarks/CompetitiveSuite/beta4-review/run.py "$(mktemp -d)/series" 4
 ```
 
 Local logs and dotnet --info can contain machine paths. Share only the reviewed tables.
+
+## Stabilization check fixed before confirmation
+
+The first single-CPU pair changed speed within Actual iterations in both versions after 1.2 s of setup, calibration and six warmups. This violates the steady-state assumption irrespective of the sign of the ratio. Complete and report the entire original block. Treat a greater than twofold range within a warmed primary process as insufficient evidence. Use the single planned ten-pair confirmation block with 6 s of setup work and a 250 ms scheduling gap before calibration. Include the same controls in the first three confirmation pairs. Keep the two-CPU initial block unchanged. Any unresolved transition in confirmation leaves the result inconclusive. Collect startup traces for seven seconds to cover the transition.
