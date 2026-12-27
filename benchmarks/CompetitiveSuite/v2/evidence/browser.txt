@@ -1,0 +1,8 @@
+chromium 145.0.7632.6 390 PL pilot passed
+chromium 145.0.7632.6 390 EN all five views passed
+chromium 145.0.7632.6 1400 PL pilot passed
+chromium 145.0.7632.6 1400 EN all five views passed
+firefox 146.0.1 390 PL pilot passed
+firefox 146.0.1 390 EN all five views passed
+firefox 146.0.1 1400 PL pilot passed
+firefox 146.0.1 1400 EN all five views passed

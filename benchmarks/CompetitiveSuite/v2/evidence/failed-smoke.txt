@@ -1,0 +1,153 @@
+Evidence: $PUBLIC_REPO/.artifacts/competitive-pilot/20261226T213057Z-64
+Warning: changed baseline. Keep these results separate.
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  DRNumber -> $PUBLIC_REPO/src/DRNumber/bin/Release/net10.0/DRNumber.dll
+  CompetitiveSuite -> $PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.67
+// Validating benchmarks:
+// ***** BenchmarkRunner: Start   *****
+// ***** Found 40 benchmark(s) in total *****
+// ***** Building 1 exe(s) in Parallel: Start   *****
+// start dotnet  restore --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true /p:ArtifactsPath="$PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite-Dry-1/" /p:OutDir="$PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite-Dry-1/bin/Release/net10.0/" /p:OutputPath="$PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite-Dry-1/bin/Release/net10.0/" /p:PublishDir="$PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite-Dry-1/publish/" in $PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite-Dry-1
+// command took 0.74 sec and exited with 0
+// start dotnet  build -c Release --no-restore --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true /p:ArtifactsPath="$PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite-Dry-1/" /p:OutDir="$PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite-Dry-1/bin/Release/net10.0/" /p:OutputPath="$PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite-Dry-1/bin/Release/net10.0/" /p:PublishDir="$PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite-Dry-1/publish/" --output "$PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite-Dry-1/bin/Release/net10.0/" in $PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite-Dry-1
+// command took 0.47 sec and exited with 1
+// ***** Done, took 00:00:01 (1.29 sec)   *****
+// Found 40 benchmarks:
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Add]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Create]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Divide]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Multiply]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Subtract]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Add]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Create]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Divide]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Multiply]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Subtract]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Add]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Create]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Divide]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Multiply]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Subtract]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Add]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Create]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Divide]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Multiply]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Subtract]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Add]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Create]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Divide]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Multiply]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Subtract]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Add]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Create]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Divide]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Multiply]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Subtract]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Add]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Create]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Divide]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Multiply]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Subtract]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Add]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Create]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Divide]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Multiply]
+//   Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Subtract]
+
+// Build Error: Standard output:
+
+ Standard error:
+ Build FAILED.
+    0 Warning(s)
+    0 Error(s)
+Time Elapsed 00:00:00.33
+
+// BenchmarkDotNet has failed to build the auto-generated boilerplate code.
+// It can be found in $PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite-Dry-1
+// Please follow the troubleshooting guide: https://benchmarkdotnet.org/articles/guides/troubleshooting.html
+
+// ** Remained 0 (0.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// ***** BenchmarkRunner: Finish  *****
+
+// * Export *
+  $PUBLIC_REPO/.artifacts/competitive-pilot/20261226T213057Z-64/bdn/results/Operators-report.csv
+  $PUBLIC_REPO/.artifacts/competitive-pilot/20261226T213057Z-64/bdn/results/Operators-report-github.md
+  $PUBLIC_REPO/.artifacts/competitive-pilot/20261226T213057Z-64/bdn/results/Operators-report.html
+
+// * Detailed results *
+Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Add]
+Runtime = ; GC =
+There are not any results runs
+
+// * Summary *
+
+BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
+AMD Ryzen 7 9800X3D 5.19GHz, 1 CPU, 16 logical and 8 physical cores
+.NET SDK 10.0.405
+  [Host] : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+
+Job=Dry  IterationCount=1  LaunchCount=1
+RunStrategy=ColdStart  UnrollFactor=1  WarmupCount=1
+
+| Method   | Shape   | Operation | Mean | Error |
+|--------- |-------- |---------- |-----:|------:|
+| DR64Best | Decimal | Add       |   NA |    NA |
+
+Benchmarks with issues:
+  Operators.DR64Best: Dry(IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Add]
+// * Config Issues *
+
+// * Warnings *
+Configuration
+  Summary -> The exporter CsvExporter is already present in configuration. There may be unexpected results.
+
+// * Legends *
+  Shape     : Value of the 'Shape' parameter
+  Operation : Value of the 'Operation' parameter
+  Mean      : Arithmetic mean of all measurements
+  Error     : Half of 99.9% confidence interval
+  1 ns      : 1 Nanosecond (0.000000001 sec)
+
+// * Diagnostic Output - MemoryDiagnoser *
+
+
+// ***** BenchmarkRunner: End *****
+Run time: 00:00:00 (0.02 sec), executed benchmarks: 0
+
+Global total time: 00:00:01 (1.44 sec), executed benchmarks: 0
+// * Artifacts cleanup *
+Artifacts cleanup is finished
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+RuntimeError: Incomplete timing report; inspect log.txt
+Command exited with non-zero status 1
+	Command being timed: "bash benchmarks/CompetitiveSuite/run.sh smoke"
+	User time (seconds): 3.31
+	System time (seconds): 0.26
+	Percent of CPU this job got: 106%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.35
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 182196
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 22
+	Minor (reclaiming a frame) page faults: 124390
+	Voluntary context switches: 9677
+	Involuntary context switches: 2134
+	Swaps: 0
+	File system inputs: 2320
+	File system outputs: 6488
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

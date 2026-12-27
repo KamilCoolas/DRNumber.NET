@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" Version="[0.15.8]" />
+    <PackageReference Include="Rationals" Version="[2.3.0]" />
+    <PackageReference Include="PeterO.Numbers" Version="[1.8.2]" />
+    <Compile Include="../../tests/DRNumber.Tests/Oracle.cs" Link="Oracle.cs" />
+    <Compile Include="../DRNumber.Benchmarks/CompetitivePanel.cs;../DRNumber.Benchmarks/ApplicationPanel.cs" />
+    <ProjectReference Include="../../src/DRNumber/DRNumber.csproj" />
+  </ItemGroup>
+</Project>

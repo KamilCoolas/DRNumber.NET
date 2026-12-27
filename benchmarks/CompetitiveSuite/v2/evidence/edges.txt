@@ -1,0 +1,5 @@
+11585 268424450 268447621/134223810
+379625062 288230375397007688 288230376156257813/144115188078128906
+directed pairs 59 passed
+unreduced inputs, denominator sign, canonical zero and division by zero passed
+five injected errors detected

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRNumber.NET · Accuracy and performance</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e3e;background:#f3f5f4;font:16px/1.5 system-ui,sans-serif}
+header{background:#102d3c;color:white}header>div,main{max-width:1320px;margin:auto;padding:28px 4%}
+header>div{padding-bottom:0}header p{color:#c6d9e3;margin:0 0 24px}b{color:#087262}header b{font:600 14px monospace;letter-spacing:1px;color:#8ce5c5}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.04em;margin:19px 0 10px}
+nav,.filters{display:flex;flex-wrap:wrap;gap:8px}nav{gap:4px}button,select{cursor:pointer;font:inherit;border:0;border-radius:6px;padding:11px 12px}
+button{color:#dcedef;font-size:14px;font-weight:600;background:#254555;border-radius:6px 6px 0 0}button[aria-pressed=true]{background:#8ce5c5;color:#103043}button:hover{box-shadow:inset 0 -3px #8ce5c5}
+label{display:grid;font-size:14px;font-weight:600;gap:4px;max-width:100%}select{font-weight:400;background:white;color:#163245;min-width:0;width:100%;border:1px solid #c7d4da}
+h2{font-size:23px;margin:26px 0 4px;letter-spacing:-.02em}p{margin:6px 0 16px}.sheet{background:white;border:1px solid #d5dfe2;overflow:auto;border-radius:8px}
+table{width:100%;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;border-spacing:0}
+td,th{padding:12px;border-bottom:1px solid #e1e9e9}
+thead th{color:#425767;font-size:13px;background:#e6edef}tr>*:first-child{text-align:left;position:sticky;left:0;background:#f8fafb}
+tr.dr>*{color:#075749;background:#e5f7f0}tr.dr>*:first-child{background:#daf1e9}tbody tr:hover>*{background:#fff1cc;color:#102d3c}
+.meter{height:6px;min-width:140px;background:#dce7ea}.meter i{height:100%;display:block;background:#597b98}.dr i{background:#107b69}
+.note,details,footer{font-size:14px;color:#415a69;margin:16px 0}details{border-top:1px solid #c9d8df;padding-top:14px}summary{cursor:pointer;font-weight:600}
+footer{padding-bottom:20px}a{color:#076b62}button:focus-visible,select:focus-visible{outline:3px solid #e69527}
+@media(max-width:680px){header>div,main{padding:20px 4%}header>div{padding-bottom:14px}button{border-radius:5px;font-size:13px;padding:8px}label{width:100%}td,th{padding:10px;font-size:13px}h2{font-size:21px}}
+</style></head>
+<body><header><div><b>DRNumber.NET &nbsp; / &nbsp; PHASE 01</b><h1>Accuracy and performance</h1>
+<p>Explore one million synthetic pairs and local .NET 10 measurements by workload.</p>
+<nav aria-label="Evidence"></nav></div></header>
+<main><div class="filters"></div><section aria-live="polite"></section>
+<details open><summary>What is guaranteed for small ratios?</summary>
+<p>For a single addition, subtraction, multiplication or division by a nonzero value, both sources and the answer fit exactly when each absolute numerator and each positive denominator is at most <b>11,585 for DR64</b> or <b>379,625,062 for DR128</b>. The largest possible numerator is bounded by 2M². A chain can leave this domain after its first operation.</p></details>
+<details><summary>How to read the measurements</summary>
+<p>The census samples 12 designed distributions with replacement. Input means the left draw. Each operation uses an independently drawn right operand. The verification split has its own seeds and contains 20% of the pairs. It has already been inspected. This mix does not estimate usage in applications.</p>
+<p>The accuracy reference is the exact operation on the original fractions. The normalized error is |observed − reference| / max(1, |reference|). Near zero a tiny normalized error can accompany complete loss of relative accuracy. All attempts count in percentages, including overflow and rounded divisors of zero.</p>
+<p>Local timing uses a Ryzen 7 9800X3D, Linux x64 and .NET 10.0.16. The median, mean and sample SD describe interval averages. The approximate 95% Student interval for the mean uses three independent process means and two degrees of freedom. Throughput is the reciprocal of the median. Bytes are managed allocation traffic only. A dash indicates missing or inapplicable data.</p>
+</details><footer>Source revision <a href="https://github.com/KamilCoolas/DRNumber.NET/tree/ebd8dbf8718da282450f14adfe74437face9ac80">ebd8dbf</a> · 0.9.0-beta.3 · Offline evidence · No combined score</footer>
+</main><script>
+const packed=/*DATA*/;
+const data={};
+for(const [key,[keys,...rows]] of Object.entries(packed)) data[key]=rows.map(r=>Object.fromEntries(keys.map((k,i)=>[k,r[i]])));
+const tabs=['Mathematical format coverage','Simulated rounding','Measured .NET accuracy','Measured .NET performance','Historical benchmark evidence'];
+const s={tab:0,family:'small_ratio',op:'add',metric:'12',suite:'scalar',shape:'Small',operation:'Add',scenario:'changing-sum',panel:'application',phase:'Full'};
+const $=q=>document.querySelector(q), unique=(a,k)=>[...new Set(a.map(r=>r[k]))];
+const fmt=(x,n=3)=>x==null||x===''?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:n});
+const pct=(x,n)=>fmt(100*x/n,4)+'%';
+const meter=(x,n)=>'<div aria-hidden="true" class="meter"><i style="width:'+100*x/n+'%"></i></div>';
+const yes=x=>({True:'Yes',False:'No'})[x]||'—';
+function choose(label,k,list,pretty={}){
+ if(!list.includes(s[k]))s[k]=list[0];
+ const l=document.createElement('label'), el=document.createElement('select');
+ l.append(label,el);el.id=k;
+ for(const x of list)el.add(new Option(pretty[x]||x.replaceAll('_',' '),x,false,s[k]===x));
+ el.onchange=()=>{s[k]=el.value;render();$('#'+k).focus({preventScroll:true})};
+ $('.filters').append(l);
+}
+tabs.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{s.tab=i;render()};$('nav').append(b)});
+function show(title,lead,cols,rows,note){
+ $('section').innerHTML='<h2>'+title+'</h2><p>'+lead+'</p><div tabindex="0" role="region" aria-label="Results" class="sheet"><table><thead><tr>'+
+ cols.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(([first,...rest])=>'<tr class="'+(first.startsWith('DR')?'dr':'')+'"><th scope="row">'+first+'</th>'+rest.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+
+ '</tbody></table></div><p class="note">'+note+'</p>';
+}
+function render(){
+ [...$('nav').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===s.tab)));
+ $('.filters').replaceChildren();
+ if(s.tab<3){
+  const pool=[data.coverage,data.model,data.accuracy][s.tab];
+  choose('Source family','family',unique(pool,'family'));
+  choose('Target','op',unique(pool,'op'),{input:'Left input',right:'Right input',add:'Addition',subtract:'Subtraction',multiply:'Multiplication',divide:'Division'});
+  const rows=pool.filter(x=>x.family===s.family&&x.op===s.op), n=rows[0].n;
+  const input=['input','right'].includes(s.op);
+  if(!s.tab)show(input?'Exact source storage':'Exact operands and result',fmt(n)+' pairs · Both splits · Mathematical capacity before any rounding.',
+   input?['Format','Exact','Share','Coverage']:['Format','Result fits','Both inputs fit','All three fit','Share','Coverage'],
+   rows.map(r=>[r.format,...(input?[]:[fmt(r.target_fits),fmt(r.operands_fit)]),fmt(r.all_fit),pct(r.all_fit,n),meter(r.all_fit,n)]),
+   'A representable target can still be missed if either input was rounded. Arbitrary-precision fractions supply the reference.');
+  if(s.tab===1){
+   choose('Error threshold','metric',['3','6','9','12','15','18','24','28','32'],Object.fromEntries([3,6,9,12,15,18,24,28,32].map(x=>[x,'10^−'+x])));
+   show('One rounding model per format',fmt(n)+' verification pairs · Inputs are rounded before arithmetic.',
+    ['Model','Exact','Input overflow','Result overflow','Zero divisor','Lost to zero','Within threshold','Share'],
+    rows.map(r=>[r.model,...['exact','input_overflow','result_overflow','rounded_divisor_zero','nonzero_to_zero','tol_1e-'+s.metric].map(k=>fmt(r[k])),pct(r['tol_1e-'+s.metric],n)]),
+    'Overflow denotes an unsupported finite output. Lost to zero overlaps finite inexact results. BestFraction is measured separately.');
+  }
+  if(s.tab===2)show('Observed accuracy',fmt(n)+' pairs · Actual .NET outputs against exact source fractions.',
+   ['Width and policy','Exact','Exact share',input?'Input fits':'All three fit','Within 10⁻¹²','Input overflow','Output overflow','Zero divisor','Lost to zero','Closer','Further'],
+   rows.map(r=>['DR'+r.width+' '+r.policy,fmt(r.exact),pct(r.exact,n),...[r.all_fit,r.tol12,r.I,r.O,r.Z,r.underflow].map(v=>fmt(v)),...(r.policy==='Binary'?['—','—']:[fmt(r.better),fmt(r.worse)])]),
+   'Closer and further compare absolute errors of BestFraction with Binary on paired finite outcomes. All Binary outputs were checked against the pilot. The independent BestFraction oracle checked 45,930 finite results from 4,000 systematically selected pairs.');
+ }else if(s.tab===3){
+  const names={scalar:'Scalar throughput',extended:'API, chains and vectors',phases:'Application phases',control:'Isolated JIT controls'};
+  choose('Experiment','suite',Object.keys(names),names);
+  const scalar=s.suite==='scalar', ext=s.suite==='extended';
+  let rows=data[s.suite];
+  if(scalar){
+   choose('Shape','shape',unique(rows,'shape'));choose('Operation','operation',unique(rows,'op'));
+   rows=rows.filter(r=>r.shape===s.shape&&r.op===s.operation);
+  }else{
+   choose('Scenario','scenario',unique(rows,'scenario'));rows=rows.filter(r=>r.scenario===s.scenario);
+  }
+  const task=!scalar&&!ext, unit=task?'task':'op';
+  const info={scalar:'BenchmarkDotNet · 256 independent array stores per invocation. Raw rational results have no extra normalization. Double and decimal can round inputs.',
+   phases:'Each row is a separately timed task. Diagnostic phases overlap. Forced fallback bypasses dispatch. DR128 encoding in the covariance probe uses the DR64 stored inputs.',
+   control:'One process per case and launch · CPU 6 · 256 MiB managed heap setting. The tier 1 label means tiered compilation was enabled. The tier 0 label means it was disabled.',
+   extended:s.scenario.startsWith('chain')?'Dependent chain · 256 exact intermediate results with stores. The interval includes loop cost.':s.scenario.startsWith('grid')?'Independent dyadic pairs · Prepared vectors. Native methods batch 256 operations. BigInteger and PeterO use typed delegates.':'API batches include dispatch and result stores. Identity provides a loop control. Inputs and outputs were checked outside timing.'};
+  show(names[s.suite],'Three launches · '+fmt(rows[0].n)+' intervals per cell · Times in ns/'+unit+'.',
+   ['Method','Median','Mean','SD','95% CI for mean','B/'+unit,unit+'/s',...(scalar?['Exact / 256','Within 10⁻¹²']:[])],
+   rows.map(r=>[r.method,...[r.median_ns,r.mean_ns,r.sd_ns].map(x=>fmt(x)),fmt(r.low95)+' – '+fmt(r.high95),fmt(scalar?r.thread_b:r.managed_b),fmt(r.rate_s,1),...(scalar?[fmt(r.exact),fmt(r.tol12)]:[])]),info[s.suite]+' Managed bytes exclude native allocations. Different output guarantees apply.');
+ }else{
+  let rows=data.history;
+  for(const [key,label] of [['panel','Panel'],['scenario','Scenario'],['phase','Phase']]){
+   choose(label,key,unique(rows,key));rows=rows.filter(x=>x[key]===s[key]);
+  }
+  show('Historical beta.3 observations','20 interval averages per method · Original release evidence.',
+    ['Method','Median µs','MAD µs','P95 µs','B/task','Exact','Within 10⁻¹²'],
+    rows.map(r=>[r.method,...[r.median_ns,r.mad_ns,r.p95_interval_ns].map(x=>fmt(x/1000,5)),fmt(r.median_alloc_B),yes(r.exact),yes(r.within_tol)]),
+    'P95 describes interval averages only. Application GMP exports the full result. Competitive GMP returns low words. Missing eligibility flags are shown as dashes.');
+ }
+}
+render();
+</script></body></html>

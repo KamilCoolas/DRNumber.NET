@@ -1,0 +1,11 @@
+Evidence: $PUBLIC_REPO/.artifacts/competitive-pilot/20261226T214945Z-195
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  DRNumber -> $PUBLIC_REPO/src/DRNumber/bin/Release/net10.0/DRNumber.dll
+  CompetitiveSuite -> $PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.67

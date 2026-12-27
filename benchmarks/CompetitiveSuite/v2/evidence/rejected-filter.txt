@@ -1,0 +1,22 @@
+Evidence: $PUBLIC_REPO/.artifacts/competitive-pilot/20261226T213150Z-13
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  DRNumber -> $PUBLIC_REPO/src/DRNumber/bin/Release/net10.0/DRNumber.dll
+  CompetitiveSuite -> $PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.66
+$PUBLIC_REPO/.artifacts/phase1/scalar/1-Small
+$PUBLIC_REPO/.artifacts/phase1/scalar/1-Large
+$PUBLIC_REPO/.artifacts/phase1/scalar/1-Integer
+$PUBLIC_REPO/.artifacts/phase1/scalar/1-Dyadic
+$PUBLIC_REPO/.artifacts/phase1/scalar/1-Shared
+$PUBLIC_REPO/.artifacts/phase1/scalar/1-Repeated
+$PUBLIC_REPO/.artifacts/phase1/scalar/1-Decimal
+Traceback (most recent call last):
+  File "$PUBLIC_REPO/benchmarks/CompetitiveSuite/v2/scalar.py", line 26, in <module>
+    raise RuntimeError(f'Incomplete {dest}')
+RuntimeError: Incomplete $PUBLIC_REPO/.artifacts/phase1/scalar/1-Decimal
