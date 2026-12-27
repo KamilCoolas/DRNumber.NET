@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ProductRoot Condition="'$(ProductRoot)'==''">../../..</ProductRoot>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.csx" />
+    <ProjectReference Include="$(ProductRoot)/src/DRNumber/DRNumber.csproj" />
+    <PackageReference Include="Rationals" Version="[2.3.0]" />
+    <PackageReference Include="PeterO.Numbers" Version="[1.8.2]" />
+  </ItemGroup>
+</Project>

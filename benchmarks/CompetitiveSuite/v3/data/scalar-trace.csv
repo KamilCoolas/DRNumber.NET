@@ -1,0 +1,321 @@
+version,shape,op,type,operands,dyadic,maxNum,maxDen,maxTopGap,fallback,certified,paths
+b3,Integer,Create,DR64Best,256,256,14,1,,0,0,
+b3,Integer,Create,DR64Binary,256,256,14,1,,0,0,
+b3,Integer,Create,DR128Best,256,256,14,1,,0,0,
+b3,Integer,Create,DR128Binary,256,256,14,1,,0,0,
+b3,Integer,Add,DR64Best,512,512,14,1,11,0,0,
+b3,Integer,Add,DR64Binary,512,512,14,1,11,0,0,
+b3,Integer,Add,DR128Best,512,512,14,1,11,0,0,
+b3,Integer,Add,DR128Binary,512,512,14,1,11,0,0,
+b3,Integer,Subtract,DR64Best,512,512,14,1,11,0,0,
+b3,Integer,Subtract,DR64Binary,512,512,14,1,11,0,0,
+b3,Integer,Subtract,DR128Best,512,512,14,1,11,0,0,
+b3,Integer,Subtract,DR128Binary,512,512,14,1,11,0,0,
+b3,Integer,Multiply,DR64Best,512,512,14,1,11,0,0,
+b3,Integer,Multiply,DR64Binary,512,512,14,1,11,0,0,
+b3,Integer,Multiply,DR128Best,512,512,14,1,11,0,0,
+b3,Integer,Multiply,DR128Binary,512,512,14,1,11,0,0,
+b3,Integer,Divide,DR64Best,512,512,14,1,11,0,0,division-exact=256
+b3,Integer,Divide,DR64Binary,512,512,14,1,11,0,0,division-exact=256
+b3,Integer,Divide,DR128Best,512,512,14,1,11,0,0,division-exact=256
+b3,Integer,Divide,DR128Binary,512,512,14,1,11,0,0,division-exact=256
+b3,Dyadic,Create,DR64Best,256,256,14,21,,0,0,
+b3,Dyadic,Create,DR64Binary,256,256,14,21,,0,0,
+b3,Dyadic,Create,DR128Best,256,256,14,21,,0,0,
+b3,Dyadic,Create,DR128Binary,256,256,14,21,,0,0,
+b3,Dyadic,Add,DR64Best,512,512,14,21,22,0,0,
+b3,Dyadic,Add,DR64Binary,512,512,14,21,22,0,0,
+b3,Dyadic,Add,DR128Best,512,512,14,21,22,0,0,
+b3,Dyadic,Add,DR128Binary,512,512,14,21,22,0,0,
+b3,Dyadic,Subtract,DR64Best,512,512,14,21,22,0,0,
+b3,Dyadic,Subtract,DR64Binary,512,512,14,21,22,0,0,
+b3,Dyadic,Subtract,DR128Best,512,512,14,21,22,0,0,
+b3,Dyadic,Subtract,DR128Binary,512,512,14,21,22,0,0,
+b3,Dyadic,Multiply,DR64Best,512,512,14,21,22,0,0,
+b3,Dyadic,Multiply,DR64Binary,512,512,14,21,22,0,0,
+b3,Dyadic,Multiply,DR128Best,512,512,14,21,22,0,0,
+b3,Dyadic,Multiply,DR128Binary,512,512,14,21,22,0,0,
+b3,Dyadic,Divide,DR64Best,512,512,14,21,22,0,0,division-exact=256
+b3,Dyadic,Divide,DR64Binary,512,512,14,21,22,0,0,division-exact=256
+b3,Dyadic,Divide,DR128Best,512,512,14,21,22,0,0,division-exact=256
+b3,Dyadic,Divide,DR128Binary,512,512,14,21,22,0,0,division-exact=256
+b3,Shared,Create,DR64Best,256,1,14,10,,0,0,
+b3,Shared,Create,DR64Binary,256,1,14,10,,0,0,
+b3,Shared,Create,DR128Best,256,1,14,10,,0,0,
+b3,Shared,Create,DR128Binary,256,1,14,10,,0,0,
+b3,Shared,Add,DR64Best,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b3,Shared,Add,DR64Binary,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b3,Shared,Add,DR128Best,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b3,Shared,Add,DR128Binary,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b3,Shared,Subtract,DR64Best,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b3,Shared,Subtract,DR64Binary,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b3,Shared,Subtract,DR128Best,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b3,Shared,Subtract,DR128Binary,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b3,Shared,Multiply,DR64Best,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b3,Shared,Multiply,DR64Binary,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b3,Shared,Multiply,DR128Best,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b3,Shared,Multiply,DR128Binary,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b3,Shared,Divide,DR64Best,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b3,Shared,Divide,DR64Binary,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b3,Shared,Divide,DR128Best,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b3,Shared,Divide,DR128Binary,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b3,Small,Create,DR64Best,256,0,14,14,,0,0,
+b3,Small,Create,DR64Binary,256,0,14,14,,0,0,
+b3,Small,Create,DR128Best,256,0,14,14,,0,0,
+b3,Small,Create,DR128Binary,256,0,14,14,,0,0,
+b3,Small,Add,DR64Best,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b3,Small,Add,DR64Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b3,Small,Add,DR128Best,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b3,Small,Add,DR128Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b3,Small,Subtract,DR64Best,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b3,Small,Subtract,DR64Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b3,Small,Subtract,DR128Best,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b3,Small,Subtract,DR128Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b3,Small,Multiply,DR64Best,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b3,Small,Multiply,DR64Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b3,Small,Multiply,DR128Best,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b3,Small,Multiply,DR128Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b3,Small,Divide,DR64Best,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b3,Small,Divide,DR64Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b3,Small,Divide,DR128Best,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b3,Small,Divide,DR128Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b3,Repeated,Create,DR64Best,256,14,14,10,,0,0,
+b3,Repeated,Create,DR64Binary,256,14,14,10,,0,0,
+b3,Repeated,Create,DR128Best,256,14,14,10,,0,0,
+b3,Repeated,Create,DR128Binary,256,14,14,10,,0,0,
+b3,Repeated,Add,DR64Best,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b3,Repeated,Add,DR64Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b3,Repeated,Add,DR128Best,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b3,Repeated,Add,DR128Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b3,Repeated,Subtract,DR64Best,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b3,Repeated,Subtract,DR64Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b3,Repeated,Subtract,DR128Best,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b3,Repeated,Subtract,DR128Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b3,Repeated,Multiply,DR64Best,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b3,Repeated,Multiply,DR64Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b3,Repeated,Multiply,DR128Best,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b3,Repeated,Multiply,DR128Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b3,Repeated,Divide,DR64Best,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b3,Repeated,Divide,DR64Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b3,Repeated,Divide,DR128Best,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b3,Repeated,Divide,DR128Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b3,Large,Create,DR64Best,256,0,27,27,,0,0,
+b3,Large,Create,DR64Binary,256,0,27,27,,0,0,
+b3,Large,Create,DR128Best,256,0,27,27,,0,0,
+b3,Large,Create,DR128Binary,256,0,27,27,,0,0,
+b3,Large,Add,DR64Best,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-small-window=256
+b3,Large,Add,DR64Binary,512,0,27,27,8,0,0,arithmetic-small-ratio=256
+b3,Large,Add,DR128Best,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b3,Large,Add,DR128Binary,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b3,Large,Subtract,DR64Best,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-small-window=256
+b3,Large,Subtract,DR64Binary,512,0,27,27,8,0,0,arithmetic-small-ratio=256
+b3,Large,Subtract,DR128Best,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b3,Large,Subtract,DR128Binary,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b3,Large,Multiply,DR64Best,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-small-window=256 rational-product-inexact=256
+b3,Large,Multiply,DR64Binary,512,0,27,27,8,0,0,arithmetic-small-ratio=256 rational-product-inexact=256
+b3,Large,Multiply,DR128Best,512,0,27,27,8,0,0,rational-product-exact=256
+b3,Large,Multiply,DR128Binary,512,0,27,27,8,0,0,rational-product-exact=256
+b3,Large,Divide,DR64Best,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-small-window=256 rational-product-inexact=256
+b3,Large,Divide,DR64Binary,512,0,27,27,8,0,0,arithmetic-small-ratio=256 rational-product-inexact=256
+b3,Large,Divide,DR128Best,512,0,27,27,8,0,0,rational-product-exact=256
+b3,Large,Divide,DR128Binary,512,0,27,27,8,0,0,rational-product-exact=256
+b3,Decimal,Create,DR64Best,256,2,14,14,,0,0,
+b3,Decimal,Create,DR64Binary,256,2,14,14,,0,0,
+b3,Decimal,Create,DR128Best,256,2,14,14,,0,0,
+b3,Decimal,Create,DR128Binary,256,2,14,14,,0,0,
+b3,Decimal,Add,DR64Best,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b3,Decimal,Add,DR64Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b3,Decimal,Add,DR128Best,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b3,Decimal,Add,DR128Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b3,Decimal,Subtract,DR64Best,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b3,Decimal,Subtract,DR64Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b3,Decimal,Subtract,DR128Best,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b3,Decimal,Subtract,DR128Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b3,Decimal,Multiply,DR64Best,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b3,Decimal,Multiply,DR64Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b3,Decimal,Multiply,DR128Best,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b3,Decimal,Multiply,DR128Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b3,Decimal,Divide,DR64Best,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b3,Decimal,Divide,DR64Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b3,Decimal,Divide,DR128Best,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b3,Decimal,Divide,DR128Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b3,Mixed,Create,DR64Best,256,111,14,21,,0,0,
+b3,Mixed,Create,DR64Binary,256,111,14,21,,0,0,
+b3,Mixed,Create,DR128Best,256,111,14,21,,0,0,
+b3,Mixed,Create,DR128Binary,256,111,14,21,,0,0,
+b3,Mixed,Add,DR64Best,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=183 fixed-small-window=22
+b3,Mixed,Add,DR64Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=183
+b3,Mixed,Add,DR128Best,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=205
+b3,Mixed,Add,DR128Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=205
+b3,Mixed,Subtract,DR64Best,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=182 fixed-small-window=23
+b3,Mixed,Subtract,DR64Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=182
+b3,Mixed,Subtract,DR128Best,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=205
+b3,Mixed,Subtract,DR128Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=205
+b3,Mixed,Multiply,DR64Best,512,235,14,21,21,0,0,arithmetic-small-ratio=133 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b3,Mixed,Multiply,DR64Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=133 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b3,Mixed,Multiply,DR128Best,512,235,14,21,21,0,0,arithmetic-small-ratio=133 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b3,Mixed,Multiply,DR128Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=133 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b3,Mixed,Divide,DR64Best,512,235,14,21,21,0,0,arithmetic-small-ratio=133 division-exact=51 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b3,Mixed,Divide,DR64Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=133 division-exact=51 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b3,Mixed,Divide,DR128Best,512,235,14,21,21,0,0,arithmetic-small-ratio=133 division-exact=51 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b3,Mixed,Divide,DR128Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=133 division-exact=51 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b4,Integer,Create,DR64Best,256,256,14,1,,0,0,
+b4,Integer,Create,DR64Binary,256,256,14,1,,0,0,
+b4,Integer,Create,DR128Best,256,256,14,1,,0,0,
+b4,Integer,Create,DR128Binary,256,256,14,1,,0,0,
+b4,Integer,Add,DR64Best,512,512,14,1,11,0,0,
+b4,Integer,Add,DR64Binary,512,512,14,1,11,0,0,
+b4,Integer,Add,DR128Best,512,512,14,1,11,0,0,
+b4,Integer,Add,DR128Binary,512,512,14,1,11,0,0,
+b4,Integer,Subtract,DR64Best,512,512,14,1,11,0,0,
+b4,Integer,Subtract,DR64Binary,512,512,14,1,11,0,0,
+b4,Integer,Subtract,DR128Best,512,512,14,1,11,0,0,
+b4,Integer,Subtract,DR128Binary,512,512,14,1,11,0,0,
+b4,Integer,Multiply,DR64Best,512,512,14,1,11,0,0,
+b4,Integer,Multiply,DR64Binary,512,512,14,1,11,0,0,
+b4,Integer,Multiply,DR128Best,512,512,14,1,11,0,0,
+b4,Integer,Multiply,DR128Binary,512,512,14,1,11,0,0,
+b4,Integer,Divide,DR64Best,512,512,14,1,11,0,0,division-exact=256
+b4,Integer,Divide,DR64Binary,512,512,14,1,11,0,0,division-exact=256
+b4,Integer,Divide,DR128Best,512,512,14,1,11,0,0,division-exact=256
+b4,Integer,Divide,DR128Binary,512,512,14,1,11,0,0,division-exact=256
+b4,Dyadic,Create,DR64Best,256,256,14,21,,0,0,
+b4,Dyadic,Create,DR64Binary,256,256,14,21,,0,0,
+b4,Dyadic,Create,DR128Best,256,256,14,21,,0,0,
+b4,Dyadic,Create,DR128Binary,256,256,14,21,,0,0,
+b4,Dyadic,Add,DR64Best,512,512,14,21,22,0,0,
+b4,Dyadic,Add,DR64Binary,512,512,14,21,22,0,0,
+b4,Dyadic,Add,DR128Best,512,512,14,21,22,0,0,
+b4,Dyadic,Add,DR128Binary,512,512,14,21,22,0,0,
+b4,Dyadic,Subtract,DR64Best,512,512,14,21,22,0,0,
+b4,Dyadic,Subtract,DR64Binary,512,512,14,21,22,0,0,
+b4,Dyadic,Subtract,DR128Best,512,512,14,21,22,0,0,
+b4,Dyadic,Subtract,DR128Binary,512,512,14,21,22,0,0,
+b4,Dyadic,Multiply,DR64Best,512,512,14,21,22,0,0,
+b4,Dyadic,Multiply,DR64Binary,512,512,14,21,22,0,0,
+b4,Dyadic,Multiply,DR128Best,512,512,14,21,22,0,0,
+b4,Dyadic,Multiply,DR128Binary,512,512,14,21,22,0,0,
+b4,Dyadic,Divide,DR64Best,512,512,14,21,22,0,0,division-exact=256
+b4,Dyadic,Divide,DR64Binary,512,512,14,21,22,0,0,division-exact=256
+b4,Dyadic,Divide,DR128Best,512,512,14,21,22,0,0,division-exact=256
+b4,Dyadic,Divide,DR128Binary,512,512,14,21,22,0,0,division-exact=256
+b4,Shared,Create,DR64Best,256,1,14,10,,0,0,
+b4,Shared,Create,DR64Binary,256,1,14,10,,0,0,
+b4,Shared,Create,DR128Best,256,1,14,10,,0,0,
+b4,Shared,Create,DR128Binary,256,1,14,10,,0,0,
+b4,Shared,Add,DR64Best,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b4,Shared,Add,DR64Binary,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b4,Shared,Add,DR128Best,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b4,Shared,Add,DR128Binary,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b4,Shared,Subtract,DR64Best,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b4,Shared,Subtract,DR64Binary,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b4,Shared,Subtract,DR128Best,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b4,Shared,Subtract,DR128Binary,512,1,14,10,11,0,0,arithmetic-small-ratio=20 fixed-exact=20 rational-add-shared-exact=236 rational-add-shared-scale-rejected=19
+b4,Shared,Multiply,DR64Best,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b4,Shared,Multiply,DR64Binary,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b4,Shared,Multiply,DR128Best,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b4,Shared,Multiply,DR128Binary,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b4,Shared,Divide,DR64Best,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b4,Shared,Divide,DR64Binary,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b4,Shared,Divide,DR128Best,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b4,Shared,Divide,DR128Binary,512,1,14,10,11,0,0,mixed-power-attempt=1 mixed-power-exact=1 rational-product-exact=255
+b4,Small,Create,DR64Best,256,0,14,14,,0,0,
+b4,Small,Create,DR64Binary,256,0,14,14,,0,0,
+b4,Small,Create,DR128Best,256,0,14,14,,0,0,
+b4,Small,Create,DR128Binary,256,0,14,14,,0,0,
+b4,Small,Add,DR64Best,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b4,Small,Add,DR64Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b4,Small,Add,DR128Best,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b4,Small,Add,DR128Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b4,Small,Subtract,DR64Best,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b4,Small,Subtract,DR64Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b4,Small,Subtract,DR128Best,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b4,Small,Subtract,DR128Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b4,Small,Multiply,DR64Best,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b4,Small,Multiply,DR64Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b4,Small,Multiply,DR128Best,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b4,Small,Multiply,DR128Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b4,Small,Divide,DR64Best,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b4,Small,Divide,DR64Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b4,Small,Divide,DR128Best,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b4,Small,Divide,DR128Binary,512,2,14,14,10,0,0,arithmetic-small-ratio=2 fixed-exact=2 mixed-power-attempt=2 rational-product-exact=254
+b4,Repeated,Create,DR64Best,256,14,14,10,,0,0,
+b4,Repeated,Create,DR64Binary,256,14,14,10,,0,0,
+b4,Repeated,Create,DR128Best,256,14,14,10,,0,0,
+b4,Repeated,Create,DR128Binary,256,14,14,10,,0,0,
+b4,Repeated,Add,DR64Best,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b4,Repeated,Add,DR64Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b4,Repeated,Add,DR128Best,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b4,Repeated,Add,DR128Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b4,Repeated,Subtract,DR64Best,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b4,Repeated,Subtract,DR64Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b4,Repeated,Subtract,DR128Best,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b4,Repeated,Subtract,DR128Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=195 fixed-exact=195 rational-add-shared-exact=61 rational-add-shared-scale-rejected=1
+b4,Repeated,Multiply,DR64Best,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b4,Repeated,Multiply,DR64Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b4,Repeated,Multiply,DR128Best,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b4,Repeated,Multiply,DR128Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b4,Repeated,Divide,DR64Best,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b4,Repeated,Divide,DR64Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b4,Repeated,Divide,DR128Best,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b4,Repeated,Divide,DR128Binary,512,31,14,10,14,0,0,arithmetic-small-ratio=30 fixed-exact=30 mixed-power-attempt=31 mixed-power-exact=1 rational-product-exact=225
+b4,Large,Create,DR64Best,256,0,27,27,,0,0,
+b4,Large,Create,DR64Binary,256,0,27,27,,0,0,
+b4,Large,Create,DR128Best,256,0,27,27,,0,0,
+b4,Large,Create,DR128Binary,256,0,27,27,,0,0,
+b4,Large,Add,DR64Best,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-small-window=256
+b4,Large,Add,DR64Binary,512,0,27,27,8,0,0,arithmetic-small-ratio=256
+b4,Large,Add,DR128Best,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b4,Large,Add,DR128Binary,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b4,Large,Subtract,DR64Best,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-small-window=256
+b4,Large,Subtract,DR64Binary,512,0,27,27,8,0,0,arithmetic-small-ratio=256
+b4,Large,Subtract,DR128Best,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b4,Large,Subtract,DR128Binary,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-exact=256
+b4,Large,Multiply,DR64Best,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-small-window=256 rational-product-inexact=256
+b4,Large,Multiply,DR64Binary,512,0,27,27,8,0,0,arithmetic-small-ratio=256 rational-product-inexact=256
+b4,Large,Multiply,DR128Best,512,0,27,27,8,0,0,rational-product-exact=256
+b4,Large,Multiply,DR128Binary,512,0,27,27,8,0,0,rational-product-exact=256
+b4,Large,Divide,DR64Best,512,0,27,27,8,0,0,arithmetic-small-ratio=256 fixed-small-window=256 rational-product-inexact=256
+b4,Large,Divide,DR64Binary,512,0,27,27,8,0,0,arithmetic-small-ratio=256 rational-product-inexact=256
+b4,Large,Divide,DR128Best,512,0,27,27,8,0,0,rational-product-exact=256
+b4,Large,Divide,DR128Binary,512,0,27,27,8,0,0,rational-product-exact=256
+b4,Decimal,Create,DR64Best,256,2,14,14,,0,0,
+b4,Decimal,Create,DR64Binary,256,2,14,14,,0,0,
+b4,Decimal,Create,DR128Best,256,2,14,14,,0,0,
+b4,Decimal,Create,DR128Binary,256,2,14,14,,0,0,
+b4,Decimal,Add,DR64Best,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b4,Decimal,Add,DR64Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b4,Decimal,Add,DR128Best,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b4,Decimal,Add,DR128Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b4,Decimal,Subtract,DR64Best,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b4,Decimal,Subtract,DR64Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b4,Decimal,Subtract,DR128Best,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b4,Decimal,Subtract,DR128Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=101 fixed-exact=101 rational-add-shared-exact=155 rational-add-shared-scale-rejected=12
+b4,Decimal,Multiply,DR64Best,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b4,Decimal,Multiply,DR64Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b4,Decimal,Multiply,DR128Best,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b4,Decimal,Multiply,DR128Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b4,Decimal,Divide,DR64Best,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b4,Decimal,Divide,DR64Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b4,Decimal,Divide,DR128Best,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b4,Decimal,Divide,DR128Binary,512,3,14,14,10,0,0,arithmetic-small-ratio=3 fixed-exact=3 mixed-power-attempt=3 rational-product-exact=253
+b4,Mixed,Create,DR64Best,256,111,14,21,,0,0,
+b4,Mixed,Create,DR64Binary,256,111,14,21,,0,0,
+b4,Mixed,Create,DR128Best,256,111,14,21,,0,0,
+b4,Mixed,Create,DR128Binary,256,111,14,21,,0,0,
+b4,Mixed,Add,DR64Best,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=183 fixed-small-window=22
+b4,Mixed,Add,DR64Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=183
+b4,Mixed,Add,DR128Best,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=205
+b4,Mixed,Add,DR128Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=205
+b4,Mixed,Subtract,DR64Best,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=182 fixed-small-window=23
+b4,Mixed,Subtract,DR64Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=182
+b4,Mixed,Subtract,DR128Best,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=205
+b4,Mixed,Subtract,DR128Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=205 fixed-exact=205
+b4,Mixed,Multiply,DR64Best,512,235,14,21,21,0,0,arithmetic-small-ratio=133 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b4,Mixed,Multiply,DR64Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=133 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b4,Mixed,Multiply,DR128Best,512,235,14,21,21,0,0,arithmetic-small-ratio=133 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b4,Mixed,Multiply,DR128Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=133 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b4,Mixed,Divide,DR64Best,512,235,14,21,21,0,0,arithmetic-small-ratio=133 division-exact=51 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b4,Mixed,Divide,DR64Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=133 division-exact=51 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b4,Mixed,Divide,DR128Best,512,235,14,21,21,0,0,arithmetic-small-ratio=133 division-exact=51 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72
+b4,Mixed,Divide,DR128Binary,512,235,14,21,21,0,0,arithmetic-small-ratio=133 division-exact=51 fixed-exact=133 mixed-power-attempt=133 rational-product-exact=72

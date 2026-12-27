@@ -272,6 +272,20 @@ public sealed class ExactAccumulator
         return true;
     }
 
+    // Both arguments are odd after normalization. Subtraction preserves
+    // the GCD and removing powers of two cannot change an odd divisor.
+    static UInt128 ReductionFactor(UInt128 a, UInt128 b)
+    {
+        while (a > ulong.MaxValue && b > ulong.MaxValue)
+        {
+            if (a == b) return a;
+            if (a > b) (a, b) = (b, a);
+            b -= a;
+            b >>= (int)UInt128.TrailingZeroCount(b);
+        }
+        return FixedWidth.Gcd(a, b);
+    }
+
     internal void AddTerm(bool neg, UInt128 n, UInt128 d, int e)
     {
         if (n == 0) return;
@@ -319,7 +333,7 @@ public sealed class ExactAccumulator
                 denominator *= mulAcc;
                 if (mulAcc != 1 && denominator != 1)
                 {
-                    var factor = FixedWidth.Gcd(magnitude, denominator);
+                    var factor = ReductionFactor(magnitude, denominator);
                     if (factor != 1) { magnitude /= factor; denominator /= factor; }
                 }
                 return;

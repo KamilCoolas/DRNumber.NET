@@ -1,0 +1,70 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRNumber.NET · Porównanie formatów</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#152940;font:16px/1.53 system-ui,sans-serif}
+header{background:#10263b;color:white}main,header>div{max-width:1120px;padding:26px 5%;margin:auto}
+strong{color:#147365}header strong{color:#72e0c3;letter-spacing:1.2px;font:600 14px monospace}h1{font-size:clamp(25px,4vw,40px);margin:14px 0;line-height:1.1;letter-spacing:-.03em}
+header p{color:#ccdae6;margin:0}nav,.filters{display:flex;flex-wrap:wrap;gap:8px}nav{margin-top:24px}
+button,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #ced8e0;border-radius:7px;padding:10px 13px;background:white}
+button{color:#def0fa;background:#213e56;border:none;font-weight:600}button[aria-pressed=true]{color:#10263b;background:#89e4cb}
+label{display:grid;gap:5px;font-weight:600;font-size:14px;max-width:100%}select{font-weight:400;min-width:0;width:100%}
+h2{font-size:22px;letter-spacing:-.02em;margin:26px 0 6px}p{margin:6px 0 15px}
+.box{background:white;border:1px solid #dfe6ea;overflow:auto;border-radius:9px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:right;font-size:14px;padding:13px;border-bottom:1px solid #e8edf1}
+th{background:#e8eef3;font-size:13px}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#f6fafc;font-weight:600}tr.dr td{color:#075c53;background:#effaf6}td:last-child{min-width:155px}
+.bar{background:#dee5e9;border-radius:2px;height:7px;width:100%}.bar i{display:block;height:100%;background:#6085ab;border-radius:2px}tr.dr i{background:#138873}
+.note{font-size:14px;color:#405870;margin:14px 0 26px}details{margin:12px 0;padding:16px 0;border-top:1px solid #ced8e0}summary{cursor:pointer;font-weight:600}a{color:#106d63}
+@media(max-width:600px){main,header>div{padding:18px 4%}button{font-size:13px}label{width:100%}td,th{padding:9px;font-size:13px}}
+</style>
+<header><div><strong>DRNumber.NET / PILOT 01</strong><h1>Dokładność i koszt obliczeń</h1>
+<p>Milion par syntetycznych w 12 grupach. Wyniki modelu matematycznego i wcześniejsze pomiary biblioteki pokazano osobno.</p>
+<nav><button>Reprezentowalność</button><button>Błąd po zaokrągleniu</button><button>Czas beta.3</button></nav></div></header>
+<main><div class="filters"></div><section aria-live="polite"></section>
+<details open><summary>Gdzie DR64 daje gwarancję dokładności?</summary>
+<p>Jeśli oba ułamki mają dodatnie mianowniki i wartości bezwzględne liczników oraz mianowniki nie większe niż <strong>11 585</strong>, wynik jednego dodawania, odejmowania, mnożenia albo dzielenia przez niezerową wartość zmieści się dokładnie w DR64. Dla DR128 granica wynosi <strong>379 625 062</strong>.</p>
+<p>Przy limicie M licznik sumy nie przekracza 2M² co do modułu. Mianownik, licznik i mianownik iloczynu lub ilorazu nie przekraczają M². Przy M = 11 586 suma 11 586/11 585 + 11 585/11 586 ma już nieskracalny nieparzysty licznik 268 447 621, większy niż pole 28-bitowe, i mianownik 134 223 810 z nieparzystym czynnikiem. Nie pomoże ani zmiana skali, ani tryb binarny. Gwarancja nie rozciąga się automatycznie na dalsze działania.</p></details>
+<details><summary>Źródła i ograniczenia</summary><p>Losowanie ze zwracaniem. Grupy zaprojektowano do badania różnych właściwości, ich częstości nie opisują rynku. Model zaokrąglania dotyczy tylko Binary i formatów IEEE. Dla decimal sprawdzono wyłącznie warunki dokładnej reprezentacji. Biblioteki wymierne arbitralnej precyzji są odniesieniem przy dostatecznych zasobach.</p>
+<p><a href="https://github.com/KamilCoolas/DRNumber.NET/blob/ebd8dbf8718da282450f14adfe74437face9ac80/docs/FORMAT.md">Specyfikacja formatu</a> · <a href="https://github.com/KamilCoolas/DRNumber.NET/tree/ebd8dbf8718da282450f14adfe74437face9ac80/docs/benchmarks/beta3/final">Dane historyczne</a></p></details></main>
+<script>
+const data=/*DATA*/;
+const fam={small_ratio:'Małe ułamki · do 10 000',decimal:'Dziesiętne · skala 1–6',precision_decimal:'Dziesiętne · skala 10–28',small_int:'Całkowite · do miliona',large_int:'Całkowite · 2⁵³ do 2⁹⁶−1',large_ratio:'Ułamki · parametry 25–75 bitów',scaled_ratio:'Ułamki · skala −600…600',binary64:'Normalne binary64',binary113:'Liczby binarne · 113 bitów',wide:'Wykładniki −18 000…18 000',boundary:'Okolice remisów binarnych',mixed:'Mieszane · 11 grup'};
+const op={input:'Zapis wejścia',add:'Dodawanie',subtract:'Odejmowanie',multiply:'Mnożenie',divide:'Dzielenie'};
+let tab=0,state={f:'small_ratio',o:'divide',p:'application',s:'changing-sum',t:'Full',tol:'12'};
+const fmt=(x,k=3)=>Number(x).toLocaleString('pl-PL',{maximumFractionDigits:k}),pct=(x,n)=>fmt(100*x/n,4)+'%';
+const filters=document.querySelector('.filters'),section=document.querySelector('section');
+function select(title,key,values){const l=document.createElement('label');l.textContent=title;const sel=document.createElement('select');for(const [v,t] of Object.entries(values))sel.add(new Option(t,v));sel.value=state[key];sel.onchange=()=>{state[key]=sel.value;render()};l.append(sel);filters.append(l)}
+const bar=x=>'<div class="bar"><i style="width:'+x+'%"></i></div>';
+function table(h,r){return '<div class="box"><table><thead><tr>'+h.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr class="'+(a[0].startsWith('DR')?'dr':'')+'">'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function render(){
+document.querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-pressed',String(tab===i));b.onclick=()=>{tab=i;render()}});
+filters.replaceChildren();let title,lead,grid,note;
+if(tab<2){
+select('Dane','f',fam);select('Operacja','o',op);
+const arr=data[tab].filter(x=>x.family===state.f&&x.op===state.o),n=+arr[0].n;
+if(tab===0){
+title='Czy wszystkie wartości mieszczą się dokładnie?';
+lead=fmt(n)+' prób · '+(state.o==='input'?'Badamy lewy operand każdej pary.':'Osobno sprawdzamy oba wejścia i dokładny matematyczny wynik. Ostatnia kolumna wymaga spełnienia obu warunków.');
+grid=state.o==='input'?table(['Format','Dokładne wejścia','Udział','Pokrycie'],arr.map(x=>[x.format,fmt(x.all_fit),pct(x.all_fit,n),bar(100*x.all_fit/n)])):
+table(['Format','Oba wejścia','Sam wynik','Wszystkie trzy','Udział','Pokrycie łączne'],arr.map(x=>[x.format,pct(x.operands_fit,n),pct(x.target_fits,n),fmt(x.all_fit),pct(x.all_fit,n),bar(100*x.all_fit/n)]));
+note='Test pojemności formatu na dokładnych ułamkach. Wynik 0% oznacza brak pełnej dokładności w tej próbie. Przybliżenia nadal mogą być bardzo dobre.';
+}else{
+select('Tolerancja','tol',Object.fromEntries([3,6,9,12,15,18,24,28,32].map(x=>[x,'1e−'+x])));
+title='Błąd względem dokładnego źródła';lead=fmt(n)+' prób w wydzielonej części danych · model Binary i IEEE. Zaokrąglamy wejścia i wynik pojedynczej operacji.';
+grid=table(['Model','Dokładne','Poza zakresem¹','W tolerancji','Udział','Pokrycie tolerancji'],arr.map(x=>{let ok=x['tol_1e-'+state.tol];return [x.model,fmt(x.exact),fmt(+x.input_overflow+ +x.result_overflow+ +x.rounded_divisor_zero),fmt(ok),pct(ok,n),bar(100*ok/n)]}));
+note='¹ Obejmuje także dzielenie przez zaokrąglone zero. Błąd = |wynik − wzorzec| / max(1, |wzorzec|). Małe liczby mogą spełnić tę tolerancję nawet po zaokrągleniu do zera. Brak pomiaru BestFraction w tym modelu.';
+}
+}else{
+select('Panel','p',{application:'Sumowanie',competitive:'Pierwotny panel',geometry:'Geometria'});
+let sub=data[2].filter(x=>x.panel===state.p);
+const choices=key=>Object.fromEntries(sub.map(x=>[x[key],x[key]]));
+if(!(state.s in choices('scenario')))state.s=sub[0].scenario;
+select('Scenariusz','s',choices('scenario'));sub=sub.filter(x=>x.scenario===state.s);
+if(!(state.t in choices('phase')))state.t=sub[0].phase;
+select('Faza','t',choices('phase'));sub=sub.filter(x=>x.phase===state.t).sort((a,b)=>a.median_ns-b.median_ns);
+title='Pomiary historyczne · beta.3';lead='Linux x64 · Ryzen 7 9800X3D · 20 przedziałów pomiarowych na przypadek. '+(state.t==='Full'?'Z konwersją operandów.':'Dane przygotowane.');
+const max=+sub.at(-1).median_ns;
+grid=table(['Metoda','Mediana µs','P95 µs','B/op¹','Dokładny','Czas · skala log₂(1+ns)'],sub.map(x=>[x.method,fmt(x.median_ns/1000,5),fmt(x.p95_interval_ns/1000,5),fmt(x.median_alloc_B),({True:'tak',False:'nie'})[x.exact]||'—',bar(100*Math.log2(1+ +x.median_ns)/Math.log2(1+max))]));
+note='¹ Tylko alokacje zarządzane. P95 dotyczy średnich z przedziałów. Metody mogą oferować różną dokładność. W pierwotnym panelu GMP zwraca skrót, w panelu sumowania pełny ułamek. Kreska oznacza brak etykiety. Brak wiersza nie oznacza zerowego czasu.';
+}
+section.innerHTML='<h2>'+title+'</h2><p>'+lead+'</p>'+grid+'<p class="note">'+note+'</p>';
+}render()
+</script></html>

@@ -1,0 +1,14 @@
+PLAN.md: OK
+census.py: OK
+coverage.csv 1ed87788c7a3471f8c826bc950795edb6f1723ca90c6d383ee10ad2ed6dbe3be
+2470 targets checked by independent enumeration
+362 historical cells replayed
+17108 binary64 checks
+240 error rows reconciled
+Synthetic round trip passed, corruption detected
+coverage.csv: OK
+summary.csv: OK
+errors.csv: OK
+beta3-source.csv: OK
+beta3-replay.csv: OK
+DRNumber-benchmark.html: OK

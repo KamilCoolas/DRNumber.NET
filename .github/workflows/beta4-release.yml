@@ -1,0 +1,39 @@
+name: Publish beta.4 GitHub prerelease
+on:
+  push:
+    tags: ['v0.9.0-beta.4']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.repository == 'KamilCoolas/DRNumber.NET'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: global.json
+      - name: Reproduce reviewed packages
+        run: |
+          test "$GITHUB_REF" = refs/tags/v0.9.0-beta.4
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "$GITHUB_SHA^{commit}")"
+          test "$(dotnet msbuild src/DRNumber/DRNumber.csproj -getProperty:PackageVersion)" = 0.9.0-beta.4
+          dotnet pack src/DRNumber -c Release -o feed
+          cp docs/benchmarks/beta4/SHA256SUMS feed/
+          (cd feed && sha256sum --check SHA256SUMS)
+          python3 scripts/inspect-package.py feed 0.9.0-beta.4
+      - name: Publish verified archives and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$(git rev-parse HEAD)"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --latest=false \
+            --title "DRNumber.NET 0.9.0-beta.4 — Faster rounding and practical guides" \
+            --notes-file docs/beta4-notes.md feed/*.nupkg feed/*.snupkg feed/SHA256SUMS

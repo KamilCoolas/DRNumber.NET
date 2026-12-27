@@ -1,0 +1,41 @@
+Top 40 Functions (Exclusive)                                                  Inclusive           Exclusive
+1.  BigIntegerCalculator.Gcd(value class System.Span`1<unsigned int32>,val    12.18%              11.39%
+2.  Array.Copy(class System.Array,class System.Array,int32)                   9.68%               9.68%
+3.  Phase2!Engine.Interval(class System.Func`1<!!0>,int32,int64&)             98.58%              9.45%
+4.  DRNumber128.EncodeFraction(value class System.Numerics.BigInteger,valu    10.06%              3.41%
+5.  FixedWidth.Reduce(value class System.UInt128&,value class System.UInt1    3.35%               2.99%
+6.  ExactAccumulator.ToFraction()                                             5.62%               2.58%
+7.  ExactBatch.AddTail(class DRNumber.ExactAccumulator,value class System.    12.34%              2.54%
+8.  ExactAccumulator.AddTerm(bool,value class System.UInt128,value class S    18.94%              2.4%
+9.  ExactAccumulator.AddProduct(value class DRNumber.DRNumber128,value cla    5.27%               2.34%
+10. FixedWidth.Gcd64(unsigned int64,unsigned int64)                           2.26%               2.26%
+11. Wide128.DivRem256(value class System.UInt128,value class System.UInt12    2.07%               2.02%
+12. Phase2!Engine+<>c__DisplayClass10_1.<Batch>g__Left|0()                    3.27%               1.95%
+13. BigInteger.op_Division(value class System.Numerics.BigInteger,value cl    2.44%               1.67%
+14. Phase2!Engine+<>c__DisplayClass10_1.<Batch>b__14()                        3.44%               1.52%
+15. DRNumber128.TryFromFractionExact(value class System.Numerics.BigIntege    4.42%               1.48%
+16. DRNumber64.TryFromFractionExact(value class System.Numerics.BigInteger    4.26%               1.47%
+17. Phase2!Engine+<>c__DisplayClass10_1.<Batch>b__16()                        3.52%               1.47%
+18. Phase2!Engine+<>c__DisplayClass10_1.<Batch>b__8()                         3.42%               1.38%
+19. WideSum.ScaleByDenominator(value class System.ReadOnlySpan`1<unsigned     13.45%              1.27%
+20. BigInteger.GreatestCommonDivisor(value class System.Numerics.BigIntege    11.01%              1.22%
+21. ExactBatch.DotTail(class DRNumber.ExactAccumulator,value class System.    7.2%                1.15%
+22. Phase2!Engine+<>c__DisplayClass10_1.<Batch>b__9()                         3.2%                1.1%
+23. Phase2!Engine+<>c__DisplayClass10_1.<Batch>b__18()                        3.36%               1.08%
+24. ExactAccumulator.Add(value class DRNumber.DRNumber64)                     6.72%               1.07%
+25. Phase2!Engine+<>c__DisplayClass11_0.<Encode>b__2()                        3.64%               1.03%
+26. SpanHelpers.<LastIndexOfValueType>g__SimdImpl|93_0(!!0&,!!0,int32)        0.95%               0.9%
+27. BigInteger.op_LeftShift(value class System.Numerics.BigInteger,int32)     1.58%               0.89%
+28. ExactMoments.AddTail(value class System.ReadOnlySpan`1<!!0>,value clas    3.78%               0.85%
+29. CertifiedWindow.TryNearest(value class System.Numerics.BigInteger,valu    3.36%               0.85%
+30. Phase2!Engine+<>c__DisplayClass10_1.<Batch>g__Right|1()                   2.63%               0.81%
+31. ExactAccumulator.AddProduct(value class DRNumber.DRNumber64,value clas    3.44%               0.74%
+32. .ctor(value class System.ReadOnlySpan`1<unsigned int32>,bool)             1.83%               0.7%
+33. Phase2!Engine+<>c__DisplayClass10_1.<Batch>b__12()                        3.14%               0.69%
+34. FixedWidth.BoundedNeighbors(value class System.UInt128,value class Sys    0.84%               0.56%
+35. DRNumber128.Parts(bool&,value class System.UInt128&,unsigned int64&,in    0.62%               0.56%
+36. BigIntegerCalculator.Multiply(value class System.ReadOnlySpan`1<unsign    0.55%               0.55%
+37. BigInteger.GreatestCommonDivisor(value class System.ReadOnlySpan`1<uns    13.81%              0.53%
+38. Phase2!Engine+<>c__DisplayClass10_1.<Batch>b__17()                        3.47%               0.53%
+39. BigIntegerCalculator.Gcd(unsigned int64,unsigned int64)                   0.51%               0.51%
+40. BigInteger.DivRem(value class System.Numerics.BigInteger,value class S    0.68%               0.5%

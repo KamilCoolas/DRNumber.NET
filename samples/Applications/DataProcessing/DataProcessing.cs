@@ -11,8 +11,30 @@ internal static class DataProcessing
         return sum;
     }
 
+    private static void CheckSum(string name, Func<int, int> denominator, Fraction expected)
+    {
+        var narrow = new DRNumber64[64];
+        var wide = new DRNumber128[64];
+        var reference = Fraction.Zero;
+        for (int i = 0; i < narrow.Length; i++)
+        {
+            int n = i % 11 - 5, d = denominator(i);
+            reference += new Fraction(n, d);
+            Example.Require(DRNumber64.TryFromFractionExact(n, d, out narrow[i]) &&
+                DRNumber128.TryFromFractionExact(n, d, out wide[i]), name + " input");
+        }
+        Example.Require(reference == expected &&
+            DRNumber64.TrySumExact(narrow, out var a) && Example.Decode(a) == reference &&
+            DRNumber128.TrySumExact(wide, out var b) && Example.Decode(b) == reference,
+            name + " exact total");
+        Console.WriteLine($"{name} = {reference.N}/{reference.D}");
+    }
+
     internal static void Run(bool scaling)
     {
+        CheckSum("repeated-64", i => 3 + 2 * (i % 7), new Fraction(-3533, 3003));
+        CheckSum("mixed-64", i => i % 2 == 0 ? 256 : 1009, new Fraction(-1329, 64576));
+
         foreach (int count in scaling ? new[] { 16, 64, 256, 1024, 10_000, 100_000, 1_000_000 } : new[] { 64 })
         {
             long before = GC.GetAllocatedBytesForCurrentThread();

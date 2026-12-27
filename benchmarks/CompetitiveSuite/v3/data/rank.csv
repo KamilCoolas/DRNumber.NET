@@ -1,0 +1,141 @@
+group,suite,shape,type,op,ns,bytes,exact,ratio,contract
+DR64,phases,covariance,DR64.full,task,209815.625,290088.0,,,
+DR64,phases,covariance,DR64.prepared,task,131284.375,280152.0,,,
+DR64,phases,covariance,DR64.best,task,93387.5,219712.0,,,
+DR64,phases,covariance,DR64.forced-fallback-best,task,89393.75,219712.0,,,
+DR64,phases,changing-64,DR64.full,task,82657.8125,103712.0,,,
+DR64,phases,changing-64,DR64.prepared,task,81575.0,103176.0,,,
+DR64,phases,covariance,DR64.create,task,79021.875,9936.0,,,
+DR64,phases,changing-64,DR64.state-best,task,70860.9375,102256.0,,,
+DR64,phases,changing-64,DR64.best,task,70382.8125,101904.0,,,
+DR64,phases,changing-64,DR64.forced-fallback-best,task,69201.5625,101904.0,,,
+DR64,phases,changing-sum,DR64.full,task,67450.0,56216.0,,,
+DR64,phases,changing-sum,DR64.prepared,task,60667.1875,56064.0,,,
+DR64,phases,changing-sum,DR64.state-best,task,58658.59375,55296.0,,,
+DR64,phases,changing-sum,DR64.best,task,58160.15625,55104.0,,,
+DR64,phases,changing-sum,DR64.forced-fallback-best,task,57775.0,55104.0,,,
+DR64,phases,covariance,DR64.neighbors,task,57635.9375,117592.0,,,
+DR64,phases,changing-64,DR64.neighbors,task,46750.78125,52424.0,,,
+DR64,phases,changing-sum,DR64.neighbors,task,39331.25,27456.0,,,
+DR64,phases,changing-64,DR64.accumulate,task,10481.640625,920.0,,,
+DR64,phases,covariance,DR64.binary,task,4520.3125,2328.0,,,
+DR128,phases,changing-64,DR128.full,task,19848.046875,11448.0,,,
+DR128,phases,changing-64,DR128.prepared,task,18869.140625,10400.0,,,
+DR128,phases,covariance,DR128.best,task,12133.59375,18752.0,,,
+DR128,phases,changing-64,DR128.accumulate,task,10585.9375,920.0,,,
+DR128,phases,changing-64,DR128.best,task,7992.578125,9128.0,,,
+DR128,phases,changing-sum,DR128.full,task,6374.414062,5016.0,,,
+DR128,phases,changing-sum,DR128.prepared,task,6077.929688,4736.0,,,
+DR128,phases,covariance,DR128.binary,task,4623.4375,2440.0,,,
+DR128,phases,changing-sum,DR128.best,task,3979.296875,3776.0,,,
+DR128,phases,repeated-64,DR128.full,task,2562.060547,1112.0,,,
+DR128,phases,mixed-64,DR128.full,task,2075.097656,1112.0,,,
+DR128,phases,changing-sum,DR128.accumulate,task,1931.201172,768.0,,,
+DR128,phases,changing-64,DR128.binary,task,1787.890625,1144.0,,,
+DR128,phases,repeated-64,DR128.prepared,task,1659.301758,64.0,,,
+DR128,phases,repeated-64,DR128.accumulate,task,1641.430664,64.0,,,
+DR128,phases,mixed-64,DR128.prepared,task,1207.519531,64.0,,,
+DR128,phases,mixed-64,DR128.accumulate,task,1194.433594,64.0,,,
+DR128,phases,changing-sum,DR128.binary,task,959.191895,848.0,,,
+DR128,phases,changing-64,DR128.create,task,868.103027,1048.0,,,
+DR128,phases,mixed-64,DR128.create,task,855.285645,1048.0,,,
+allocations,phases,mixed-64,ERational.full,task,23066650.0,67157800.0,,,
+allocations,phases,mixed-64,ERational.normalize,task,23124600.0,67101384.0,,,
+allocations,phases,mixed-64,ERational.gcd,task,22973400.0,67100912.0,,,
+allocations,phases,changing-64,ERational.each,task,1378700.0,3264808.0,,,
+allocations,phases,changing-64,ERational.full,task,195228.125,607056.0,,,
+allocations,phases,changing-64,ERational.normalize,task,181550.0,547768.0,,,
+allocations,phases,changing-64,ERational.gcd,task,181078.125,547120.0,,,
+allocations,phases,changing-64,ERational.every8,task,165253.125,545992.0,,,
+allocations,phases,changing-sum,ERational.each,task,73943.75,323888.0,,,
+allocations,phases,covariance,DR64.full,task,209815.625,290088.0,,,
+allocations,phases,covariance,DR64.prepared,task,131284.375,280152.0,,,
+allocations,phases,covariance,DR64.best,task,93387.5,219712.0,,,
+allocations,phases,covariance,DR64.forced-fallback-best,task,89393.75,219712.0,,,
+allocations,phases,covariance,DR64.neighbors,task,57635.9375,117592.0,,,
+allocations,phases,changing-64,DR64.full,task,82657.8125,103712.0,,,
+allocations,phases,changing-64,DR64.prepared,task,81575.0,103176.0,,,
+allocations,phases,changing-64,DR64.state-best,task,70860.9375,102256.0,,,
+allocations,phases,changing-64,DR64.best,task,70382.8125,101904.0,,,
+allocations,phases,changing-64,DR64.forced-fallback-best,task,69201.5625,101904.0,,,
+allocations,phases,mixed-64,ERational.every8,task,19657.03125,90496.0,,,
+overhead-RationalsRaw,scalar,Large,DR64Best,Multiply,315.223712,0.0,0,11.18636184136377,rounded vs exact raw
+overhead-RationalsRaw,scalar,Large,DR64Best,Divide,312.706345,0.0,0,10.675326683289386,rounded vs exact raw
+overhead-RationalsRaw,scalar,Large,DR64Best,Subtract,284.767757,0.0,0,4.511595995714322,rounded vs exact raw
+overhead-RationalsRaw,scalar,Large,DR64Best,Add,281.677276,0.0,0,4.229644148914406,rounded vs exact raw
+overhead-RationalsRaw,scalar,Large,DR128Best,Create,16.386858,0.0,256,4.0148585599647975,exact-value raw
+overhead-RationalsRaw,scalar,Large,DR128Binary,Create,16.361665,0.0,256,4.008686154510304,exact-value raw
+overhead-RationalsRaw,scalar,Large,DR64Best,Create,14.913512,0.0,256,3.653881745502263,exact-value raw
+overhead-RationalsRaw,scalar,Large,DR64Binary,Create,14.906255,0.0,256,3.652103745804599,exact-value raw
+overhead-RationalsRaw,scalar,Shared,DR128Binary,Create,14.207608,0.0,256,3.480975386022106,exact-value raw
+overhead-RationalsRaw,scalar,Shared,DR128Best,Create,14.191234,0.0,256,3.4769636276057194,exact-value raw
+overhead-RationalsRaw,scalar,Decimal,DR128Binary,Create,14.328536,0.0,256,3.448125200188571,exact-value raw
+overhead-RationalsRaw,scalar,Decimal,DR128Best,Create,14.307169,0.0,256,3.4429832867961334,exact-value raw
+overhead-RationalsRaw,scalar,Small,DR128Binary,Create,14.391985,0.0,256,3.382388435942192,exact-value raw
+overhead-RationalsRaw,scalar,Small,DR128Best,Create,14.375123,0.0,256,3.378425547306131,exact-value raw
+overhead-RationalsRaw,scalar,Mixed,DR128Binary,Create,13.334229,0.0,256,3.3523117581308632,exact-value raw
+overhead-RationalsRaw,scalar,Mixed,DR128Best,Create,13.333596,0.0,256,3.352152617820396,exact-value raw
+overhead-RationalsRaw,scalar,Repeated,DR128Binary,Create,13.921513,0.0,256,3.2629751865049386,exact-value raw
+overhead-RationalsRaw,scalar,Repeated,DR128Best,Create,13.894365,0.0,256,3.256612138870444,exact-value raw
+overhead-RationalsRaw,scalar,Dyadic,DR128Best,Create,12.109262,0.0,256,2.972132656009044,exact-value raw
+overhead-RationalsRaw,scalar,Dyadic,DR128Binary,Create,12.096143,0.0,256,2.968912690307238,exact-value raw
+favorable-RationalsRaw,scalar,Integer,DR64Binary,Add,7.860111,0.0,256,0.34194042359555715,exact-value raw
+favorable-RationalsRaw,scalar,Integer,DR64Best,Add,7.888627,0.0,256,0.34318096245299196,exact-value raw
+favorable-RationalsRaw,scalar,Dyadic,DR64Best,Add,10.113396,0.0,256,0.3615825131485496,exact-value raw
+favorable-RationalsRaw,scalar,Dyadic,DR64Binary,Add,10.219403,0.0,256,0.3653725632436253,exact-value raw
+favorable-RationalsRaw,scalar,Integer,DR64Binary,Subtract,8.683494,0.0,256,0.38256108822150714,exact-value raw
+favorable-RationalsRaw,scalar,Integer,DR64Best,Subtract,8.700374,0.0,256,0.38330475559424665,exact-value raw
+favorable-RationalsRaw,scalar,Dyadic,DR64Binary,Subtract,11.370681,0.0,256,0.41084940972930695,exact-value raw
+favorable-RationalsRaw,scalar,Dyadic,DR64Best,Subtract,11.452183,0.0,256,0.41379426840503253,exact-value raw
+favorable-RationalsRaw,scalar,Shared,DR64Best,Add,13.400222,0.0,256,0.5835089854976033,exact-value raw
+favorable-RationalsRaw,scalar,Shared,DR64Binary,Add,13.513585,0.0,256,0.5884453461879685,exact-value raw
+favorable-RationalsRaw,scalar,Shared,DR64Best,Subtract,14.052571,0.0,256,0.6195551015040178,exact-value raw
+favorable-RationalsRaw,scalar,Shared,DR64Binary,Subtract,14.081947,0.0,256,0.6208502417784759,exact-value raw
+favorable-RationalsRaw,scalar,Dyadic,DR64Binary,Divide,12.444683,0.0,256,0.7110514029838636,exact-value raw
+favorable-RationalsRaw,scalar,Dyadic,DR64Best,Divide,12.506102,0.0,256,0.714560698167989,exact-value raw
+favorable-RationalsRaw,scalar,Decimal,DR64Best,Add,16.920844,0.0,256,0.7373792955703277,exact-value raw
+favorable-RationalsRaw,scalar,Decimal,DR64Binary,Add,16.963674,0.0,256,0.739245748285646,exact-value raw
+favorable-RationalsRaw,scalar,Integer,DR64Binary,Divide,12.422102,0.0,256,0.7689898922178702,exact-value raw
+favorable-RationalsRaw,scalar,Integer,DR64Best,Divide,12.516682,0.0,256,0.7748448645893711,exact-value raw
+favorable-RationalsRaw,scalar,Decimal,DR64Best,Subtract,17.699751,0.0,256,0.7777713426424938,exact-value raw
+favorable-RationalsRaw,scalar,Decimal,DR64Binary,Subtract,17.710331,0.0,256,0.7782362543130116,exact-value raw
+overhead-PeterRaw,scalar,Large,DR64Best,Divide,312.706345,0.0,0,3.3992850645228176,rounded vs exact raw
+overhead-PeterRaw,scalar,Large,DR64Best,Multiply,315.223712,0.0,0,3.382104380820769,rounded vs exact raw
+overhead-PeterRaw,scalar,Large,DR64Best,Add,281.677276,0.0,0,2.0154085368416816,rounded vs exact raw
+overhead-PeterRaw,scalar,Large,DR64Best,Subtract,284.767757,0.0,0,1.9443528681192286,rounded vs exact raw
+overhead-PeterRaw,scalar,Large,DR64Binary,Multiply,71.3717,0.0,0,0.7657626315771122,rounded vs exact raw
+overhead-PeterRaw,scalar,Large,DR64Binary,Divide,68.172786,0.0,0,0.7410746118909427,rounded vs exact raw
+overhead-PeterRaw,scalar,Large,DR128Best,Add,63.590064,0.0,256,0.45498862976759574,exact-value raw
+overhead-PeterRaw,scalar,Large,DR128Binary,Add,63.588338,0.0,256,0.45497628019086034,exact-value raw
+overhead-PeterRaw,scalar,Small,DR128Best,Subtract,52.572616,0.0,256,0.44159660214833235,exact-value raw
+overhead-PeterRaw,scalar,Small,DR128Binary,Subtract,52.562031,0.0,256,0.441507690840709,exact-value raw
+overhead-PeterRaw,scalar,Large,DR128Binary,Subtract,64.059819,0.0,256,0.4373911362579179,exact-value raw
+overhead-PeterRaw,scalar,Large,DR128Best,Subtract,64.053272,0.0,256,0.43734643429319525,exact-value raw
+overhead-PeterRaw,scalar,Large,DR128Best,Create,16.386858,0.0,256,0.4317889767563927,exact-value raw
+overhead-PeterRaw,scalar,Small,DR128Best,Add,51.933375,0.0,256,0.4313837274291867,exact-value raw
+overhead-PeterRaw,scalar,Large,DR128Binary,Create,16.361665,0.0,256,0.43112514848062294,exact-value raw
+overhead-PeterRaw,scalar,Small,DR128Binary,Add,51.859689,0.0,256,0.43077165587906413,exact-value raw
+overhead-PeterRaw,scalar,Repeated,DR128Binary,Add,41.666556,0.0,256,0.42289198047204146,exact-value raw
+overhead-PeterRaw,scalar,Repeated,DR128Binary,Create,13.921513,0.0,256,0.4226032915215049,exact-value raw
+overhead-PeterRaw,scalar,Repeated,DR128Best,Create,13.894365,0.0,256,0.42177918323972363,exact-value raw
+overhead-PeterRaw,scalar,Repeated,DR128Best,Add,41.362116,0.0,256,0.41980208663644564,exact-value raw
+favorable-PeterRaw,scalar,Dyadic,DR64Best,Add,10.113396,0.0,256,0.08955093518489281,exact-value raw
+favorable-PeterRaw,scalar,Dyadic,DR64Binary,Add,10.219403,0.0,256,0.09048959377060872,exact-value raw
+favorable-PeterRaw,scalar,Dyadic,DR64Binary,Create,3.645605,0.0,256,0.09451604434615371,exact-value raw
+favorable-PeterRaw,scalar,Dyadic,DR64Binary,Subtract,11.370681,0.0,256,0.09536139468547636,exact-value raw
+favorable-PeterRaw,scalar,Dyadic,DR64Best,Create,3.690842,0.0,256,0.09568885991396398,exact-value raw
+favorable-PeterRaw,scalar,Dyadic,DR64Best,Subtract,11.452183,0.0,256,0.09604491965549845,exact-value raw
+favorable-PeterRaw,scalar,Shared,DR64Best,Add,13.400222,0.0,256,0.1180868363602204,exact-value raw
+favorable-PeterRaw,scalar,Shared,DR64Binary,Add,13.513585,0.0,256,0.1190858256329581,exact-value raw
+favorable-PeterRaw,scalar,Shared,DR64Best,Subtract,14.052571,0.0,256,0.11945881168542614,exact-value raw
+favorable-PeterRaw,scalar,Shared,DR64Binary,Subtract,14.081947,0.0,256,0.11970853268324719,exact-value raw
+favorable-PeterRaw,scalar,Integer,DR64Binary,Create,3.655319,0.0,256,0.1235253317193648,exact-value raw
+favorable-PeterRaw,scalar,Integer,DR64Binary,Add,7.860111,0.0,256,0.12433955824898585,exact-value raw
+favorable-PeterRaw,scalar,Integer,DR64Best,Add,7.888627,0.0,256,0.12479065453032692,exact-value raw
+favorable-PeterRaw,scalar,Integer,DR64Best,Create,3.719213,0.0,256,0.12568452153149257,exact-value raw
+favorable-PeterRaw,scalar,Integer,DR64Binary,Subtract,8.683494,0.0,256,0.12878062453492456,exact-value raw
+favorable-PeterRaw,scalar,Integer,DR64Best,Subtract,8.700374,0.0,256,0.12903096350471593,exact-value raw
+favorable-PeterRaw,scalar,Decimal,DR64Best,Subtract,17.699751,0.0,256,0.14832887696557487,exact-value raw
+favorable-PeterRaw,scalar,Decimal,DR64Binary,Subtract,17.710331,0.0,256,0.1484175403325508,exact-value raw
+favorable-PeterRaw,scalar,Decimal,DR64Best,Add,16.920844,0.0,256,0.14874273126486232,exact-value raw
+favorable-PeterRaw,scalar,Decimal,DR64Binary,Add,16.963674,0.0,256,0.14911922851169435,exact-value raw

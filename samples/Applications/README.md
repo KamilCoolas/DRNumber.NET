@@ -1,5 +1,9 @@
 # Practical DRNumber.NET applications
 
+[Choosing a numeric type](../../docs/choosing-a-number/README.md) · [Practical applications](../../docs/use-cases/README.md) · [Performance, accuracy and memory](../../docs/benchmarks/beta4/README.md)
+
+Run `dotnet run --project samples/Applications -c Release -- DataProcessing` to check repeated-64 and mixed-64 against independent fractions in both widths.
+
 Run all six applications from the repository root with the SDK pinned by `global.json`.
 
 ```sh

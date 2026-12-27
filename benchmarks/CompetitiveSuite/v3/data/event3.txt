@@ -1,0 +1,41 @@
+Top 40 Functions (Exclusive)                                                  Inclusive           Exclusive
+1.  Array.Copy(class System.Array,class System.Array,int32)                   7.76%               7.76%
+2.  BigIntegerCalculator.Gcd(value class System.Span`1<unsigned int32>,val    7.5%                6.99%
+3.  Phase2!Engine.Interval(class System.Func`1<!!0>,int32,int64&)             98.95%              6.72%
+4.  BigInteger.DivRem(value class System.Numerics.BigInteger,value class S    7.43%               4.92%
+5.  ExactBatch.AddTail(class DRNumber.ExactAccumulator,value class System.    15.61%              4.16%
+6.  DRNumber128.EncodeFraction(value class System.Numerics.BigInteger,valu    10.03%              3.05%
+7.  ExactAccumulator.AddTerm(bool,value class System.UInt128,value class S    16.77%              2.83%
+8.  ExactAccumulator.AddProduct(value class DRNumber.DRNumber128,value cla    5.38%               2.29%
+9.  ExactAccumulator.ToFraction()                                             4.75%               2.09%
+10. FixedWidth.Reduce(value class System.UInt128&,value class System.UInt1    2.56%               2.08%
+11. FixedWidth.Gcd64(unsigned int64,unsigned int64)                           1.72%               1.72%
+12. ExactBatch.DotTail(class DRNumber.ExactAccumulator,value class System.    9.81%               1.71%
+13. Wide128.DivRem256(value class System.UInt128,value class System.UInt12    1.7%                1.68%
+14. ExactAccumulator.Add(value class DRNumber.DRNumber64)                     7.2%                1.64%
+15. Phase2!Engine+<>c__DisplayClass10_1.<Batch>g__Left|0()                    3.39%               1.64%
+16. DRNumber128.TryFromFractionExact(value class System.Numerics.BigIntege    4.4%                1.59%
+17. SpanHelpers.<LastIndexOfValueType>g__SimdImpl|93_0(!!0&,!!0,int32)        1.6%                1.44%
+18. Phase2!Engine+<>c__DisplayClass10_1.<Batch>b__14()                        3.37%               1.31%
+19. BigInteger.op_Division(value class System.Numerics.BigInteger,value cl    1.57%               1.3%
+20. BigInteger.op_LeftShift(value class System.Numerics.BigInteger,int32)     2.18%               1.28%
+21. BigInteger.GreatestCommonDivisor(value class System.Numerics.BigIntege    8.35%               1.21%
+22. BigIntegerCalculator.Multiply(value class System.ReadOnlySpan`1<unsign    1.2%                1.2%
+23. WideSum.ScaleByDenominator(value class System.ReadOnlySpan`1<unsigned     10.93%              1.09%
+24. ExactMoments.AddTail(value class System.ReadOnlySpan`1<!!0>,value clas    3.86%               1.08%
+25. Phase2!Engine+<>c__DisplayClass11_0.<Encode>b__2()                        3.58%               1.06%
+26. ExactAccumulator.AddProduct(value class DRNumber.DRNumber64,value clas    3.37%               1.04%
+27. DRNumber64.TryFromFractionExact(value class System.Numerics.BigInteger    5.26%               1.01%
+28. FixedWidth.BoundedNeighbors(value class System.Numerics.BigInteger,val    8.71%               0.98%
+29. .ctor(value class System.ReadOnlySpan`1<unsigned int32>,bool)             3.38%               0.97%
+30. Phase2!Engine+<>c__DisplayClass10_1.<Batch>b__19()                        3%                  0.91%
+31. Phase2!Engine+<>c__DisplayClass11_0.<Encode>b__0()                        3.79%               0.9%
+32. DRNumber64.EncodeReduced(value class System.Numerics.BigInteger,value     10.04%              0.84%
+33. ExactBatch.SumPrefix(value class System.ReadOnlySpan`1<!!0>,int32&)       1.13%               0.79%
+34. DRNumber64.EncodeInt64(int64,int64,bool)                                  1.46%               0.77%
+35. ExactAccumulator.Add(value class DRNumber.DRNumber128)                    3.37%               0.73%
+36. BigIntegerCalculator.SubtractDivisor(value class System.Span`1<unsigne    0.72%               0.72%
+37. DRNumber128.EncodeInt64(int64,int64,bool)                                 1.72%               0.71%
+38. Stopwatch.GetElapsedTime(int64)                                           0.69%               0.69%
+39. SpanHelpers.Memmove(unsigned int8&,unsigned int8&,unsigned int)           0.68%               0.68%
+40. DRNumber128.Pack(value class System.UInt128,int32,unsigned int64,unsig    0.71%               0.59%

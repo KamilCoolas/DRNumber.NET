@@ -1,0 +1,6 @@
+; Assembly listing for method DRNumber.ExactAccumulator:AddTerm(bool,System.UInt128,System.UInt128,int):this (FullOpts)
+; Total bytes of code 1646
+; Assembly listing for method DRNumber.DRNumber64:EncodeReduced(System.Numerics.BigInteger,System.Numerics.BigInteger,ulong,bool):DRNumber.DRNumber64 (FullOpts)
+; Total bytes of code 2377
+; Assembly listing for method DRNumber.DRNumber128:EncodeReduced(System.Numerics.BigInteger,System.Numerics.BigInteger,System.UInt128,bool):DRNumber.DRNumber128 (FullOpts)
+; Total bytes of code 2433

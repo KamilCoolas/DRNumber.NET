@@ -1,5 +1,7 @@
 # DRNumber documentation
 
+[Choosing a numeric type](choosing-a-number/README.md) · [Practical applications](use-cases/README.md) · [Performance, accuracy and memory](benchmarks/beta4/README.md)
+
 | Question | Guide |
 | --- | --- |
 | What fits, and how are ties resolved? | [Format and wire contract](FORMAT.md) |

@@ -1,0 +1,2 @@
+afd64d9c812311eb1cdada0e744d062aee95ce62d09945a03e244b702390b41b f09cd0e4540e1fc7105e5abbfdc1dd8e101c4906b3b7ba876492f84b0ff3fa78 basic 15 5 3
+10.0.16 dynamic=True cpu=1 tier=default pgo=default

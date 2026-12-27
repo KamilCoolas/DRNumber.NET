@@ -11,9 +11,11 @@ root = Path(__file__).resolve().parents[1]
 feed = Path(sys.argv[1]).resolve()
 version = subprocess.check_output(['dotnet', 'msbuild', 'src/DRNumber/DRNumber.csproj',
                                    '-getProperty:PackageVersion'], cwd=root, text=True).strip()
-readme = (root / 'README.md').read_text()
+pages = ['README.md', 'docs/choosing-a-number/README.md', 'docs/use-cases/README.md',
+         'docs/benchmarks/beta4/README.md', 'docs/beta4-notes.md']
+readme = '\n'.join((root / p).read_text() for p in pages)
 blocks = re.findall(r'^```csharp\n(.*?)^```$', readme, re.S | re.M)
-if not blocks:
+if len(blocks) < 6:
     raise SystemExit('Missing C# examples')
 with tempfile.TemporaryDirectory() as name:
     tmp = Path(name)

@@ -1,0 +1,47 @@
+small_int development 200 0.08 0
+small_int verification 200 0.09 0
+decimal development 200 0.12 0
+large_int verification 200 0.12 0
+large_int development 200 0.12 0
+decimal verification 200 0.12 0
+small_ratio development 200 0.08 0
+small_ratio verification 200 0.08 0
+precision_decimal verification 200 0.15 0
+precision_decimal development 200 0.16 0
+large_ratio development 200 0.13 0
+large_ratio verification 200 0.14 0
+scaled_ratio development 200 0.16 0
+scaled_ratio verification 200 0.16 0
+binary64 development 200 0.14 0
+binary64 verification 200 0.16 0
+binary113 development 200 0.17 0
+binary113 verification 200 0.17 0
+boundary development 200 0.13 0
+boundary verification 200 0.14 0
+mixed verification 200 0.16 0
+mixed development 200 0.18 0
+wide verification 200 0.34 0
+wide development 200 0.48 0
+	Command being timed: "taskset -c 0-2,4-7,8-10,12-15 python3 v2/audit.py $PUBLIC_REPO/.artifacts/phase1/audit-bin/CompetitiveSuite.dll $PUBLIC_REPO/.artifacts/phase1/audit200 --limit 200 --jobs 6"
+	User time (seconds): 3.63
+	System time (seconds): 0.20
+	Percent of CPU this job got: 440%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.87
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 88744
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 177034
+	Voluntary context switches: 10218
+	Involuntary context switches: 251
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 296
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

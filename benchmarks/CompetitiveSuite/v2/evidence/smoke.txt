@@ -1,0 +1,1699 @@
+Evidence: $PUBLIC_REPO/.artifacts/competitive-pilot/20261226T213126Z-5
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  DRNumber -> $PUBLIC_REPO/src/DRNumber/bin/Release/net10.0/DRNumber.dll
+  CompetitiveSuite -> $PUBLIC_REPO/benchmarks/CompetitiveSuite/bin/Release/net10.0/CompetitiveSuite.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.66
+// Validating benchmarks:
+// ***** BenchmarkRunner: Start   *****
+// ***** Found 40 benchmark(s) in total *****
+// ***** Building 1 exe(s) in Parallel: Start   *****
+// ***** Done, took 00:00:00 (0.05 sec)   *****
+// Found 40 benchmarks:
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Add]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Create]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Divide]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Multiply]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Subtract]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Add]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Create]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Divide]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Multiply]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Subtract]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Add]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Create]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Divide]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Multiply]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Subtract]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Add]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Create]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Divide]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Multiply]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Subtract]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Add]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Create]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Divide]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Multiply]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Subtract]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Add]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Create]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Divide]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Multiply]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Subtract]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Add]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Create]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Divide]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Multiply]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Subtract]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Add]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Create]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Divide]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Multiply]
+//   Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Subtract]
+
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Add]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 4410812.00 ns, 17.2297 us/op
+
+WorkloadResult   1: 256 op, 4410812.00 ns, 17.2297 us/op
+// GC:  0 0 0 0 256
+// Threading:  0 0 256
+
+
+Mean = 17.230 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 17.230 us, Q1 = 17.230 us, Median = 17.230 us, Q3 = 17.230 us, Max = 17.230 us
+IQR = 0.000 us, LowerFence = 17.230 us, UpperFence = 17.230 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 39 (97.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Create]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 141236.00 ns, 551.7031 ns/op
+
+WorkloadResult   1: 256 op, 141236.00 ns, 551.7031 ns/op
+// GC:  0 0 0 3696 256
+// Threading:  0 0 256
+
+
+Mean = 551.703 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 551.703 ns, Q1 = 551.703 ns, Median = 551.703 ns, Q3 = 551.703 ns, Max = 551.703 ns
+IQR = 0.000 ns, LowerFence = 551.703 ns, UpperFence = 551.703 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 38 (95.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Divide]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 1615233.00 ns, 6.3095 us/op
+
+WorkloadResult   1: 256 op, 1615233.00 ns, 6.3095 us/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 6.310 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 6.310 us, Q1 = 6.310 us, Median = 6.310 us, Q3 = 6.310 us, Max = 6.310 us
+IQR = 0.000 us, LowerFence = 6.310 us, UpperFence = 6.310 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 37 (92.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Multiply]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 740465.00 ns, 2.8924 us/op
+
+WorkloadResult   1: 256 op, 740465.00 ns, 2.8924 us/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 2.892 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 2.892 us, Q1 = 2.892 us, Median = 2.892 us, Q3 = 2.892 us, Max = 2.892 us
+IQR = 0.000 us, LowerFence = 2.892 us, UpperFence = 2.892 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 36 (90.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Subtract]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 199256.00 ns, 778.3438 ns/op
+
+WorkloadResult   1: 256 op, 199256.00 ns, 778.3438 ns/op
+// GC:  0 0 0 3360 256
+// Threading:  0 0 256
+
+
+Mean = 778.344 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 778.344 ns, Q1 = 778.344 ns, Median = 778.344 ns, Q3 = 778.344 ns, Max = 778.344 ns
+IQR = 0.000 ns, LowerFence = 778.344 ns, UpperFence = 778.344 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 35 (87.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Add]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 2197331.00 ns, 8.5833 us/op
+
+WorkloadResult   1: 256 op, 2197331.00 ns, 8.5833 us/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 8.583 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 8.583 us, Q1 = 8.583 us, Median = 8.583 us, Q3 = 8.583 us, Max = 8.583 us
+IQR = 0.000 us, LowerFence = 8.583 us, UpperFence = 8.583 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 34 (85.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Create]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 128672.00 ns, 502.6250 ns/op
+
+WorkloadResult   1: 256 op, 128672.00 ns, 502.6250 ns/op
+// GC:  0 0 0 624 256
+// Threading:  0 0 256
+
+
+Mean = 502.625 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 502.625 ns, Q1 = 502.625 ns, Median = 502.625 ns, Q3 = 502.625 ns, Max = 502.625 ns
+IQR = 0.000 ns, LowerFence = 502.625 ns, UpperFence = 502.625 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 33 (82.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Divide]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 959088.00 ns, 3.7464 us/op
+
+WorkloadResult   1: 256 op, 959088.00 ns, 3.7464 us/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 3.746 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 3.746 us, Q1 = 3.746 us, Median = 3.746 us, Q3 = 3.746 us, Max = 3.746 us
+IQR = 0.000 us, LowerFence = 3.746 us, UpperFence = 3.746 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 32 (80.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Multiply]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 127921.00 ns, 499.6914 ns/op
+
+WorkloadResult   1: 256 op, 127921.00 ns, 499.6914 ns/op
+// GC:  0 0 0 3696 256
+// Threading:  0 0 256
+
+
+Mean = 499.691 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 499.691 ns, Q1 = 499.691 ns, Median = 499.691 ns, Q3 = 499.691 ns, Max = 499.691 ns
+IQR = 0.000 ns, LowerFence = 499.691 ns, UpperFence = 499.691 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 31 (77.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Subtract]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 133171.00 ns, 520.1992 ns/op
+
+WorkloadResult   1: 256 op, 133171.00 ns, 520.1992 ns/op
+// GC:  0 0 0 0 256
+// Threading:  0 0 256
+
+
+Mean = 520.199 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 520.199 ns, Q1 = 520.199 ns, Median = 520.199 ns, Q3 = 520.199 ns, Max = 520.199 ns
+IQR = 0.000 ns, LowerFence = 520.199 ns, UpperFence = 520.199 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 30 (75.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Add]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 130466.00 ns, 509.6328 ns/op
+
+WorkloadResult   1: 256 op, 130466.00 ns, 509.6328 ns/op
+// GC:  0 0 0 0 256
+// Threading:  0 0 256
+
+
+Mean = 509.633 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 509.633 ns, Q1 = 509.633 ns, Median = 509.633 ns, Q3 = 509.633 ns, Max = 509.633 ns
+IQR = 0.000 ns, LowerFence = 509.633 ns, UpperFence = 509.633 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 29 (72.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Create]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 145164.00 ns, 567.0469 ns/op
+
+WorkloadResult   1: 256 op, 145164.00 ns, 567.0469 ns/op
+// GC:  0 0 0 0 256
+// Threading:  0 0 256
+
+
+Mean = 567.047 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 567.047 ns, Q1 = 567.047 ns, Median = 567.047 ns, Q3 = 567.047 ns, Max = 567.047 ns
+IQR = 0.000 ns, LowerFence = 567.047 ns, UpperFence = 567.047 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 28 (70.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Divide]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 134133.00 ns, 523.9570 ns/op
+
+WorkloadResult   1: 256 op, 134133.00 ns, 523.9570 ns/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 523.957 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 523.957 ns, Q1 = 523.957 ns, Median = 523.957 ns, Q3 = 523.957 ns, Max = 523.957 ns
+IQR = 0.000 ns, LowerFence = 523.957 ns, UpperFence = 523.957 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 27 (67.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Multiply]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 130796.00 ns, 510.9219 ns/op
+
+WorkloadResult   1: 256 op, 130796.00 ns, 510.9219 ns/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 510.922 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 510.922 ns, Q1 = 510.922 ns, Median = 510.922 ns, Q3 = 510.922 ns, Max = 510.922 ns
+IQR = 0.000 ns, LowerFence = 510.922 ns, UpperFence = 510.922 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 26 (65.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Subtract]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 131819.00 ns, 514.9180 ns/op
+
+WorkloadResult   1: 256 op, 131819.00 ns, 514.9180 ns/op
+// GC:  0 0 0 3648 256
+// Threading:  0 0 256
+
+
+Mean = 514.918 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 514.918 ns, Q1 = 514.918 ns, Median = 514.918 ns, Q3 = 514.918 ns, Max = 514.918 ns
+IQR = 0.000 ns, LowerFence = 514.918 ns, UpperFence = 514.918 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 25 (62.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Add]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 3487151.00 ns, 13.6217 us/op
+
+WorkloadResult   1: 256 op, 3487151.00 ns, 13.6217 us/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 13.622 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 13.622 us, Q1 = 13.622 us, Median = 13.622 us, Q3 = 13.622 us, Max = 13.622 us
+IQR = 0.000 us, LowerFence = 13.622 us, UpperFence = 13.622 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 24 (60.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Create]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 142699.00 ns, 557.4180 ns/op
+
+WorkloadResult   1: 256 op, 142699.00 ns, 557.4180 ns/op
+// GC:  0 0 0 3696 256
+// Threading:  0 0 256
+
+
+Mean = 557.418 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 557.418 ns, Q1 = 557.418 ns, Median = 557.418 ns, Q3 = 557.418 ns, Max = 557.418 ns
+IQR = 0.000 ns, LowerFence = 557.418 ns, UpperFence = 557.418 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 23 (57.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Divide]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 275159.00 ns, 1.0748 us/op
+
+WorkloadResult   1: 256 op, 275159.00 ns, 1.0748 us/op
+// GC:  0 0 0 3696 256
+// Threading:  0 0 256
+
+
+Mean = 1.075 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 1.075 us, Q1 = 1.075 us, Median = 1.075 us, Q3 = 1.075 us, Max = 1.075 us
+IQR = 0.000 us, LowerFence = 1.075 us, UpperFence = 1.075 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 22 (55.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Multiply]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 263867.00 ns, 1.0307 us/op
+
+WorkloadResult   1: 256 op, 263867.00 ns, 1.0307 us/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 1.031 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 1.031 us, Q1 = 1.031 us, Median = 1.031 us, Q3 = 1.031 us, Max = 1.031 us
+IQR = 0.000 us, LowerFence = 1.031 us, UpperFence = 1.031 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 21 (52.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Subtract]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 292892.00 ns, 1.1441 us/op
+
+WorkloadResult   1: 256 op, 292892.00 ns, 1.1441 us/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 1.144 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 1.144 us, Q1 = 1.144 us, Median = 1.144 us, Q3 = 1.144 us, Max = 1.144 us
+IQR = 0.000 us, LowerFence = 1.144 us, UpperFence = 1.144 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 20 (50.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Add]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 148570.00 ns, 580.3516 ns/op
+
+WorkloadResult   1: 256 op, 148570.00 ns, 580.3516 ns/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 580.352 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 580.352 ns, Q1 = 580.352 ns, Median = 580.352 ns, Q3 = 580.352 ns, Max = 580.352 ns
+IQR = 0.000 ns, LowerFence = 580.352 ns, UpperFence = 580.352 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 19 (47.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Create]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 132620.00 ns, 518.0469 ns/op
+
+WorkloadResult   1: 256 op, 132620.00 ns, 518.0469 ns/op
+// GC:  0 0 0 3696 256
+// Threading:  0 0 256
+
+
+Mean = 518.047 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 518.047 ns, Q1 = 518.047 ns, Median = 518.047 ns, Q3 = 518.047 ns, Max = 518.047 ns
+IQR = 0.000 ns, LowerFence = 518.047 ns, UpperFence = 518.047 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 18 (45.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Divide]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 138361.00 ns, 540.4727 ns/op
+
+WorkloadResult   1: 256 op, 138361.00 ns, 540.4727 ns/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 540.473 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 540.473 ns, Q1 = 540.473 ns, Median = 540.473 ns, Q3 = 540.473 ns, Max = 540.473 ns
+IQR = 0.000 ns, LowerFence = 540.473 ns, UpperFence = 540.473 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 17 (42.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Multiply]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 145564.00 ns, 568.6094 ns/op
+
+WorkloadResult   1: 256 op, 145564.00 ns, 568.6094 ns/op
+// GC:  0 0 0 3696 256
+// Threading:  0 0 256
+
+
+Mean = 568.609 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 568.609 ns, Q1 = 568.609 ns, Median = 568.609 ns, Q3 = 568.609 ns, Max = 568.609 ns
+IQR = 0.000 ns, LowerFence = 568.609 ns, UpperFence = 568.609 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 16 (40.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Subtract]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 172896.00 ns, 675.3750 ns/op
+
+WorkloadResult   1: 256 op, 172896.00 ns, 675.3750 ns/op
+// GC:  0 0 0 3696 256
+// Threading:  0 0 256
+
+
+Mean = 675.375 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 675.375 ns, Q1 = 675.375 ns, Median = 675.375 ns, Q3 = 675.375 ns, Max = 675.375 ns
+IQR = 0.000 ns, LowerFence = 675.375 ns, UpperFence = 675.375 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 15 (37.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Add]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 142969.00 ns, 558.4727 ns/op
+
+WorkloadResult   1: 256 op, 142969.00 ns, 558.4727 ns/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 558.473 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 558.473 ns, Q1 = 558.473 ns, Median = 558.473 ns, Q3 = 558.473 ns, Max = 558.473 ns
+IQR = 0.000 ns, LowerFence = 558.473 ns, UpperFence = 558.473 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 14 (35.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Create]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 146756.00 ns, 573.2656 ns/op
+
+WorkloadResult   1: 256 op, 146756.00 ns, 573.2656 ns/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 573.266 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 573.266 ns, Q1 = 573.266 ns, Median = 573.266 ns, Q3 = 573.266 ns, Max = 573.266 ns
+IQR = 0.000 ns, LowerFence = 573.266 ns, UpperFence = 573.266 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 13 (32.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Divide]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 140625.00 ns, 549.3164 ns/op
+
+WorkloadResult   1: 256 op, 140625.00 ns, 549.3164 ns/op
+// GC:  0 0 0 3648 256
+// Threading:  0 0 256
+
+
+Mean = 549.316 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 549.316 ns, Q1 = 549.316 ns, Median = 549.316 ns, Q3 = 549.316 ns, Max = 549.316 ns
+IQR = 0.000 ns, LowerFence = 549.316 ns, UpperFence = 549.316 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 12 (30.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Multiply]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 180460.00 ns, 704.9219 ns/op
+
+WorkloadResult   1: 256 op, 180460.00 ns, 704.9219 ns/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 704.922 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 704.922 ns, Q1 = 704.922 ns, Median = 704.922 ns, Q3 = 704.922 ns, Max = 704.922 ns
+IQR = 0.000 ns, LowerFence = 704.922 ns, UpperFence = 704.922 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 11 (27.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Subtract]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 141236.00 ns, 551.7031 ns/op
+
+WorkloadResult   1: 256 op, 141236.00 ns, 551.7031 ns/op
+// GC:  0 0 0 3696 256
+// Threading:  0 0 256
+
+
+Mean = 551.703 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 551.703 ns, Q1 = 551.703 ns, Median = 551.703 ns, Q3 = 551.703 ns, Max = 551.703 ns
+IQR = 0.000 ns, LowerFence = 551.703 ns, UpperFence = 551.703 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 10 (25.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Add]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 134583.00 ns, 525.7148 ns/op
+
+WorkloadResult   1: 256 op, 134583.00 ns, 525.7148 ns/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 525.715 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 525.715 ns, Q1 = 525.715 ns, Median = 525.715 ns, Q3 = 525.715 ns, Max = 525.715 ns
+IQR = 0.000 ns, LowerFence = 525.715 ns, UpperFence = 525.715 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 9 (22.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Create]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 150203.00 ns, 586.7305 ns/op
+
+WorkloadResult   1: 256 op, 150203.00 ns, 586.7305 ns/op
+// GC:  0 0 0 3696 256
+// Threading:  0 0 256
+
+
+Mean = 586.730 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 586.730 ns, Q1 = 586.730 ns, Median = 586.730 ns, Q3 = 586.730 ns, Max = 586.730 ns
+IQR = 0.000 ns, LowerFence = 586.730 ns, UpperFence = 586.730 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 8 (20.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Divide]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 137569.00 ns, 537.3789 ns/op
+
+WorkloadResult   1: 256 op, 137569.00 ns, 537.3789 ns/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 537.379 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 537.379 ns, Q1 = 537.379 ns, Median = 537.379 ns, Q3 = 537.379 ns, Max = 537.379 ns
+IQR = 0.000 ns, LowerFence = 537.379 ns, UpperFence = 537.379 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 7 (17.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Multiply]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 142529.00 ns, 556.7539 ns/op
+
+WorkloadResult   1: 256 op, 142529.00 ns, 556.7539 ns/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 556.754 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 556.754 ns, Q1 = 556.754 ns, Median = 556.754 ns, Q3 = 556.754 ns, Max = 556.754 ns
+IQR = 0.000 ns, LowerFence = 556.754 ns, UpperFence = 556.754 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 6 (15.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Subtract]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 134484.00 ns, 525.3281 ns/op
+
+WorkloadResult   1: 256 op, 134484.00 ns, 525.3281 ns/op
+// GC:  0 0 0 3696 256
+// Threading:  0 0 256
+
+
+Mean = 525.328 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 525.328 ns, Q1 = 525.328 ns, Median = 525.328 ns, Q3 = 525.328 ns, Max = 525.328 ns
+IQR = 0.000 ns, LowerFence = 525.328 ns, UpperFence = 525.328 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 5 (12.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Add]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 146606.00 ns, 572.6797 ns/op
+
+WorkloadResult   1: 256 op, 146606.00 ns, 572.6797 ns/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 572.680 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 572.680 ns, Q1 = 572.680 ns, Median = 572.680 ns, Q3 = 572.680 ns, Max = 572.680 ns
+IQR = 0.000 ns, LowerFence = 572.680 ns, UpperFence = 572.680 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 4 (10.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Create]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 133231.00 ns, 520.4336 ns/op
+
+WorkloadResult   1: 256 op, 133231.00 ns, 520.4336 ns/op
+// GC:  0 0 0 3696 256
+// Threading:  0 0 256
+
+
+Mean = 520.434 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 520.434 ns, Q1 = 520.434 ns, Median = 520.434 ns, Q3 = 520.434 ns, Max = 520.434 ns
+IQR = 0.000 ns, LowerFence = 520.434 ns, UpperFence = 520.434 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 3 (7.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Divide]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 146456.00 ns, 572.0938 ns/op
+
+WorkloadResult   1: 256 op, 146456.00 ns, 572.0938 ns/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 572.094 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 572.094 ns, Q1 = 572.094 ns, Median = 572.094 ns, Q3 = 572.094 ns, Max = 572.094 ns
+IQR = 0.000 ns, LowerFence = 572.094 ns, UpperFence = 572.094 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 2 (5.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Multiply]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 143400.00 ns, 560.1563 ns/op
+
+WorkloadResult   1: 256 op, 143400.00 ns, 560.1563 ns/op
+// GC:  0 0 0 3696 256
+// Threading:  0 0 256
+
+
+Mean = 560.156 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 560.156 ns, Q1 = 560.156 ns, Median = 560.156 ns, Q3 = 560.156 ns, Max = 560.156 ns
+IQR = 0.000 ns, LowerFence = 560.156 ns, UpperFence = 560.156 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 1 (2.5 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// **************************
+// Benchmark: Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Subtract]
+// *** Execute ***
+// Launch: 1 / 1
+// ! Failed to set up priority High for process System.Diagnostics.Process (dotnet). Make sure you have the right permissions. Message: Permission denied
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX512 BITALG+VBMI2+VNNI+VPOPCNTDQ,AVX512 IFMA+VBMI,AVX512 F+BW+CD+DQ+VL,AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL,AvxVnni VectorSize=256
+// Job: Job-ZLOTRF(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1)
+
+WorkloadActual   1: 256 op, 147648.00 ns, 576.7500 ns/op
+
+WorkloadResult   1: 256 op, 147648.00 ns, 576.7500 ns/op
+// GC:  0 0 0 3984 256
+// Threading:  0 0 256
+
+
+Mean = 576.750 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 576.750 ns, Q1 = 576.750 ns, Median = 576.750 ns, Q3 = 576.750 ns, Max = 576.750 ns
+IQR = 0.000 ns, LowerFence = 576.750 ns, UpperFence = 576.750 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+
+// ** Remained 0 (0.0 %) benchmark(s) to run. Estimated finish 2026-12-26 22:31 (0h 0m from now) **
+// ***** BenchmarkRunner: Finish  *****
+
+// * Export *
+  $PUBLIC_REPO/.artifacts/competitive-pilot/20261226T213126Z-5/bdn/results/Operators-report.csv
+  $PUBLIC_REPO/.artifacts/competitive-pilot/20261226T213126Z-5/bdn/results/Operators-report-github.md
+  $PUBLIC_REPO/.artifacts/competitive-pilot/20261226T213126Z-5/bdn/results/Operators-report.html
+
+// * Detailed results *
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Add]
+Runtime = ; GC =
+Mean = 17.230 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 17.230 us, Q1 = 17.230 us, Median = 17.230 us, Q3 = 17.230 us, Max = 17.230 us
+IQR = 0.000 us, LowerFence = 17.230 us, UpperFence = 17.230 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[17.229 us ; 17.230 us) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Create]
+Runtime = ; GC =
+Mean = 551.703 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 551.703 ns, Q1 = 551.703 ns, Median = 551.703 ns, Q3 = 551.703 ns, Max = 551.703 ns
+IQR = 0.000 ns, LowerFence = 551.703 ns, UpperFence = 551.703 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[551.203 ns ; 552.203 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Divide]
+Runtime = ; GC =
+Mean = 6.310 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 6.310 us, Q1 = 6.310 us, Median = 6.310 us, Q3 = 6.310 us, Max = 6.310 us
+IQR = 0.000 us, LowerFence = 6.310 us, UpperFence = 6.310 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[6.309 us ; 6.310 us) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Multiply]
+Runtime = ; GC =
+Mean = 2.892 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 2.892 us, Q1 = 2.892 us, Median = 2.892 us, Q3 = 2.892 us, Max = 2.892 us
+IQR = 0.000 us, LowerFence = 2.892 us, UpperFence = 2.892 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[2.892 us ; 2.893 us) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Decimal, Operation=Subtract]
+Runtime = ; GC =
+Mean = 778.344 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 778.344 ns, Q1 = 778.344 ns, Median = 778.344 ns, Q3 = 778.344 ns, Max = 778.344 ns
+IQR = 0.000 ns, LowerFence = 778.344 ns, UpperFence = 778.344 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[777.844 ns ; 778.844 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Add]
+Runtime = ; GC =
+Mean = 8.583 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 8.583 us, Q1 = 8.583 us, Median = 8.583 us, Q3 = 8.583 us, Max = 8.583 us
+IQR = 0.000 us, LowerFence = 8.583 us, UpperFence = 8.583 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[8.583 us ; 8.584 us) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Create]
+Runtime = ; GC =
+Mean = 502.625 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 502.625 ns, Q1 = 502.625 ns, Median = 502.625 ns, Q3 = 502.625 ns, Max = 502.625 ns
+IQR = 0.000 ns, LowerFence = 502.625 ns, UpperFence = 502.625 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[502.125 ns ; 503.125 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Divide]
+Runtime = ; GC =
+Mean = 3.746 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 3.746 us, Q1 = 3.746 us, Median = 3.746 us, Q3 = 3.746 us, Max = 3.746 us
+IQR = 0.000 us, LowerFence = 3.746 us, UpperFence = 3.746 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[3.746 us ; 3.747 us) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Multiply]
+Runtime = ; GC =
+Mean = 499.691 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 499.691 ns, Q1 = 499.691 ns, Median = 499.691 ns, Q3 = 499.691 ns, Max = 499.691 ns
+IQR = 0.000 ns, LowerFence = 499.691 ns, UpperFence = 499.691 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[499.191 ns ; 500.191 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Dyadic, Operation=Subtract]
+Runtime = ; GC =
+Mean = 520.199 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 520.199 ns, Q1 = 520.199 ns, Median = 520.199 ns, Q3 = 520.199 ns, Max = 520.199 ns
+IQR = 0.000 ns, LowerFence = 520.199 ns, UpperFence = 520.199 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[519.699 ns ; 520.699 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Add]
+Runtime = ; GC =
+Mean = 509.633 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 509.633 ns, Q1 = 509.633 ns, Median = 509.633 ns, Q3 = 509.633 ns, Max = 509.633 ns
+IQR = 0.000 ns, LowerFence = 509.633 ns, UpperFence = 509.633 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[509.133 ns ; 510.133 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Create]
+Runtime = ; GC =
+Mean = 567.047 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 567.047 ns, Q1 = 567.047 ns, Median = 567.047 ns, Q3 = 567.047 ns, Max = 567.047 ns
+IQR = 0.000 ns, LowerFence = 567.047 ns, UpperFence = 567.047 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[566.547 ns ; 567.547 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Divide]
+Runtime = ; GC =
+Mean = 523.957 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 523.957 ns, Q1 = 523.957 ns, Median = 523.957 ns, Q3 = 523.957 ns, Max = 523.957 ns
+IQR = 0.000 ns, LowerFence = 523.957 ns, UpperFence = 523.957 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[523.457 ns ; 524.457 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Multiply]
+Runtime = ; GC =
+Mean = 510.922 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 510.922 ns, Q1 = 510.922 ns, Median = 510.922 ns, Q3 = 510.922 ns, Max = 510.922 ns
+IQR = 0.000 ns, LowerFence = 510.922 ns, UpperFence = 510.922 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[510.422 ns ; 511.422 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Integer, Operation=Subtract]
+Runtime = ; GC =
+Mean = 514.918 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 514.918 ns, Q1 = 514.918 ns, Median = 514.918 ns, Q3 = 514.918 ns, Max = 514.918 ns
+IQR = 0.000 ns, LowerFence = 514.918 ns, UpperFence = 514.918 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[514.418 ns ; 515.418 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Add]
+Runtime = ; GC =
+Mean = 13.622 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 13.622 us, Q1 = 13.622 us, Median = 13.622 us, Q3 = 13.622 us, Max = 13.622 us
+IQR = 0.000 us, LowerFence = 13.622 us, UpperFence = 13.622 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[13.621 us ; 13.622 us) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Create]
+Runtime = ; GC =
+Mean = 557.418 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 557.418 ns, Q1 = 557.418 ns, Median = 557.418 ns, Q3 = 557.418 ns, Max = 557.418 ns
+IQR = 0.000 ns, LowerFence = 557.418 ns, UpperFence = 557.418 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[556.918 ns ; 557.918 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Divide]
+Runtime = ; GC =
+Mean = 1.075 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 1.075 us, Q1 = 1.075 us, Median = 1.075 us, Q3 = 1.075 us, Max = 1.075 us
+IQR = 0.000 us, LowerFence = 1.075 us, UpperFence = 1.075 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[1.074 us ; 1.075 us) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Multiply]
+Runtime = ; GC =
+Mean = 1.031 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 1.031 us, Q1 = 1.031 us, Median = 1.031 us, Q3 = 1.031 us, Max = 1.031 us
+IQR = 0.000 us, LowerFence = 1.031 us, UpperFence = 1.031 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[1.030 us ; 1.031 us) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Large, Operation=Subtract]
+Runtime = ; GC =
+Mean = 1.144 us, StdErr = 0.000 us (0.00%), N = 1, StdDev = 0.000 us
+Min = 1.144 us, Q1 = 1.144 us, Median = 1.144 us, Q3 = 1.144 us, Max = 1.144 us
+IQR = 0.000 us, LowerFence = 1.144 us, UpperFence = 1.144 us
+ConfidenceInterval = [NaN us; NaN us] (CI 99.9%), Margin = NaN us (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[1.144 us ; 1.145 us) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Add]
+Runtime = ; GC =
+Mean = 580.352 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 580.352 ns, Q1 = 580.352 ns, Median = 580.352 ns, Q3 = 580.352 ns, Max = 580.352 ns
+IQR = 0.000 ns, LowerFence = 580.352 ns, UpperFence = 580.352 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[579.852 ns ; 580.852 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Create]
+Runtime = ; GC =
+Mean = 518.047 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 518.047 ns, Q1 = 518.047 ns, Median = 518.047 ns, Q3 = 518.047 ns, Max = 518.047 ns
+IQR = 0.000 ns, LowerFence = 518.047 ns, UpperFence = 518.047 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[517.547 ns ; 518.547 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Divide]
+Runtime = ; GC =
+Mean = 540.473 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 540.473 ns, Q1 = 540.473 ns, Median = 540.473 ns, Q3 = 540.473 ns, Max = 540.473 ns
+IQR = 0.000 ns, LowerFence = 540.473 ns, UpperFence = 540.473 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[539.973 ns ; 540.973 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Multiply]
+Runtime = ; GC =
+Mean = 568.609 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 568.609 ns, Q1 = 568.609 ns, Median = 568.609 ns, Q3 = 568.609 ns, Max = 568.609 ns
+IQR = 0.000 ns, LowerFence = 568.609 ns, UpperFence = 568.609 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[568.109 ns ; 569.109 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Mixed, Operation=Subtract]
+Runtime = ; GC =
+Mean = 675.375 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 675.375 ns, Q1 = 675.375 ns, Median = 675.375 ns, Q3 = 675.375 ns, Max = 675.375 ns
+IQR = 0.000 ns, LowerFence = 675.375 ns, UpperFence = 675.375 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[674.875 ns ; 675.875 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Add]
+Runtime = ; GC =
+Mean = 558.473 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 558.473 ns, Q1 = 558.473 ns, Median = 558.473 ns, Q3 = 558.473 ns, Max = 558.473 ns
+IQR = 0.000 ns, LowerFence = 558.473 ns, UpperFence = 558.473 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[557.973 ns ; 558.973 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Create]
+Runtime = ; GC =
+Mean = 573.266 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 573.266 ns, Q1 = 573.266 ns, Median = 573.266 ns, Q3 = 573.266 ns, Max = 573.266 ns
+IQR = 0.000 ns, LowerFence = 573.266 ns, UpperFence = 573.266 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[572.766 ns ; 573.766 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Divide]
+Runtime = ; GC =
+Mean = 549.316 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 549.316 ns, Q1 = 549.316 ns, Median = 549.316 ns, Q3 = 549.316 ns, Max = 549.316 ns
+IQR = 0.000 ns, LowerFence = 549.316 ns, UpperFence = 549.316 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[548.816 ns ; 549.816 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Multiply]
+Runtime = ; GC =
+Mean = 704.922 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 704.922 ns, Q1 = 704.922 ns, Median = 704.922 ns, Q3 = 704.922 ns, Max = 704.922 ns
+IQR = 0.000 ns, LowerFence = 704.922 ns, UpperFence = 704.922 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[704.422 ns ; 705.422 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Repeated, Operation=Subtract]
+Runtime = ; GC =
+Mean = 551.703 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 551.703 ns, Q1 = 551.703 ns, Median = 551.703 ns, Q3 = 551.703 ns, Max = 551.703 ns
+IQR = 0.000 ns, LowerFence = 551.703 ns, UpperFence = 551.703 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[551.203 ns ; 552.203 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Add]
+Runtime = ; GC =
+Mean = 525.715 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 525.715 ns, Q1 = 525.715 ns, Median = 525.715 ns, Q3 = 525.715 ns, Max = 525.715 ns
+IQR = 0.000 ns, LowerFence = 525.715 ns, UpperFence = 525.715 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[525.215 ns ; 526.215 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Create]
+Runtime = ; GC =
+Mean = 586.730 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 586.730 ns, Q1 = 586.730 ns, Median = 586.730 ns, Q3 = 586.730 ns, Max = 586.730 ns
+IQR = 0.000 ns, LowerFence = 586.730 ns, UpperFence = 586.730 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[586.230 ns ; 587.230 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Divide]
+Runtime = ; GC =
+Mean = 537.379 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 537.379 ns, Q1 = 537.379 ns, Median = 537.379 ns, Q3 = 537.379 ns, Max = 537.379 ns
+IQR = 0.000 ns, LowerFence = 537.379 ns, UpperFence = 537.379 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[536.879 ns ; 537.879 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Multiply]
+Runtime = ; GC =
+Mean = 556.754 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 556.754 ns, Q1 = 556.754 ns, Median = 556.754 ns, Q3 = 556.754 ns, Max = 556.754 ns
+IQR = 0.000 ns, LowerFence = 556.754 ns, UpperFence = 556.754 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[556.254 ns ; 557.254 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Shared, Operation=Subtract]
+Runtime = ; GC =
+Mean = 525.328 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 525.328 ns, Q1 = 525.328 ns, Median = 525.328 ns, Q3 = 525.328 ns, Max = 525.328 ns
+IQR = 0.000 ns, LowerFence = 525.328 ns, UpperFence = 525.328 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[524.828 ns ; 525.828 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Add]
+Runtime = ; GC =
+Mean = 572.680 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 572.680 ns, Q1 = 572.680 ns, Median = 572.680 ns, Q3 = 572.680 ns, Max = 572.680 ns
+IQR = 0.000 ns, LowerFence = 572.680 ns, UpperFence = 572.680 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[572.180 ns ; 573.180 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Create]
+Runtime = ; GC =
+Mean = 520.434 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 520.434 ns, Q1 = 520.434 ns, Median = 520.434 ns, Q3 = 520.434 ns, Max = 520.434 ns
+IQR = 0.000 ns, LowerFence = 520.434 ns, UpperFence = 520.434 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[519.934 ns ; 520.934 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Divide]
+Runtime = ; GC =
+Mean = 572.094 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 572.094 ns, Q1 = 572.094 ns, Median = 572.094 ns, Q3 = 572.094 ns, Max = 572.094 ns
+IQR = 0.000 ns, LowerFence = 572.094 ns, UpperFence = 572.094 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[571.594 ns ; 572.594 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Multiply]
+Runtime = ; GC =
+Mean = 560.156 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 560.156 ns, Q1 = 560.156 ns, Median = 560.156 ns, Q3 = 560.156 ns, Max = 560.156 ns
+IQR = 0.000 ns, LowerFence = 560.156 ns, UpperFence = 560.156 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[559.656 ns ; 560.656 ns) | @
+---------------------------------------------------
+
+Operators.DR64Best: Dry(Toolchain=InProcessEmitToolchain, IterationCount=1, LaunchCount=1, RunStrategy=ColdStart, UnrollFactor=1, WarmupCount=1) [Shape=Small, Operation=Subtract]
+Runtime = ; GC =
+Mean = 576.750 ns, StdErr = 0.000 ns (0.00%), N = 1, StdDev = 0.000 ns
+Min = 576.750 ns, Q1 = 576.750 ns, Median = 576.750 ns, Q3 = 576.750 ns, Max = 576.750 ns
+IQR = 0.000 ns, LowerFence = 576.750 ns, UpperFence = 576.750 ns
+ConfidenceInterval = [NaN ns; NaN ns] (CI 99.9%), Margin = NaN ns (NaN% of Mean)
+Skewness = NaN, Kurtosis = NaN, MValue = 2
+-------------------- Histogram --------------------
+[576.250 ns ; 577.250 ns) | @
+---------------------------------------------------
+
+// * Summary *
+
+BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
+AMD Ryzen 7 9800X3D 4.07GHz, 1 CPU, 16 logical and 8 physical cores
+.NET SDK 10.0.405
+  [Host] : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v4
+
+Job=Dry  Toolchain=InProcessEmitToolchain  IterationCount=1
+LaunchCount=1  RunStrategy=ColdStart  UnrollFactor=1
+WarmupCount=1
+
+| Method   | Shape    | Operation | Mean        | Error | Allocated |
+|--------- |--------- |---------- |------------:|------:|----------:|
+| DR64Best | Decimal  | Add       | 17,229.7 ns |    NA |         - |
+| DR64Best | Decimal  | Create    |    551.7 ns |    NA |      14 B |
+| DR64Best | Decimal  | Divide    |  6,309.5 ns |    NA |      16 B |
+| DR64Best | Decimal  | Multiply  |  2,892.4 ns |    NA |      16 B |
+| DR64Best | Decimal  | Subtract  |    778.3 ns |    NA |      13 B |
+| DR64Best | Dyadic   | Add       |  8,583.3 ns |    NA |      16 B |
+| DR64Best | Dyadic   | Create    |    502.6 ns |    NA |       2 B |
+| DR64Best | Dyadic   | Divide    |  3,746.4 ns |    NA |      16 B |
+| DR64Best | Dyadic   | Multiply  |    499.7 ns |    NA |      14 B |
+| DR64Best | Dyadic   | Subtract  |    520.2 ns |    NA |         - |
+| DR64Best | Integer  | Add       |    509.6 ns |    NA |         - |
+| DR64Best | Integer  | Create    |    567.0 ns |    NA |         - |
+| DR64Best | Integer  | Divide    |    524.0 ns |    NA |      16 B |
+| DR64Best | Integer  | Multiply  |    510.9 ns |    NA |      16 B |
+| DR64Best | Integer  | Subtract  |    514.9 ns |    NA |      14 B |
+| DR64Best | Large    | Add       | 13,621.7 ns |    NA |      16 B |
+| DR64Best | Large    | Create    |    557.4 ns |    NA |      14 B |
+| DR64Best | Large    | Divide    |  1,074.8 ns |    NA |      14 B |
+| DR64Best | Large    | Multiply  |  1,030.7 ns |    NA |      16 B |
+| DR64Best | Large    | Subtract  |  1,144.1 ns |    NA |      16 B |
+| DR64Best | Mixed    | Add       |    580.4 ns |    NA |      16 B |
+| DR64Best | Mixed    | Create    |    518.0 ns |    NA |      14 B |
+| DR64Best | Mixed    | Divide    |    540.5 ns |    NA |      16 B |
+| DR64Best | Mixed    | Multiply  |    568.6 ns |    NA |      14 B |
+| DR64Best | Mixed    | Subtract  |    675.4 ns |    NA |      14 B |
+| DR64Best | Repeated | Add       |    558.5 ns |    NA |      16 B |
+| DR64Best | Repeated | Create    |    573.3 ns |    NA |      16 B |
+| DR64Best | Repeated | Divide    |    549.3 ns |    NA |      14 B |
+| DR64Best | Repeated | Multiply  |    704.9 ns |    NA |      16 B |
+| DR64Best | Repeated | Subtract  |    551.7 ns |    NA |      14 B |
+| DR64Best | Shared   | Add       |    525.7 ns |    NA |      16 B |
+| DR64Best | Shared   | Create    |    586.7 ns |    NA |      14 B |
+| DR64Best | Shared   | Divide    |    537.4 ns |    NA |      16 B |
+| DR64Best | Shared   | Multiply  |    556.8 ns |    NA |      16 B |
+| DR64Best | Shared   | Subtract  |    525.3 ns |    NA |      14 B |
+| DR64Best | Small    | Add       |    572.7 ns |    NA |      16 B |
+| DR64Best | Small    | Create    |    520.4 ns |    NA |      14 B |
+| DR64Best | Small    | Divide    |    572.1 ns |    NA |      16 B |
+| DR64Best | Small    | Multiply  |    560.2 ns |    NA |      14 B |
+| DR64Best | Small    | Subtract  |    576.8 ns |    NA |      16 B |
+
+// * Warnings *
+MinIterationTime
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 4.411ms which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 141.236us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 1.615ms which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 740.465us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 199.256us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 2.197ms which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 128.672us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 959.088us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 127.921us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 133.171us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 130.466us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 145.164us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 134.133us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 130.796us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 131.819us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 3.487ms which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 142.699us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 275.159us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 263.867us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 292.892us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 148.57us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 132.62us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 138.361us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 145.564us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 172.896us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 142.969us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 146.756us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 140.625us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 180.46us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 134.583us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 150.203us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 137.569us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 142.529us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 134.484us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 146.606us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 133.231us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 146.456us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 143.4us which is very small. It's recommended to increase it to at least 100ms using more operations.
+  Operators.DR64Best: Dry -> The minimum observed iteration time is 147.648us which is very small. It's recommended to increase it to at least 100ms using more operations.
+
+// * Legends *
+  Shape     : Value of the 'Shape' parameter
+  Operation : Value of the 'Operation' parameter
+  Mean      : Arithmetic mean of all measurements
+  Error     : Half of 99.9% confidence interval
+  Allocated : Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)
+  1 ns      : 1 Nanosecond (0.000000001 sec)
+
+// * Diagnostic Output - MemoryDiagnoser *
+
+
+// ***** BenchmarkRunner: End *****
+Run time: 00:00:00 (0.26 sec), executed benchmarks: 40
+
+Global total time: 00:00:00 (0.51 sec), executed benchmarks: 40
+// * Artifacts cleanup *
+Artifacts cleanup is finished
