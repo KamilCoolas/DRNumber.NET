@@ -30,6 +30,11 @@ static void RunTests(string[] args)
         BetaFuzzChecks.Stress(args[stress + 1]);
         return;
     }
+    if (args.Contains("--window-only"))
+    {
+        CertifiedWindowChecks.Run();
+        return;
+    }
     if (args.Contains("--certified-ties"))
     {
         CertifiedTieChecks.Run();

@@ -648,6 +648,12 @@ public readonly partial struct DRNumber128 : IEquatable<DRNumber128>, IComparabl
             return Pack(sign,exact,(ulong)oddN << Math.Max(0,power-exact),(ulong)oddD << Math.Max(0,exact-power));
         if (fast) return FromValidBits(bits);
 
+        if (!Baseline && CertifiedWindow.TryNearest(n, d, log, 58, -512, error, unitD, out var selected))
+        {
+            ResearchTrace.Mark("certified-window");
+            return selected.N == 0 ? FromValidBits(bits) : Pack(sign, selected.E, selected.N, selected.D);
+        }
+
         if (!Baseline && TryBestTwoExponents(n,d,log,sign,error,unitD,bits,out var best))
         {
             ResearchTrace.Mark("big-integer-window");

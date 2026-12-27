@@ -524,6 +524,12 @@ public readonly partial struct DRNumber64 : IEquatable<DRNumber64>, IComparable<
             return Pack(sign,exact,(ulong)oddN << Math.Max(0,power-exact),(ulong)oddD << Math.Max(0,exact-power));
         if (fast) return FromValidBits(bits);
 
+        if (!Baseline && CertifiedWindow.TryNearest(n, d, Log2(n,d), 28, -32, error, unitD, out var selected))
+        {
+            ResearchTrace.Mark("certified-window");
+            return selected.N == 0 ? FromValidBits(bits) : Pack(sign, selected.E, selected.N, selected.D);
+        }
+
         if (WideSearch.TryFind(n,d,first,last,error,unitD,Limit,out var winner))
         {
             ResearchTrace.Mark("bounded-exponent-sweep");

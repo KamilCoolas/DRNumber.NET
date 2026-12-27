@@ -78,7 +78,7 @@ if args.mode == "audit":
     for mode in ((), ("--baseline",)):
         dotnet(validation, *mode)
         for option in ("--rounding-audit-only", "--division-only", "--rational-only",
-                       "--wide-rounding-only", "--conversion-text-only"):
+                       "--wide-rounding-only", "--conversion-text-only", "--window-only"):
             dotnet(validation, option, *mode)
     run(sys.executable, root / "scripts/reliability.py", validation, "--full")
 else:
